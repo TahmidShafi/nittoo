@@ -5,9 +5,11 @@
 
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { AlertCircle, BarChart3, Check, Plus } from 'lucide-react';
 import {
   BarChart,
   Bar,
+  Cell,
   XAxis,
   YAxis,
   Tooltip,
@@ -16,7 +18,6 @@ import {
 } from 'recharts';
 import { useAuth } from '../hooks/useAuth';
 import { usePageMeta } from '../hooks/usePageMeta';
-import { useReducedMotion } from '../hooks/useReducedMotion';
 import { CountUpValue } from '../components/CountUpValue';
 import { db } from '../lib/dataSource';
 import { formatDisplayDate } from '../lib/dateUtils';
@@ -39,7 +40,6 @@ export const AnalyticsPage: React.FC = () => {
   usePageMeta({ title: 'Consumption Analytics', noindex: true });
 
   const { user } = useAuth();
-  const prefersReducedMotion = useReducedMotion();
 
   // Instant SWR state initialization from in-memory cache
   const cachedEntry = user?.id ? dataCache.get<ProductWithHistory[]>(user.id, 'analytics') : null;
@@ -181,16 +181,16 @@ export const AnalyticsPage: React.FC = () => {
     return (
       <div className="space-y-8">
         <div className="space-y-2">
-          <div className="h-8 skeleton-shimmer rounded-xl w-64" />
-          <div className="h-4 skeleton-shimmer rounded-lg w-96 max-w-full" />
+          <div className="h-8 skeleton-shimmer rounded-lg w-64" />
+          <div className="h-4 skeleton-shimmer rounded-md w-96 max-w-full" />
         </div>
-        <div className="h-48 skeleton-shimmer border border-neutral-200/80 rounded-2xl p-6" />
-        <div className="h-32 skeleton-shimmer border border-neutral-200/80 rounded-2xl p-6" />
+        <div className="h-48 skeleton-shimmer border border-surface-border rounded-2xl p-6" />
+        <div className="h-32 skeleton-shimmer border border-surface-border rounded-2xl p-6" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="skeleton-shimmer border border-neutral-200/80 rounded-2xl p-6 h-48" />
-          <div className="skeleton-shimmer border border-neutral-200/80 rounded-2xl p-6 h-48" />
+          <div className="skeleton-shimmer border border-surface-border rounded-2xl p-6 h-48" />
+          <div className="skeleton-shimmer border border-surface-border rounded-2xl p-6 h-48" />
         </div>
-        <div className="skeleton-shimmer border border-neutral-200/80 rounded-2xl p-6 h-64" />
+        <div className="skeleton-shimmer border border-surface-border rounded-2xl p-6 h-64" />
       </div>
     );
   }
@@ -199,14 +199,14 @@ export const AnalyticsPage: React.FC = () => {
   if (error) {
     return (
       <div className="max-w-md mx-auto text-center py-16 space-y-4">
-        <div className="w-12 h-12 rounded-2xl bg-status-critical-bg text-status-critical-text flex items-center justify-center mx-auto text-xl font-bold">
-          !
+        <div className="w-12 h-12 rounded-xl bg-status-critical-bg text-status-critical-text flex items-center justify-center mx-auto">
+          <AlertCircle size={20} strokeWidth={1.5} aria-hidden="true" />
         </div>
-        <h2 className="text-xl font-bold text-neutral-900">Error Loading Analytics</h2>
-        <p className="text-xs text-neutral-500">{error}</p>
+        <h2 className="text-xl font-medium text-text-primary">Error Loading Analytics</h2>
+        <p className="text-xs text-text-secondary">{error}</p>
         <button
           onClick={() => window.location.reload()}
-          className="btn-press min-h-[42px] px-6 py-2.5 text-xs font-semibold rounded-xl bg-[#2D6A4F] text-white hover:bg-[#24543F] transition-colors shadow-xs cursor-pointer"
+          className="btn-press h-10 px-5 text-xs font-medium rounded-lg bg-brand-primary text-white hover:bg-brand-primary-hover transition-colors cursor-pointer"
         >
           Try Again
         </button>
@@ -217,24 +217,25 @@ export const AnalyticsPage: React.FC = () => {
   // Empty Account State
   if (!hasProducts) {
     return (
-      <div className="max-w-xl mx-auto text-center py-12 sm:py-16 bg-white border border-neutral-200/80 rounded-3xl p-8 sm:p-12 shadow-xs my-8 space-y-5">
-        <div className="w-16 h-16 rounded-2xl bg-[#EBF4F0] text-[#2D6A4F] flex items-center justify-center mx-auto text-2xl shadow-xs">
-          📊
+      <div className="max-w-xl mx-auto text-center py-12 sm:py-16 bg-surface-card border border-surface-border rounded-2xl p-8 sm:p-12 shadow-[0_1px_2px_rgba(26,29,26,0.04)] my-8 space-y-5">
+        <div className="w-12 h-12 rounded-xl bg-brand-primary-light text-brand-primary flex items-center justify-center mx-auto">
+          <BarChart3 size={24} strokeWidth={1.5} aria-hidden="true" />
         </div>
         <div className="space-y-2">
-          <h2 className="text-xl font-bold text-neutral-900 tracking-tight">
+          <h2 className="text-xl font-medium text-text-primary">
             Nothing to analyze yet
           </h2>
-          <p className="text-xs sm:text-sm text-neutral-500 leading-relaxed max-w-md mx-auto">
+          <p className="text-[13px] sm:text-sm text-text-secondary leading-relaxed max-w-md mx-auto">
             Complete your first product usage cycles and Nittoo will start computing your true daily costs, restock forecasts, and consumption patterns.
           </p>
         </div>
-        <div className="pt-2">
+        <div className="pt-1">
           <Link
             to="/add-product"
-            className="btn-press inline-flex items-center justify-center min-h-[42px] px-6 py-2.5 text-xs sm:text-sm font-semibold rounded-xl bg-[#2D6A4F] text-white hover:bg-[#24543F] transition-all shadow-xs cursor-pointer"
+            className="btn-press inline-flex items-center justify-center gap-2 h-10 px-5 text-sm font-medium rounded-lg bg-brand-primary text-white hover:bg-brand-primary-hover transition-colors cursor-pointer"
           >
-            + Add Your First Essential
+            <Plus size={16} strokeWidth={1.5} aria-hidden="true" />
+            <span>Add Your First Essential</span>
           </Link>
         </div>
       </div>
@@ -242,81 +243,82 @@ export const AnalyticsPage: React.FC = () => {
   }
 
   const eligibleCount = costRankings.mostEfficient.length;
+  const maxCostPerDay = chartData.reduce((max, pt) => Math.max(max, pt.costPerDay), 0);
 
   return (
     <div className="space-y-8">
       {/* Page Header */}
       <div>
-        <span className="text-[11px] font-bold uppercase tracking-wider text-[#2D6A4F] block mb-1">
-          Consumption Intelligence
+        <span className="text-xs font-medium text-brand-primary block mb-1">
+          Consumption intelligence
         </span>
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900">
+        <h1 className="text-2xl sm:text-[30px] font-medium tracking-[-0.02em] text-text-primary leading-tight">
           Analytics & Forecasting
         </h1>
-        <p className="text-xs sm:text-sm text-neutral-500 mt-1">
+        <p className="text-[13px] sm:text-sm text-text-secondary mt-1.5">
           Daily cost-of-ownership, baseline monthly run rate, and smart re-order timelines.
         </p>
       </div>
 
       {/* Priority 1: UPCOMING PURCHASES */}
-      <div className="bg-white border border-neutral-200/80 rounded-2xl p-6 sm:p-7 shadow-xs space-y-4">
+      <div className="bg-surface-card border border-surface-border rounded-2xl p-6 shadow-[0_1px_2px_rgba(26,29,26,0.04)] space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h2 className="text-base font-bold text-neutral-900">Upcoming Depletions (Next 30 Days)</h2>
-            <p className="text-xs text-neutral-500 mt-0.5">
+            <h2 className="text-base font-medium text-text-primary">Upcoming Depletions (Next 30 Days)</h2>
+            <p className="text-xs text-text-secondary mt-0.5">
               Products predicted to run out soon based on completed historical lifespans.
             </p>
           </div>
           {upcomingPurchases.length > 0 ? (
-            <span className="self-start sm:self-auto text-xs font-semibold px-3 py-1 bg-status-attention-bg text-status-attention-text rounded-full border border-status-attention-border">
+            <span className="self-start sm:self-auto text-xs font-mono font-medium tabular-nums px-2.5 py-1 bg-status-attention-bg text-status-attention-text rounded-md border border-status-attention-border">
               {upcomingPurchases.length} Needs Attention
             </span>
           ) : (
-            <span className="self-start sm:self-auto text-xs font-medium px-3 py-1 bg-[#EBF4F0] text-[#2D6A4F] rounded-full border border-[#2D6A4F]/20">
+            <span className="self-start sm:self-auto text-xs font-medium px-2.5 py-1 bg-status-healthy-bg text-status-healthy-text rounded-md border border-status-healthy-border">
               Supply Healthy
             </span>
           )}
         </div>
 
         {upcomingPurchases.length > 0 ? (
-          <div className="border border-neutral-100 rounded-xl divide-y divide-neutral-100 overflow-hidden">
+          <div className="border border-surface-border-subtle rounded-xl divide-y divide-surface-border-subtle overflow-hidden">
             {upcomingPurchases.map((item) => (
               <div
                 key={item.product.id}
-                className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs hover:bg-neutral-50/70 transition-colors"
+                className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs hover:bg-surface-bg/60 transition-colors"
               >
-                <div className="space-y-1">
+                <div className="space-y-1.5">
                   <div className="flex items-center gap-2 flex-wrap">
                     <Link
                       to={`/product/${item.product.id}`}
-                      className="font-bold text-neutral-900 hover:text-[#2D6A4F] text-sm transition-colors"
+                      className="font-medium text-text-primary hover:text-brand-primary text-sm transition-colors"
                     >
                       {item.product.brand && !item.product.name.toLowerCase().startsWith(item.product.brand.toLowerCase())
                         ? `${item.product.brand} `
                         : ''}
                       {item.product.name}
                     </Link>
-                    <span className="text-[11px] px-2 py-0.5 rounded-md bg-neutral-100 text-neutral-600 font-medium">
-                      {item.product.category}
+                    <span className="text-xs text-text-muted">
+                      · {item.product.category}
                     </span>
                     {item.isOverdue ? (
-                      <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-status-critical-bg text-status-critical-text border border-status-critical-border flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-status-critical-fill animate-pulse" />
+                      <span className="text-xs font-mono font-medium tabular-nums px-2 py-0.5 rounded-md bg-status-critical-bg text-status-critical-text border border-status-critical-border inline-flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-status-critical-fill" aria-hidden="true" />
                         <span>Overdue by {Math.abs(item.predictedRemainingDays)} day{Math.abs(item.predictedRemainingDays) === 1 ? '' : 's'}</span>
                       </span>
                     ) : (
-                      <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-status-attention-bg text-status-attention-text border border-status-attention-border flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-status-attention-fill" />
+                      <span className="text-xs font-mono font-medium tabular-nums px-2 py-0.5 rounded-md bg-status-attention-bg text-status-attention-text border border-status-attention-border inline-flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-status-attention-fill" aria-hidden="true" />
                         <span>{item.predictedRemainingDays} day{item.predictedRemainingDays === 1 ? '' : 's'} left</span>
                       </span>
                     )}
                   </div>
-                  <div className="text-neutral-500 text-[11px] flex items-center gap-1.5 flex-wrap">
+                  <div className="text-text-secondary text-xs flex items-center gap-1.5 flex-wrap">
                     <span>
                       {item.isOverdue ? (
-                        <>Predicted finish was <strong className="font-semibold text-neutral-800">{formatDisplayDate(item.predictedFinishDate)}</strong></>
+                        <>Predicted finish was <strong className="font-mono font-medium tabular-nums text-text-primary">{formatDisplayDate(item.predictedFinishDate)}</strong></>
                       ) : (
-                        <>Predicted finish: <strong className="font-semibold text-neutral-800">{formatDisplayDate(item.predictedFinishDate)}</strong></>
+                        <>Predicted finish: <strong className="font-mono font-medium tabular-nums text-text-primary">{formatDisplayDate(item.predictedFinishDate)}</strong></>
                       )}
                     </span>
                     {(() => {
@@ -324,14 +326,14 @@ export const AnalyticsPage: React.FC = () => {
                       const badgeStyles = getConfidenceBadgeStyles(conf.state);
                       return (
                         <>
-                          <span className="text-neutral-300">•</span>
+                          <span className="text-surface-border" aria-hidden="true">·</span>
                           <span
-                            className={`text-[10px] px-1.5 py-0.5 rounded font-medium ${badgeStyles.badgeClass}`}
+                            className={`text-[11px] px-1.5 py-0.5 rounded-md font-medium ${badgeStyles.badgeClass}`}
                             title={conf.semanticMeaning}
                           >
                             {conf.label}
                           </span>
-                          <span className="text-neutral-500 text-[10px]">
+                          <span className="text-text-muted text-[11px]">
                             ({conf.supportingText})
                           </span>
                         </>
@@ -341,21 +343,21 @@ export const AnalyticsPage: React.FC = () => {
                 </div>
 
                 <div className="text-left sm:text-right shrink-0 pt-1 sm:pt-0">
-                  <span className="text-[11px] font-medium text-neutral-500 block">Estimated next rebuy</span>
-                  <div className="font-bold text-neutral-900 text-base tabular-nums">
+                  <span className="text-xs font-normal text-text-muted block">Estimated next rebuy</span>
+                  <div className="font-mono font-medium text-text-primary text-base tabular-nums">
                     ৳{Math.round(item.estimatedNextPrice).toLocaleString()}
                   </div>
-                  <span className="text-[10px] text-neutral-500 block">(from purchase history)</span>
+                  <span className="text-[11px] text-text-muted block">(from purchase history)</span>
                 </div>
               </div>
             ))}
           </div>
         ) : (
-          <div className="text-center py-8 bg-neutral-50/70 border border-dashed border-neutral-200/80 rounded-xl">
-            <p className="text-xs text-neutral-700 font-semibold">
+          <div className="text-center py-8 bg-surface-bg border border-dashed border-surface-border rounded-xl">
+            <p className="text-xs text-text-primary font-medium">
               No products are expected to run out within the next 30 days.
             </p>
-            <p className="text-[11px] text-neutral-400 mt-1 max-w-sm mx-auto">
+            <p className="text-xs text-text-muted mt-1 max-w-sm mx-auto">
               All active essentials have sufficient supply or are building their baseline lifespan.
             </p>
           </div>
@@ -363,20 +365,21 @@ export const AnalyticsPage: React.FC = () => {
       </div>
 
       {/* Priority 2: PRIMARY METRIC: ESTIMATED MONTHLY CONSUMPTION COST */}
-      <div className="bg-[#EBF4F0]/60 border border-[#2D6A4F]/25 rounded-2xl p-6 sm:p-8 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <div className="bg-surface-card border border-surface-border border-l-[3px] border-l-brand-primary rounded-2xl p-6 sm:p-7 shadow-[0_1px_2px_rgba(26,29,26,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
         <div className="space-y-1.5">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#2D6A4F] block">
-            Baseline Run Rate
+          <span className="text-xs font-medium text-brand-primary block">
+            Baseline run rate
           </span>
-          <h2 className="text-xl sm:text-2xl font-bold text-neutral-900 tracking-tight">
+          <h2 className="text-xl font-medium text-text-primary">
             Estimated Monthly Consumption
           </h2>
-          <p className="text-xs text-neutral-600 max-w-xl leading-relaxed">
+          <p className="text-[13px] text-text-secondary max-w-xl leading-relaxed">
             Standardizes your essential consumption into a steady 30-day run rate based on completed bottle lifespans. Reflects ongoing daily usage rather than lump-sum shopping totals.
           </p>
           {monthlyConsumption !== null && (
-            <p className="text-[11px] text-[#2D6A4F] font-semibold pt-1">
-              ✓ Calculated across {eligibleCount} product{eligibleCount === 1 ? '' : 's'} with completed lifespans.
+            <p className="text-xs text-brand-primary font-medium pt-1 inline-flex items-center gap-1.5">
+              <Check size={14} strokeWidth={1.75} aria-hidden="true" />
+              <span>Calculated across {eligibleCount} product{eligibleCount === 1 ? '' : 's'} with completed lifespans.</span>
             </p>
           )}
         </div>
@@ -384,36 +387,36 @@ export const AnalyticsPage: React.FC = () => {
         <div className="text-left sm:text-right shrink-0">
           {monthlyConsumption !== null ? (
             <>
-              <div className="text-3xl sm:text-4xl font-black text-[#2D6A4F] tracking-tight">
+              <div className="text-3xl sm:text-4xl font-mono font-medium tabular-nums text-brand-primary tracking-[-0.02em]">
                 <CountUpValue value={Math.round(monthlyConsumption)} prefix="৳" />
               </div>
-              <span className="text-xs text-neutral-500 font-medium">/ month normalized</span>
+              <span className="text-xs text-text-muted font-normal">/ month normalized</span>
             </>
           ) : (
             <>
-              <div className="text-xl font-bold text-neutral-500">Not enough data</div>
-              <span className="text-xs text-neutral-400">Complete a cycle to calculate</span>
+              <div className="text-lg font-medium text-text-secondary">Not enough data</div>
+              <span className="text-xs text-text-muted">Complete a cycle to calculate</span>
             </>
           )}
         </div>
       </div>
 
       {/* Stage 18: CATEGORY SPENDING INTELLIGENCE */}
-      <div className="bg-white border border-neutral-200/80 rounded-2xl p-6 sm:p-7 shadow-xs space-y-6">
+      <div className="bg-surface-card border border-surface-border rounded-2xl p-6 shadow-[0_1px_2px_rgba(26,29,26,0.04)] space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <span className="text-xs font-medium text-[#2D6A4F] block mb-0.5">
+            <span className="text-xs font-medium text-brand-primary block mb-0.5">
               Category spending
             </span>
-            <h2 className="text-base sm:text-lg font-bold text-neutral-900">
+            <h2 className="text-base sm:text-lg font-medium text-text-primary">
               Estimated Consumption by Category
             </h2>
-            <p className="text-xs text-neutral-500 mt-0.5">
+            <p className="text-xs text-text-secondary mt-0.5">
               Estimated 30-day consumption run rate broken down across essential categories.
             </p>
           </div>
           {categorySpending.length > 0 && (
-            <span className="self-start sm:self-auto text-xs font-semibold px-3 py-1 bg-[#EBF4F0] text-[#2D6A4F] rounded-full border border-[#2D6A4F]/20">
+            <span className="self-start sm:self-auto text-xs font-mono tabular-nums text-text-muted">
               {categorySpending.length} Categor{categorySpending.length === 1 ? 'y' : 'ies'}
             </span>
           )}
@@ -421,32 +424,33 @@ export const AnalyticsPage: React.FC = () => {
 
         {categorySpending.length > 0 ? (
           <div className="space-y-6">
-            {/* Visual Horizontal Distribution (Recharts) */}
+            {/* Visual Horizontal Distribution (Recharts) — one accent on leading category, warm stone on rest */}
             <div className="w-full pt-1">
-              <ResponsiveContainer width="100%" height={Math.max(140, categorySpending.length * 38)}>
+              <ResponsiveContainer width="100%" height={Math.max(160, categorySpending.length * 36)}>
                 <BarChart
                   layout="vertical"
                   data={categorySpending}
-                  margin={{ top: 5, right: 30, left: 10, bottom: 5 }}
+                  margin={{ top: 4, right: 24, left: 8, bottom: 4 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#F0F2F1" />
+                  <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#EFECE6" />
                   <XAxis
                     type="number"
                     unit="%"
                     domain={[0, 100]}
-                    tick={{ fontSize: 11, fill: '#6B7280' }}
-                    axisLine={{ stroke: '#E5E7EB' }}
+                    tick={{ fontSize: 11, fill: '#646964', fontFamily: 'JetBrains Mono, monospace' }}
+                    axisLine={{ stroke: '#E5E3DC' }}
                     tickLine={false}
                   />
                   <YAxis
                     type="category"
                     dataKey="category"
-                    width={130}
-                    tick={{ fontSize: 11, fill: '#374151', fontWeight: 600 }}
-                    axisLine={{ stroke: '#E5E7EB' }}
+                    width={140}
+                    tick={{ fontSize: 12, fill: '#525752', fontWeight: 500 }}
+                    axisLine={{ stroke: '#E5E3DC' }}
                     tickLine={false}
                   />
                   <Tooltip
+                    cursor={{ fill: '#F8F7F4' }}
                     formatter={(value, _name, item) => {
                       const payload = item?.payload as CategorySpending | undefined;
                       return [
@@ -456,46 +460,55 @@ export const AnalyticsPage: React.FC = () => {
                     }}
                     contentStyle={{
                       backgroundColor: '#FFFFFF',
-                      borderRadius: '12px',
-                      border: '1px solid #E8ECE9',
-                      boxShadow: '0 4px 12px rgba(0, 0, 0, 0.06)',
+                      borderRadius: '10px',
+                      border: '1px solid #E5E3DC',
+                      boxShadow: '0 4px 12px rgba(26, 29, 26, 0.06)',
                       fontSize: '12px',
+                      color: '#1A1D1A',
                     }}
                   />
                   <Bar
                     dataKey="percentageOfTotal"
-                    fill="#2D6A4F"
-                    radius={[0, 6, 6, 0]}
-                    maxBarSize={22}
-                    isAnimationActive={!prefersReducedMotion}
-                    animationDuration={300}
-                    animationEasing="ease-out"
-                  />
+                    radius={[0, 4, 4, 0]}
+                    maxBarSize={20}
+                    isAnimationActive={false}
+                  >
+                    {categorySpending.map((entry, idx) => (
+                      <Cell
+                        key={entry.category}
+                        fill={idx === 0 ? '#2D6A4F' : '#CFCBC2'}
+                      />
+                    ))}
+                  </Bar>
                 </BarChart>
               </ResponsiveContainer>
             </div>
 
-            {/* Ranked Category Cards */}
+            {/* Ranked Category Breakdown */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
-              {categorySpending.map((item) => (
+              {categorySpending.map((item, idx) => (
                 <div
                   key={item.category}
-                  className="p-3.5 bg-neutral-50/80 rounded-xl border border-neutral-100 flex flex-col justify-between space-y-2 hover:bg-neutral-100/60 transition-colors"
+                  className="p-3.5 bg-surface-bg rounded-xl border border-surface-border-subtle flex flex-col justify-between gap-2"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-neutral-900 truncate">
+                    <span className="text-xs font-medium text-text-primary truncate">
                       {item.category}
                     </span>
-                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#EBF4F0] text-[#2D6A4F] border border-[#2D6A4F]/20 shrink-0">
+                    <span
+                      className={`text-xs font-mono font-medium tabular-nums shrink-0 ${
+                        idx === 0 ? 'text-brand-primary' : 'text-text-muted'
+                      }`}
+                    >
                       {item.percentageOfTotal}%
                     </span>
                   </div>
-                  <div className="flex items-baseline justify-between pt-1 border-t border-neutral-200/50 text-[11px]">
-                    <span className="font-semibold text-neutral-800 text-sm">
+                  <div className="flex items-baseline justify-between pt-2 border-t border-surface-border-subtle text-xs">
+                    <span className="font-mono font-medium tabular-nums text-text-primary text-sm">
                       ৳{item.monthlyCost.toLocaleString()}
-                      <span className="text-[10px] text-neutral-500 font-normal ml-0.5">/ mo</span>
+                      <span className="text-[11px] font-sans text-text-muted font-normal ml-0.5">/ mo</span>
                     </span>
-                    <span className="text-neutral-400">
+                    <span className="text-text-muted text-[11px] font-mono tabular-nums">
                       {item.productCount} product{item.productCount === 1 ? '' : 's'}
                     </span>
                   </div>
@@ -504,11 +517,11 @@ export const AnalyticsPage: React.FC = () => {
             </div>
           </div>
         ) : (
-          <div className="text-center py-8 bg-neutral-50/70 border border-dashed border-neutral-200/80 rounded-xl">
-            <p className="text-xs text-neutral-700 font-semibold">
+          <div className="text-center py-8 bg-surface-bg border border-dashed border-surface-border rounded-xl">
+            <p className="text-xs text-text-primary font-medium">
               Not enough completed history for category insights.
             </p>
-            <p className="text-[11px] text-neutral-400 mt-1 max-w-sm mx-auto">
+            <p className="text-xs text-text-muted mt-1 max-w-sm mx-auto">
               Complete usage cycles on your essentials to reveal how your monthly consumption divides across categories.
             </p>
           </div>
@@ -518,47 +531,47 @@ export const AnalyticsPage: React.FC = () => {
       {/* Priority 3: COST EFFICIENCY RANKINGS */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {/* Most Cost-Efficient */}
-        <div className="bg-white border border-neutral-200/80 rounded-2xl p-6 shadow-xs space-y-4 flex flex-col justify-between">
+        <div className="bg-surface-card border border-surface-border rounded-2xl p-6 shadow-[0_1px_2px_rgba(26,29,26,0.04)] space-y-4 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="w-2 h-2 rounded-full bg-[#2D6A4F]" />
-              <h3 className="text-sm font-bold text-neutral-900">
+              <span className="w-2 h-2 rounded-full bg-brand-primary" aria-hidden="true" />
+              <h3 className="text-sm font-medium text-text-primary">
                 Most Cost-Efficient Essentials
               </h3>
             </div>
-            <p className="text-xs text-neutral-500">Lowest daily cost of ownership</p>
+            <p className="text-xs text-text-secondary">Lowest daily cost of ownership</p>
           </div>
 
           {costRankings.mostEfficient.length > 0 ? (
-            <div className="space-y-2 divide-y divide-neutral-100">
+            <div className="divide-y divide-surface-border-subtle">
               {costRankings.mostEfficient.map((item) => (
                 <div
                   key={item.product.id}
-                  className="flex items-center justify-between text-xs py-2.5 first:pt-0"
+                  className="flex items-center justify-between text-xs py-2.5 first:pt-0 last:pb-0 gap-3"
                 >
-                  <div className="pr-2">
+                  <div className="min-w-0">
                     <Link
                       to={`/product/${item.product.id}`}
-                      className="font-semibold text-neutral-900 hover:text-[#2D6A4F] transition-colors block"
+                      className="font-medium text-text-primary hover:text-brand-primary transition-colors block truncate"
                     >
                       {item.product.brand && !item.product.name.toLowerCase().startsWith(item.product.brand.toLowerCase())
                         ? `${item.product.brand} `
                         : ''}
                       {item.product.name}
                     </Link>
-                    <span className="text-[11px] text-neutral-400">
+                    <span className="text-[11px] font-mono tabular-nums text-text-muted">
                       Expected: ~{Math.round(item.averageLifespan)}d · ~৳{Math.round(item.monthlyCost)}/mo
                     </span>
                   </div>
-                  <span className="font-bold text-[#2D6A4F] shrink-0 text-sm">
+                  <span className="font-mono font-medium tabular-nums text-brand-primary shrink-0 text-sm">
                     ৳{item.costPerDay.toFixed(2)}/day
                   </span>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="text-center py-6 bg-neutral-50/70 border border-dashed border-neutral-200 rounded-xl">
-              <p className="text-xs text-neutral-400">
+            <div className="text-center py-6 bg-surface-bg border border-dashed border-surface-border rounded-xl">
+              <p className="text-xs text-text-muted">
                 Complete usage cycles to view cost efficiency rankings.
               </p>
             </div>
@@ -566,47 +579,47 @@ export const AnalyticsPage: React.FC = () => {
         </div>
 
         {/* Least Cost-Efficient */}
-        <div className="bg-white border border-neutral-200/80 rounded-2xl p-6 shadow-xs space-y-4 flex flex-col justify-between">
+        <div className="bg-surface-card border border-surface-border rounded-2xl p-6 shadow-[0_1px_2px_rgba(26,29,26,0.04)] space-y-4 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="w-2 h-2 rounded-full bg-status-attention-fill" />
-              <h3 className="text-sm font-bold text-neutral-900">
+              <span className="w-2 h-2 rounded-full bg-status-attention-fill" aria-hidden="true" />
+              <h3 className="text-sm font-medium text-text-primary">
                 Highest Daily Cost Essentials
               </h3>
             </div>
-            <p className="text-xs text-neutral-500">Highest daily cost of ownership</p>
+            <p className="text-xs text-text-secondary">Highest daily cost of ownership</p>
           </div>
 
           {costRankings.leastEfficient.length > 0 ? (
-            <div className="space-y-2 divide-y divide-neutral-100">
+            <div className="divide-y divide-surface-border-subtle">
               {costRankings.leastEfficient.map((item) => (
                 <div
                   key={item.product.id}
-                  className="flex items-center justify-between text-xs py-2.5 first:pt-0"
+                  className="flex items-center justify-between text-xs py-2.5 first:pt-0 last:pb-0 gap-3"
                 >
-                  <div className="pr-2">
+                  <div className="min-w-0">
                     <Link
                       to={`/product/${item.product.id}`}
-                      className="font-semibold text-neutral-900 hover:text-[#2D6A4F] transition-colors block"
+                      className="font-medium text-text-primary hover:text-brand-primary transition-colors block truncate"
                     >
                       {item.product.brand && !item.product.name.toLowerCase().startsWith(item.product.brand.toLowerCase())
                         ? `${item.product.brand} `
                         : ''}
                       {item.product.name}
                     </Link>
-                    <span className="text-[11px] text-neutral-400">
+                    <span className="text-[11px] font-mono tabular-nums text-text-muted">
                       Expected: ~{Math.round(item.averageLifespan)}d · ~৳{Math.round(item.monthlyCost)}/mo
                     </span>
                   </div>
-                  <span className="font-bold text-status-attention-text shrink-0 text-sm">
+                  <span className="font-mono font-medium tabular-nums text-status-attention-text shrink-0 text-sm">
                     ৳{item.costPerDay.toFixed(2)}/day
                   </span>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="text-center py-6 bg-neutral-50/70 border border-dashed border-neutral-200 rounded-xl">
-              <p className="text-xs text-neutral-400">
+            <div className="text-center py-6 bg-surface-bg border border-dashed border-surface-border rounded-xl">
+              <p className="text-xs text-text-muted">
                 Complete usage cycles to view cost efficiency rankings.
               </p>
             </div>
@@ -614,61 +627,73 @@ export const AnalyticsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Priority 4: COST PER DAY COMPARISON CHART */}
-      <div className="bg-white border border-neutral-200/80 rounded-2xl p-6 sm:p-7 shadow-xs space-y-4">
+      {/* Priority 4: COST PER DAY COMPARISON CHART (Horizontal layout prevents X-axis label collision) */}
+      <div className="bg-surface-card border border-surface-border rounded-2xl p-6 shadow-[0_1px_2px_rgba(26,29,26,0.04)] space-y-4">
         <div>
-          <h3 className="text-sm font-bold text-neutral-900">Cost Per Day Comparison</h3>
-          <p className="text-xs text-neutral-500 mt-0.5">
+          <h3 className="text-base font-medium text-text-primary">Cost Per Day Comparison</h3>
+          <p className="text-xs text-text-secondary mt-0.5">
             Normalized cost per day across essentials with completed lifespans (৳/day).
           </p>
         </div>
 
         {chartData.length > 0 ? (
-          <div className="w-full pt-2">
-            <ResponsiveContainer width="100%" height={260}>
+          <div className="w-full pt-1">
+            <ResponsiveContainer width="100%" height={Math.max(240, chartData.length * 34)}>
               <BarChart
+                layout="vertical"
                 data={chartData}
-                margin={{ top: 10, right: 10, left: 0, bottom: 20 }}
+                margin={{ top: 4, right: 24, left: 8, bottom: 4 }}
               >
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F0F2F1" />
+                <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#EFECE6" />
                 <XAxis
-                  dataKey="name"
-                  tick={{ fontSize: 11, fill: '#6B7280' }}
-                  interval={0}
-                  tickLine={false}
-                  axisLine={{ stroke: '#E5E7EB' }}
-                />
-                <YAxis
+                  type="number"
                   domain={[0, 'auto']}
-                  tick={{ fontSize: 11, fill: '#6B7280' }}
+                  tick={{ fontSize: 11, fill: '#646964', fontFamily: 'JetBrains Mono, monospace' }}
                   tickLine={false}
-                  axisLine={{ stroke: '#E5E7EB' }}
+                  axisLine={{ stroke: '#E5E3DC' }}
                   tickFormatter={(val) => `৳${val}`}
                 />
+                <YAxis
+                  type="category"
+                  dataKey="name"
+                  width={180}
+                  tick={{ fontSize: 11, fill: '#525752' }}
+                  tickLine={false}
+                  axisLine={{ stroke: '#E5E3DC' }}
+                  tickFormatter={(label: string) =>
+                    label.length > 26 ? `${label.slice(0, 25)}…` : label
+                  }
+                />
                 <Tooltip
+                  cursor={{ fill: '#F8F7F4' }}
                   formatter={(value) => [`৳${Number(value || 0).toFixed(2)} / day`, 'Cost Per Day']}
                   contentStyle={{
                     backgroundColor: '#FFFFFF',
-                    borderRadius: '12px',
-                    border: '1px solid #E8ECE9',
-                    boxShadow: '0 4px 12px rgba(0, 0, 0, 0.06)',
+                    borderRadius: '10px',
+                    border: '1px solid #E5E3DC',
+                    boxShadow: '0 4px 12px rgba(26, 29, 26, 0.06)',
                     fontSize: '12px',
+                    color: '#1A1D1A',
                   }}
                 />
                 <Bar
                   dataKey="costPerDay"
-                  fill="#2D6A4F"
-                  radius={[6, 6, 0, 0]}
-                  maxBarSize={44}
-                  isAnimationActive={!prefersReducedMotion}
-                  animationDuration={300}
-                  animationEasing="ease-out"
-                />
+                  radius={[0, 4, 4, 0]}
+                  maxBarSize={20}
+                  isAnimationActive={false}
+                >
+                  {chartData.map((entry) => (
+                    <Cell
+                      key={entry.name}
+                      fill={entry.costPerDay === maxCostPerDay ? '#2D6A4F' : '#CFCBC2'}
+                    />
+                  ))}
+                </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>
         ) : (
-          <div className="h-48 w-full bg-neutral-50/80 border border-dashed border-neutral-200 rounded-xl flex items-center justify-center text-xs text-neutral-400 text-center px-4">
+          <div className="h-48 w-full bg-surface-bg border border-dashed border-surface-border rounded-xl flex items-center justify-center text-xs text-text-muted text-center px-4">
             Complete a usage cycle on your products to view the cost comparison chart.
           </div>
         )}

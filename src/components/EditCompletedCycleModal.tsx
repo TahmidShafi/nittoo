@@ -5,6 +5,7 @@
 // ==============================================================================
 
 import React, { useState, useEffect } from 'react';
+import { AlertCircle, X } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { db } from '../lib/dataSource';
 import { ModalShell } from './ModalShell';
@@ -110,34 +111,33 @@ export const EditCompletedCycleModal: React.FC<EditCompletedCycleModalProps> = (
         if (!submitting) onClose();
       }}
       ariaLabelledBy="edit-cycle-title"
-      backdropClassName="bg-black/40 backdrop-blur-xs"
     >
         {/* Header */}
-        <div className="flex items-start justify-between">
+        <div className="flex items-start justify-between gap-3">
           <div>
-            <span className="text-[11px] font-medium text-neutral-500 block mb-1">
+            <span className="text-xs font-mono tabular-nums text-text-muted block mb-1">
               {cycleNumber ? `Cycle #${cycleNumber}` : 'Historical Cycle'}
             </span>
-            <h2 id="edit-cycle-title" className="text-lg font-bold text-neutral-900 tracking-tight">
+            <h2 id="edit-cycle-title" className="text-lg font-medium text-text-primary">
               Edit Completed Cycle
             </h2>
-            <p className="text-xs text-neutral-500 mt-0.5 font-medium">{productName}</p>
+            <p className="text-xs text-text-secondary mt-0.5">{productName}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
             disabled={submitting}
-            className="text-neutral-400 hover:text-neutral-700 text-xl font-bold leading-none p-1.5 rounded-lg hover:bg-neutral-100 transition-colors cursor-pointer"
+            className="text-text-muted hover:text-text-primary p-1.5 rounded-lg hover:bg-surface-subtle transition-colors cursor-pointer"
             aria-label="Close dialog"
           >
-            ×
+            <X size={16} strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
 
         {/* Error Alert */}
         {error && (
-          <div className="p-3.5 rounded-xl bg-status-critical-bg border border-status-critical-border text-status-critical-text text-xs font-medium flex items-start gap-2 animate-page-in">
-            <span className="text-status-critical-text font-bold leading-none mt-0.5">!</span>
+          <div className="p-3 rounded-lg bg-status-critical-bg border border-status-critical-border text-status-critical-text text-xs font-normal flex items-start gap-2 animate-page-in">
+            <AlertCircle size={16} strokeWidth={1.5} className="shrink-0 mt-0.5" aria-hidden="true" />
             <span className="flex-1 leading-relaxed">{error}</span>
           </div>
         )}
@@ -146,7 +146,7 @@ export const EditCompletedCycleModal: React.FC<EditCompletedCycleModalProps> = (
         <form onSubmit={handleSave} className="space-y-4">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label htmlFor="edit-opened-date" className="block text-[11px] font-semibold text-neutral-700 mb-1">
+              <label htmlFor="edit-opened-date" className="block text-xs font-medium text-text-primary mb-1.5">
                 Opened Date
               </label>
               <input
@@ -156,12 +156,12 @@ export const EditCompletedCycleModal: React.FC<EditCompletedCycleModalProps> = (
                 value={openedDate}
                 onChange={(e) => setOpenedDate(e.target.value)}
                 disabled={submitting}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-neutral-200 bg-white text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#2D6A4F]/20 focus:border-[#2D6A4F] transition-all"
+                className="w-full h-10 px-3 text-xs rounded-lg border border-surface-border bg-surface-card text-text-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/15 focus:border-brand-primary"
                 required
               />
             </div>
             <div>
-              <label htmlFor="edit-finished-date" className="block text-[11px] font-semibold text-neutral-700 mb-1">
+              <label htmlFor="edit-finished-date" className="block text-xs font-medium text-text-primary mb-1.5">
                 Finished Date
               </label>
               <input
@@ -172,30 +172,30 @@ export const EditCompletedCycleModal: React.FC<EditCompletedCycleModalProps> = (
                 value={finishedDate}
                 onChange={(e) => setFinishedDate(e.target.value)}
                 disabled={submitting}
-                className="w-full px-3 py-2 text-xs rounded-xl border border-neutral-200 bg-white text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#2D6A4F]/20 focus:border-[#2D6A4F] transition-all"
+                className="w-full h-10 px-3 text-xs rounded-lg border border-surface-border bg-surface-card text-text-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/15 focus:border-brand-primary"
                 required
               />
             </div>
           </div>
 
-          <p className="text-[11px] text-neutral-500 leading-relaxed bg-neutral-50 border border-neutral-100 rounded-xl p-3">
+          <p className="text-xs text-text-secondary leading-relaxed bg-surface-bg border border-surface-border-subtle rounded-xl p-3">
             Correct the dates if you recorded this cycle incorrectly. Related insights will update automatically.
           </p>
 
           {/* Action Buttons */}
-          <div className="flex items-center justify-end gap-2.5 pt-2">
+          <div className="flex items-center justify-end gap-2 pt-2">
             <button
               type="button"
               onClick={onClose}
               disabled={submitting}
-              className="btn-press px-4 py-2 text-xs font-semibold text-neutral-600 hover:text-neutral-900 bg-neutral-100 hover:bg-neutral-200/80 rounded-xl transition-colors cursor-pointer"
+              className="btn-press h-9 px-4 text-xs font-medium text-text-primary bg-surface-card border border-surface-border hover:bg-surface-subtle rounded-lg transition-colors cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="btn-press px-4 py-2 text-xs font-semibold text-white bg-[#2D6A4F] hover:bg-[#24563F] rounded-xl transition-all shadow-xs disabled:opacity-60 cursor-pointer"
+              className="btn-press h-9 px-4 text-xs font-medium text-white bg-brand-primary hover:bg-brand-primary-hover rounded-lg transition-colors disabled:opacity-60 cursor-pointer"
             >
               {submitting ? 'Saving Changes...' : 'Save Changes'}
             </button>

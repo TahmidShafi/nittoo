@@ -4,6 +4,7 @@
 // ==============================================================================
 
 import React, { useEffect, useRef, useState, useCallback } from 'react';
+import { AlertTriangle, Camera, X } from 'lucide-react';
 import { ModalShell } from './ModalShell';
 
 export interface BarcodeScannerModalProps {
@@ -210,18 +211,18 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
         {/* Header */}
         <div className="px-5 py-4 border-b border-stone-800 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="text-emerald-400 text-sm">📷</span>
-            <h2 id="scanner-modal-title" className="text-sm font-semibold tracking-wide">
+            <Camera size={16} strokeWidth={1.5} className="text-brand-leaf" aria-hidden="true" />
+            <h2 id="scanner-modal-title" className="text-sm font-medium">
               Scan Barcode
             </h2>
           </div>
           <button
             type="button"
             onClick={handleClose}
-            className="w-11 h-11 flex items-center justify-center rounded-xl text-stone-400 hover:text-white hover:bg-stone-800 transition-colors cursor-pointer text-lg font-bold"
+            className="w-9 h-9 flex items-center justify-center rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 transition-colors cursor-pointer"
             aria-label="Close barcode scanner"
           >
-            ✕
+            <X size={16} strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
 
@@ -239,11 +240,11 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
 
               {/* Viewfinder Framing Overlay */}
               <div className="absolute inset-0 pointer-events-none flex flex-col items-center justify-center p-6">
-                <div className="relative w-64 h-40 border-2 border-emerald-400/80 rounded-xl shadow-[0_0_0_9999px_rgba(0,0,0,0.45)]">
+                <div className="relative w-64 h-40 border-2 border-brand-leaf/80 rounded-xl shadow-[0_0_0_9999px_rgba(0,0,0,0.45)]">
                   {/* Subtle Target Guide */}
-                  <div className="absolute top-1/2 left-4 right-4 h-0.5 bg-emerald-400/70 -translate-y-1/2 shadow-xs" />
+                  <div className="absolute top-1/2 left-4 right-4 h-0.5 bg-brand-leaf/70 -translate-y-1/2" />
                 </div>
-                <p className="mt-4 text-xs font-medium text-stone-200 bg-black/60 px-3 py-1 rounded-full backdrop-blur-xs">
+                <p className="mt-4 text-xs font-normal text-stone-200 bg-black/60 px-3 py-1 rounded-md backdrop-blur-xs">
                   Point the barcode inside the frame
                 </p>
               </div>
@@ -252,7 +253,7 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
 
           {cameraStatus === 'initializing' && (
             <div className="flex flex-col items-center gap-3 p-6 text-center">
-              <div className="w-8 h-8 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin" />
+              <div className="w-7 h-7 border-2 border-brand-leaf border-t-transparent rounded-full animate-spin" />
               <p className="text-xs text-stone-400">Requesting camera access...</p>
             </div>
           )}
@@ -261,7 +262,7 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
             cameraStatus === 'unsupported' ||
             cameraStatus === 'error') && (
             <div className="flex flex-col items-center gap-3 p-6 text-center max-w-xs">
-              <span className="text-2xl">⚠️</span>
+              <AlertTriangle size={24} strokeWidth={1.5} className="text-status-attention-fill" aria-hidden="true" />
               <p className="text-xs text-stone-300 leading-relaxed">
                 {errorMessage || 'Camera access unavailable.'}
               </p>
@@ -270,12 +271,12 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="px-5 py-4 border-t border-stone-800 bg-stone-900/90 flex items-center justify-between gap-3">
-          <p className="text-[11px] text-stone-400">UPC-A, EAN-13, EAN-8 supported</p>
+        <div className="px-5 py-4 border-t border-stone-800 bg-stone-900 flex items-center justify-between gap-3">
+          <p className="text-xs font-mono text-stone-400">UPC-A, EAN-13, EAN-8 supported</p>
           <button
             type="button"
             onClick={handleClose}
-            className="min-h-[44px] px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 hover:text-white text-xs font-semibold transition-colors cursor-pointer"
+            className="h-9 px-4 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 hover:text-white text-xs font-medium transition-colors cursor-pointer"
           >
             Enter manually
           </button>

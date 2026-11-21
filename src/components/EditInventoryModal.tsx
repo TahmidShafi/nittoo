@@ -5,6 +5,7 @@
 // ==============================================================================
 
 import React, { useState, useEffect } from 'react';
+import { AlertCircle, X } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { db } from '../lib/dataSource';
 import { getTodayLocal } from '../lib/dateUtils';
@@ -201,44 +202,44 @@ export const EditInventoryModal: React.FC<EditInventoryModalProps> = ({
       isOpen={isOpen}
       onClose={onClose}
       ariaLabel={title}
-      panelClassName="w-full max-w-lg bg-white rounded-2xl border border-neutral-200/80 shadow-2xl p-6 sm:p-7 space-y-5 max-h-[90vh] overflow-y-auto"
+      panelClassName="w-full max-w-lg bg-surface-card rounded-2xl border border-surface-border shadow-[0_8px_24px_rgba(26,29,26,0.08)] p-6 space-y-5 max-h-[90vh] overflow-y-auto"
     >
         {/* Header */}
-        <div className="flex items-start justify-between pb-3 border-b border-neutral-100">
+        <div className="flex items-start justify-between gap-3 pb-3 border-b border-surface-border-subtle">
           <div>
-            <span className="text-[10px] font-medium text-[#2D6A4F] block mb-0.5">
-              Inventory Management
+            <span className="text-xs font-medium text-brand-primary block mb-1">
+              Inventory management
             </span>
-            <h2 className="text-lg font-bold text-neutral-900 tracking-tight">{title}</h2>
-            <p className="text-xs text-neutral-500 mt-0.5">{subtitle}</p>
+            <h2 className="text-lg font-medium text-text-primary">{title}</h2>
+            <p className="text-xs text-text-secondary mt-0.5">{subtitle}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-neutral-400 hover:text-neutral-700 text-lg font-bold p-1 cursor-pointer transition-colors"
+            className="text-text-muted hover:text-text-primary p-1.5 rounded-lg hover:bg-surface-subtle cursor-pointer transition-colors"
             aria-label="Close dialog"
           >
-            ×
+            <X size={16} strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
 
         {/* Error Notification */}
         {error && (
-          <div className="p-3.5 rounded-xl bg-status-critical-bg border border-status-critical-border text-status-critical-text text-xs flex items-center gap-2">
-            <span>⚠️</span>
-            <span className="font-medium">{error}</span>
+          <div className="p-3 rounded-lg bg-status-critical-bg border border-status-critical-border text-status-critical-text text-xs flex items-start gap-2">
+            <AlertCircle size={16} strokeWidth={1.5} className="shrink-0 mt-0.5" aria-hidden="true" />
+            <span className="font-normal leading-relaxed">{error}</span>
           </div>
         )}
 
         <form onSubmit={handleSave} className="space-y-5 text-xs">
           {/* Section: Product Details */}
           <div className="space-y-3">
-            <span className="text-[11px] font-medium text-neutral-500 block border-b border-neutral-100 pb-1">
+            <span className="text-xs font-medium text-text-muted block border-b border-surface-border-subtle pb-1.5">
               Product Details
             </span>
 
-            <div className="space-y-1">
-              <label htmlFor="edit-product-name" className="font-medium text-neutral-700 block">
+            <div className="space-y-1.5">
+              <label htmlFor="edit-product-name" className="font-medium text-text-primary block">
                 Product Name <span className="text-status-critical-text">*</span>
               </label>
               <input
@@ -248,14 +249,14 @@ export const EditInventoryModal: React.FC<EditInventoryModalProps> = ({
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. CeraVe Hydrating Cleanser"
                 required
-                className="w-full px-3 py-2 rounded-xl border border-neutral-200/80 bg-neutral-50/50 focus:bg-white focus:outline-none focus:border-[#2D6A4F] focus:ring-2 focus:ring-[#2D6A4F]/15 transition-all"
+                className="w-full h-10 px-3 rounded-lg border border-surface-border bg-surface-bg/60 focus:bg-surface-card text-sm text-text-primary focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="space-y-1">
-                <label htmlFor="edit-brand" className="font-medium text-neutral-700 block">
-                  Brand <span className="text-neutral-400 font-normal">(optional)</span>
+              <div className="space-y-1.5">
+                <label htmlFor="edit-brand" className="font-medium text-text-primary block">
+                  Brand <span className="text-text-muted font-normal">(optional)</span>
                 </label>
                 <input
                   id="edit-brand"
@@ -263,19 +264,19 @@ export const EditInventoryModal: React.FC<EditInventoryModalProps> = ({
                   value={brand}
                   onChange={(e) => setBrand(e.target.value)}
                   placeholder="e.g. CeraVe"
-                  className="w-full px-3 py-2 rounded-xl border border-neutral-200/80 bg-neutral-50/50 focus:bg-white focus:outline-none focus:border-[#2D6A4F] focus:ring-2 focus:ring-[#2D6A4F]/15 transition-all"
+                  className="w-full h-10 px-3 rounded-lg border border-surface-border bg-surface-bg/60 focus:bg-surface-card text-sm text-text-primary focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15"
                 />
               </div>
 
-              <div className="space-y-1">
-                <label htmlFor="edit-category" className="font-medium text-neutral-700 block">
+              <div className="space-y-1.5">
+                <label htmlFor="edit-category" className="font-medium text-text-primary block">
                   Category <span className="text-status-critical-text">*</span>
                 </label>
                 <select
                   id="edit-category"
                   value={category}
                   onChange={(e) => setCategory(e.target.value as ProductCategory)}
-                  className="w-full px-3 py-2 rounded-xl border border-neutral-200/80 bg-neutral-50/50 focus:bg-white focus:outline-none focus:border-[#2D6A4F] focus:ring-2 focus:ring-[#2D6A4F]/15 transition-all cursor-pointer"
+                  className="w-full h-10 px-3 rounded-lg border border-surface-border bg-surface-card text-sm text-text-primary focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15 cursor-pointer"
                 >
                   {CATEGORIES.map((cat) => (
                     <option key={cat} value={cat}>
@@ -287,8 +288,8 @@ export const EditInventoryModal: React.FC<EditInventoryModalProps> = ({
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-1">
-                <label htmlFor="edit-size-val" className="font-medium text-neutral-700 block">
+              <div className="space-y-1.5">
+                <label htmlFor="edit-size-val" className="font-medium text-text-primary block">
                   Size Value
                 </label>
                 <input
@@ -299,19 +300,19 @@ export const EditInventoryModal: React.FC<EditInventoryModalProps> = ({
                   value={sizeValue}
                   onChange={(e) => setSizeValue(e.target.value)}
                   placeholder="e.g. 236"
-                  className="w-full px-3 py-2 rounded-xl border border-neutral-200/80 bg-neutral-50/50 focus:bg-white focus:outline-none focus:border-[#2D6A4F] focus:ring-2 focus:ring-[#2D6A4F]/15 transition-all"
+                  className="w-full h-10 px-3 rounded-lg border border-surface-border bg-surface-bg/60 focus:bg-surface-card text-sm font-mono tabular-nums text-text-primary focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15"
                 />
               </div>
 
-              <div className="space-y-1">
-                <label htmlFor="edit-size-unit" className="font-medium text-neutral-700 block">
+              <div className="space-y-1.5">
+                <label htmlFor="edit-size-unit" className="font-medium text-text-primary block">
                   Unit
                 </label>
                 <select
                   id="edit-size-unit"
                   value={sizeUnit}
                   onChange={(e) => setSizeUnit(e.target.value as SizeUnit)}
-                  className="w-full px-3 py-2 rounded-xl border border-neutral-200/80 bg-neutral-50/50 focus:bg-white focus:outline-none focus:border-[#2D6A4F] focus:ring-2 focus:ring-[#2D6A4F]/15 transition-all cursor-pointer"
+                  className="w-full h-10 px-3 rounded-lg border border-surface-border bg-surface-card text-sm text-text-primary focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15 cursor-pointer"
                 >
                   {SIZE_UNITS.map((u) => (
                     <option key={u} value={u}>
@@ -325,13 +326,13 @@ export const EditInventoryModal: React.FC<EditInventoryModalProps> = ({
 
           {/* Section: Purchase Details */}
           <div className="space-y-3 pt-2">
-            <span className="text-[11px] font-medium text-neutral-500 block border-b border-neutral-100 pb-1">
+            <span className="text-xs font-medium text-text-muted block border-b border-surface-border-subtle pb-1.5">
               Purchase Details
             </span>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="space-y-1 sm:col-span-1">
-                <label htmlFor="edit-purchase-date" className="font-medium text-neutral-700 block">
+              <div className="space-y-1.5 sm:col-span-1">
+                <label htmlFor="edit-purchase-date" className="font-medium text-text-primary block">
                   Purchase Date <span className="text-status-critical-text">*</span>
                 </label>
                 <input
@@ -341,12 +342,12 @@ export const EditInventoryModal: React.FC<EditInventoryModalProps> = ({
                   max={today}
                   onChange={(e) => setPurchaseDate(e.target.value)}
                   required
-                  className="w-full px-3 py-2 rounded-xl border border-neutral-200/80 bg-neutral-50/50 focus:bg-white focus:outline-none focus:border-[#2D6A4F] focus:ring-2 focus:ring-[#2D6A4F]/15 transition-all cursor-pointer"
+                  className="w-full h-10 px-3 rounded-lg border border-surface-border bg-surface-card text-sm text-text-primary focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15 cursor-pointer"
                 />
               </div>
 
-              <div className="space-y-1 sm:col-span-1">
-                <label htmlFor="edit-price" className="font-medium text-neutral-700 block">
+              <div className="space-y-1.5 sm:col-span-1">
+                <label htmlFor="edit-price" className="font-medium text-text-primary block">
                   Price (৳) <span className="text-status-critical-text">*</span>
                 </label>
                 <input
@@ -358,12 +359,12 @@ export const EditInventoryModal: React.FC<EditInventoryModalProps> = ({
                   onChange={(e) => setPrice(e.target.value)}
                   placeholder="0"
                   required
-                  className="w-full px-3 py-2 rounded-xl border border-neutral-200/80 bg-neutral-50/50 focus:bg-white focus:outline-none focus:border-[#2D6A4F] focus:ring-2 focus:ring-[#2D6A4F]/15 transition-all"
+                  className="w-full h-10 px-3 rounded-lg border border-surface-border bg-surface-bg/60 focus:bg-surface-card text-sm font-mono tabular-nums text-text-primary focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15"
                 />
               </div>
 
-              <div className="space-y-1 sm:col-span-1">
-                <label htmlFor="edit-currency" className="font-medium text-neutral-700 block">
+              <div className="space-y-1.5 sm:col-span-1">
+                <label htmlFor="edit-currency" className="font-medium text-text-primary block">
                   Currency
                 </label>
                 <input
@@ -371,13 +372,13 @@ export const EditInventoryModal: React.FC<EditInventoryModalProps> = ({
                   type="text"
                   value={currency}
                   onChange={(e) => setCurrency(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-neutral-200/80 bg-neutral-50/50 focus:bg-white focus:outline-none focus:border-[#2D6A4F] focus:ring-2 focus:ring-[#2D6A4F]/15 transition-all"
+                  className="w-full h-10 px-3 rounded-lg border border-surface-border bg-surface-bg/60 focus:bg-surface-card text-sm font-mono text-text-primary focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15"
                 />
               </div>
             </div>
 
-            <div className="space-y-1">
-              <label htmlFor="edit-purchase-size-value" className="font-medium text-neutral-700 block">
+            <div className="space-y-1.5">
+              <label htmlFor="edit-purchase-size-value" className="font-medium text-text-primary block">
                 Pack size (if different)
               </label>
               <div className="flex items-center gap-2">
@@ -389,18 +390,18 @@ export const EditInventoryModal: React.FC<EditInventoryModalProps> = ({
                   value={purchaseSizeValue}
                   onChange={(e) => setPurchaseSizeValue(e.target.value)}
                   placeholder={sizeValue || 'Optional'}
-                  className="flex-1 px-3 py-2 rounded-xl border border-neutral-200/80 bg-neutral-50/50 focus:bg-white focus:outline-none focus:border-[#2D6A4F] focus:ring-2 focus:ring-[#2D6A4F]/15 transition-all"
+                  className="flex-1 h-10 px-3 rounded-lg border border-surface-border bg-surface-bg/60 focus:bg-surface-card text-sm font-mono tabular-nums text-text-primary focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15"
                 />
                 {(sizeValue ? sizeUnit : product.size_unit) && (
-                  <span className="px-3 py-2 rounded-xl border border-neutral-200 bg-neutral-100 text-xs font-semibold text-neutral-600">
+                  <span className="h-10 px-3 inline-flex items-center rounded-lg border border-surface-border bg-surface-subtle text-xs font-mono text-text-secondary">
                     {sizeValue ? sizeUnit : product.size_unit}
                   </span>
                 )}
               </div>
             </div>
 
-            <div className="space-y-1">
-              <label htmlFor="edit-store-vendor" className="font-medium text-neutral-700 block">
+            <div className="space-y-1.5">
+              <label htmlFor="edit-store-vendor" className="font-medium text-text-primary block">
                 Store / Vendor
               </label>
               <input
@@ -409,9 +410,9 @@ export const EditInventoryModal: React.FC<EditInventoryModalProps> = ({
                 value={storeVendor}
                 onChange={(e) => setStoreVendor(e.target.value)}
                 placeholder="e.g. Shajgoj, Daraz, local pharmacy"
-                className="w-full px-3 py-2 rounded-xl border border-neutral-200/80 bg-neutral-50/50 focus:bg-white focus:outline-none focus:border-[#2D6A4F] focus:ring-2 focus:ring-[#2D6A4F]/15 transition-all placeholder:text-neutral-400"
+                className="w-full h-10 px-3 rounded-lg border border-surface-border bg-surface-bg/60 focus:bg-surface-card text-sm text-text-primary focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15 placeholder:text-text-muted/70"
               />
-              <p className="text-[11px] text-neutral-400">
+              <p className="text-xs text-text-muted">
                 Optional — where you bought this purchase.
               </p>
             </div>
@@ -420,12 +421,12 @@ export const EditInventoryModal: React.FC<EditInventoryModalProps> = ({
           {/* Section: Usage Details (Active Bottle Only) */}
           {mode === 'active_bottle' && (
             <div className="space-y-3 pt-2">
-              <span className="text-[11px] font-medium text-neutral-500 block border-b border-neutral-100 pb-1">
+              <span className="text-xs font-medium text-text-muted block border-b border-surface-border-subtle pb-1.5">
                 Usage Details
               </span>
 
-              <div className="space-y-1">
-                <label htmlFor="edit-opened-date" className="font-medium text-neutral-700 block">
+              <div className="space-y-1.5">
+                <label htmlFor="edit-opened-date" className="font-medium text-text-primary block">
                   Opened Date <span className="text-status-critical-text">*</span>
                 </label>
                 <input
@@ -436,9 +437,9 @@ export const EditInventoryModal: React.FC<EditInventoryModalProps> = ({
                   max={today}
                   onChange={(e) => setOpenedDate(e.target.value)}
                   required
-                  className="w-full px-3 py-2 rounded-xl border border-neutral-200/80 bg-neutral-50/50 focus:bg-white focus:outline-none focus:border-[#2D6A4F] focus:ring-2 focus:ring-[#2D6A4F]/15 transition-all cursor-pointer"
+                  className="w-full h-10 px-3 rounded-lg border border-surface-border bg-surface-card text-sm text-text-primary focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15 cursor-pointer"
                 />
-                <p className="text-[11px] text-neutral-400 mt-1">
+                <p className="text-xs text-text-muted mt-1">
                   Must be on or after purchase date ({purchaseDate || 'N/A'}) and cannot be in the future.
                 </p>
               </div>
@@ -446,19 +447,19 @@ export const EditInventoryModal: React.FC<EditInventoryModalProps> = ({
           )}
 
           {/* Actions */}
-          <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-neutral-100">
+          <div className="flex items-center justify-end gap-2 pt-4 border-t border-surface-border-subtle">
             <button
               type="button"
               onClick={onClose}
               disabled={submitting}
-              className="btn-press px-4 py-2 rounded-xl bg-neutral-100 hover:bg-neutral-200/80 text-neutral-700 font-medium transition-colors cursor-pointer"
+              className="btn-press h-9 px-4 rounded-lg bg-surface-card border border-surface-border hover:bg-surface-subtle text-text-primary font-medium transition-colors cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="btn-press px-4 py-2 rounded-xl bg-[#2D6A4F] hover:bg-[#24563F] text-white font-semibold transition-all shadow-xs disabled:opacity-60 cursor-pointer flex items-center gap-1.5"
+              className="btn-press h-9 px-4 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-white font-medium transition-colors disabled:opacity-60 cursor-pointer flex items-center gap-1.5"
             >
               {submitting ? 'Saving...' : 'Save Changes'}
             </button>

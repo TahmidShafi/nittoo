@@ -30,8 +30,8 @@ export const LifespanBar: React.FC<LifespanBarProps> = ({
 
   if (!layout) {
     return (
-      <div className={`${heightClass} w-full bg-neutral-100 rounded-full overflow-hidden`} aria-hidden="true">
-        <div className="h-full w-full bg-neutral-200/50 rounded-full" />
+      <div className={`${heightClass} w-full bg-surface-track rounded-full overflow-hidden`} aria-hidden="true">
+        <div className="h-full w-full bg-surface-border/60 rounded-full" />
       </div>
     );
   }
@@ -44,13 +44,13 @@ export const LifespanBar: React.FC<LifespanBarProps> = ({
 
   return (
     <div
-      className={`relative ${heightClass} w-full bg-neutral-100 rounded-full overflow-hidden`}
+      className={`relative ${heightClass} w-full bg-surface-track rounded-full overflow-hidden`}
       aria-hidden="true"
     >
       {/* P10-P90 Forecast Range Band */}
       {layout.bandStartPercent !== null && layout.bandWidthPercent !== null && (
         <div
-          className="absolute inset-y-0 bg-primary-200/55 animate-range-band"
+          className="absolute inset-y-0 bg-primary-200/60 animate-range-band"
           style={{
             left: `${layout.bandStartPercent}%`,
             width: `${layout.bandWidthPercent}%`,
@@ -66,14 +66,14 @@ export const LifespanBar: React.FC<LifespanBarProps> = ({
 
       {/* Expected Lifespan Tick */}
       <div
-        className="absolute inset-y-0 w-0.5 bg-neutral-500/70 animate-range-band"
+        className="absolute inset-y-0 w-[1.5px] bg-text-muted/70 animate-range-band"
         style={{ left: `calc(${layout.expectedPercent}% - 1px)` }}
       />
 
       {/* Today Marker */}
       {layout.fillPercent > 0 && layout.fillPercent < 100 && (
         <div
-          className="absolute inset-y-0 w-0.5 bg-neutral-900/80 animate-range-band"
+          className="absolute inset-y-0 w-[1.5px] bg-text-primary/85 animate-range-band"
           style={{ left: `calc(${layout.fillPercent}% - 1px)` }}
         />
       )}

@@ -5,6 +5,7 @@
 // ==============================================================================
 
 import React, { useState, useEffect } from 'react';
+import { AlertCircle } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { ModalShell } from './ModalShell';
 
@@ -90,26 +91,25 @@ export const ChangeEmailModal: React.FC<ChangeEmailModalProps> = ({
         if (!submitting) onClose();
       }}
       ariaLabelledBy="change-email-title"
-      backdropClassName="bg-black/40 backdrop-blur-xs"
     >
         <div>
-          <span className="text-[11px] font-medium text-neutral-500 block mb-1">
-            ACCOUNT SECURITY
+          <span className="text-xs font-medium text-brand-primary block mb-1">
+            Account security
           </span>
-          <h2 id="change-email-title" className="text-xl font-bold tracking-tight text-neutral-900">
+          <h2 id="change-email-title" className="text-lg font-medium text-text-primary">
             Change Email
           </h2>
-          <p className="text-xs text-neutral-500 mt-1 leading-relaxed">
+          <p className="text-xs text-text-secondary mt-1 leading-relaxed">
             Update the email address associated with your personal Nittoo account.
           </p>
         </div>
 
         {error && (
           <div
-            className="p-3.5 rounded-xl bg-status-critical-bg border border-status-critical-border text-xs text-status-critical-text font-medium flex items-start gap-2"
+            className="p-3 rounded-lg bg-status-critical-bg border border-status-critical-border text-xs text-status-critical-text font-normal flex items-start gap-2"
             role="alert"
           >
-            <span className="font-bold shrink-0">!</span>
+            <AlertCircle size={16} strokeWidth={1.5} className="shrink-0 mt-0.5" aria-hidden="true" />
             <span>{error}</span>
           </div>
         )}
@@ -117,17 +117,17 @@ export const ChangeEmailModal: React.FC<ChangeEmailModalProps> = ({
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Current Email Display */}
           <div>
-            <label className="block text-xs font-semibold text-neutral-500 mb-1">
+            <label className="block text-xs font-medium text-text-muted mb-1.5">
               Current email
             </label>
-            <div className="px-3.5 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200/70 text-xs font-medium text-neutral-600 select-all">
+            <div className="h-10 px-3 flex items-center rounded-lg bg-surface-bg border border-surface-border text-xs font-mono text-text-secondary select-all">
               {currentEmail}
             </div>
           </div>
 
           {/* New Email Input */}
           <div>
-            <label htmlFor="new-email" className="block text-xs font-semibold text-neutral-700 mb-1">
+            <label htmlFor="new-email" className="block text-[13px] font-medium text-text-primary mb-1.5">
               New email
             </label>
             <input
@@ -139,13 +139,13 @@ export const ChangeEmailModal: React.FC<ChangeEmailModalProps> = ({
               autoComplete="email"
               required
               disabled={submitting}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-xs text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#2D6A4F]/20 focus:border-[#2D6A4F] transition-all disabled:bg-neutral-50 min-h-[44px]"
+              className="w-full h-10 px-3 rounded-lg border border-surface-border text-sm text-text-primary placeholder:text-text-muted/70 focus:outline-none focus:ring-2 focus:ring-brand-primary/15 focus:border-brand-primary bg-surface-bg/60 focus:bg-surface-card disabled:opacity-60"
             />
           </div>
 
           {/* Confirm New Email Input */}
           <div>
-            <label htmlFor="confirm-email" className="block text-xs font-semibold text-neutral-700 mb-1">
+            <label htmlFor="confirm-email" className="block text-[13px] font-medium text-text-primary mb-1.5">
               Confirm new email
             </label>
             <input
@@ -157,24 +157,24 @@ export const ChangeEmailModal: React.FC<ChangeEmailModalProps> = ({
               autoComplete="email"
               required
               disabled={submitting}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-xs text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#2D6A4F]/20 focus:border-[#2D6A4F] transition-all disabled:bg-neutral-50 min-h-[44px]"
+              className="w-full h-10 px-3 rounded-lg border border-surface-border text-sm text-text-primary placeholder:text-text-muted/70 focus:outline-none focus:ring-2 focus:ring-brand-primary/15 focus:border-brand-primary bg-surface-bg/60 focus:bg-surface-card disabled:opacity-60"
             />
           </div>
 
           {/* Dialog Action Buttons */}
-          <div className="pt-3 border-t border-neutral-100 flex items-center justify-end gap-2.5">
+          <div className="pt-3 border-t border-surface-border-subtle flex items-center justify-end gap-2">
             <button
               type="button"
               onClick={onClose}
               disabled={submitting}
-              className="btn-press min-h-[44px] px-4 py-2 rounded-xl border border-neutral-200 hover:bg-neutral-50 text-neutral-700 text-xs font-semibold transition-all disabled:opacity-60 cursor-pointer"
+              className="btn-press h-9 px-4 rounded-lg border border-surface-border bg-surface-card hover:bg-surface-subtle text-text-primary text-xs font-medium transition-colors disabled:opacity-60 cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="btn-press min-h-[44px] px-5 py-2 rounded-xl bg-[#2D6A4F] hover:bg-[#24563F] text-white text-xs font-semibold transition-all shadow-xs disabled:opacity-60 cursor-pointer flex items-center justify-center gap-1.5"
+              className="btn-press h-9 px-4 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-medium transition-colors disabled:opacity-60 cursor-pointer inline-flex items-center justify-center gap-1.5"
             >
               {submitting ? 'Updating...' : 'Change Email'}
             </button>

@@ -94,8 +94,8 @@ export function getConfidenceBadgeStyles(state: ConfidenceState): {
   switch (state) {
     case 'no_data':
       return {
-        badgeClass: 'bg-neutral-100 text-neutral-600 border border-neutral-200/60',
-        dotClass: 'bg-neutral-400',
+        badgeClass: 'bg-surface-subtle text-text-secondary border border-surface-border',
+        dotClass: 'bg-text-muted',
       };
     case 'early':
       return {
@@ -104,18 +104,18 @@ export function getConfidenceBadgeStyles(state: ConfidenceState): {
       };
     case 'developing':
       return {
-        badgeClass: 'bg-neutral-100 text-neutral-700 border border-neutral-200/80',
-        dotClass: 'bg-neutral-500',
+        badgeClass: 'bg-surface-subtle text-text-primary border border-surface-border',
+        dotClass: 'bg-text-secondary',
       };
     case 'reliable':
       return {
-        badgeClass: 'bg-[#EBF4F0] text-[#2D6A4F] border border-[#2D6A4F]/20',
-        dotClass: 'bg-[#2D6A4F]',
+        badgeClass: 'bg-status-healthy-bg text-status-healthy-text border border-status-healthy-border',
+        dotClass: 'bg-status-healthy-fill',
       };
     case 'strong_history':
       return {
-        badgeClass: 'bg-[#EBF4F0] text-[#24563F] border border-[#2D6A4F]/30 font-semibold',
-        dotClass: 'bg-[#24563F]',
+        badgeClass: 'bg-status-healthy-bg text-brand-primary-hover border border-status-healthy-border font-medium',
+        dotClass: 'bg-brand-primary-hover',
       };
   }
 }

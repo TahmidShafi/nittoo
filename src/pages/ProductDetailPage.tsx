@@ -6,9 +6,20 @@
 import React, { useEffect, useState, useCallback, useMemo, useRef } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import {
+  AlertCircle,
+  AlertTriangle,
+  ArrowLeft,
+  ArrowLeftRight,
+  BarChart3,
+  Check,
+  Plus,
+  X,
+} from 'lucide-react';
+import {
   ResponsiveContainer,
   BarChart,
   Bar,
+  Cell,
   XAxis,
   YAxis,
   Tooltip,
@@ -40,7 +51,6 @@ import {
 import { FinishUsageModal, type FinishUsageSummary } from '../components/FinishUsageModal';
 import { Toast } from '../components/Toast';
 import { LifespanBar } from '../components/LifespanBar';
-import { useReducedMotion } from '../hooks/useReducedMotion';
 import { EditInventoryModal } from '../components/EditInventoryModal';
 import { EditCompletedCycleModal } from '../components/EditCompletedCycleModal';
 import { DeleteCompletedCycleModal } from '../components/DeleteCompletedCycleModal';
@@ -65,7 +75,6 @@ export const ProductDetailPage: React.FC = () => {
 
   const [loading, setLoading] = useState<boolean>(() => !cachedEntry);
   const [error, setError] = useState<string | null>(null);
-  const prefersReducedMotion = useReducedMotion();
 
   // Stale-while-revalidate refs
   const isInitialLoad = useRef(!cachedEntry);
@@ -487,21 +496,21 @@ export const ProductDetailPage: React.FC = () => {
   if (loading) {
     return (
       <div className="space-y-6">
-        <div className="h-4 w-32 skeleton-shimmer rounded" />
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-neutral-200">
+        <div className="h-4 w-32 skeleton-shimmer rounded-md" />
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-surface-border">
           <div className="space-y-2 w-full max-w-md">
-            <div className="h-4 w-36 skeleton-shimmer rounded" />
-            <div className="h-8 w-64 skeleton-shimmer rounded" />
+            <div className="h-4 w-36 skeleton-shimmer rounded-md" />
+            <div className="h-8 w-64 skeleton-shimmer rounded-lg" />
           </div>
-          <div className="h-10 w-44 skeleton-shimmer rounded-xl shrink-0" />
+          <div className="h-10 w-44 skeleton-shimmer rounded-lg shrink-0" />
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-24 skeleton-shimmer border border-neutral-200 rounded-2xl p-4" />
+            <div key={i} className="h-24 skeleton-shimmer border border-surface-border rounded-2xl p-4" />
           ))}
         </div>
-        <div className="h-44 skeleton-shimmer border border-neutral-200 rounded-2xl p-5" />
-        <div className="h-64 skeleton-shimmer border border-neutral-200 rounded-2xl p-5" />
+        <div className="h-44 skeleton-shimmer border border-surface-border rounded-2xl p-5" />
+        <div className="h-64 skeleton-shimmer border border-surface-border rounded-2xl p-5" />
       </div>
     );
   }
@@ -510,17 +519,18 @@ export const ProductDetailPage: React.FC = () => {
   if (error || !history) {
     return (
       <div className="max-w-xl mx-auto py-16 text-center space-y-4">
-        <div className="w-12 h-12 rounded-2xl bg-status-critical-bg text-status-critical-text flex items-center justify-center mx-auto text-xl font-bold">
-          !
+        <div className="w-12 h-12 rounded-xl bg-status-critical-bg text-status-critical-text flex items-center justify-center mx-auto">
+          <AlertCircle size={20} strokeWidth={1.5} aria-hidden="true" />
         </div>
-        <h2 className="text-xl font-bold text-neutral-900">Unable to load essential</h2>
-        <p className="text-xs text-neutral-500">{error || 'This product could not be found or you do not have permission to view it.'}</p>
+        <h2 className="text-xl font-medium text-text-primary">Unable to load essential</h2>
+        <p className="text-xs text-text-secondary">{error || 'This product could not be found or you do not have permission to view it.'}</p>
         <div className="pt-2">
           <Link
             to="/dashboard"
-            className="btn-press inline-flex items-center gap-1.5 min-h-[42px] px-5 py-2.5 rounded-xl bg-[#2D6A4F] text-white text-xs font-semibold hover:bg-[#24563F] transition-colors shadow-xs"
+            className="btn-press inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-brand-primary text-white text-xs font-medium hover:bg-brand-primary-hover transition-colors"
           >
-            ← Back to Dashboard
+            <ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" />
+            <span>Back to Dashboard</span>
           </Link>
         </div>
       </div>
@@ -535,56 +545,51 @@ export const ProductDetailPage: React.FC = () => {
       <div>
         <Link
           to="/dashboard"
-          className="btn-press inline-flex items-center gap-1.5 text-xs font-medium text-neutral-500 hover:text-neutral-900 transition-colors py-1"
+          className="btn-press inline-flex items-center gap-1.5 text-xs font-medium text-text-secondary hover:text-text-primary transition-colors py-1"
         >
-          <span>←</span>
+          <ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" />
           <span>Back to Essentials</span>
         </Link>
       </div>
 
       {/* Product Header Card */}
-      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 pb-6 border-b border-neutral-200/80">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-6 border-b border-surface-border">
         <div>
-          <div className="flex flex-wrap items-center gap-2 mb-2">
-            <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-neutral-100/90 text-neutral-700">
+          <div className="flex flex-wrap items-center gap-2 mb-2 text-xs text-text-secondary">
+            <span className="font-medium px-2 py-0.5 rounded-md bg-surface-subtle text-text-primary">
               {product.category}
             </span>
             {product.brand && (
-              <span className="text-xs text-neutral-500 font-medium">{product.brand}</span>
+              <span className="font-medium text-text-secondary">{product.brand}</span>
             )}
             {product.size_value && (
               <>
-                <span className="text-neutral-300">•</span>
-                <span className="text-xs text-neutral-500 font-medium">
+                <span className="text-surface-border" aria-hidden="true">·</span>
+                <span className="font-mono tabular-nums text-text-muted">
                   {product.size_value} {product.size_unit}
                 </span>
               </>
             )}
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900">
+          <h1 className="text-2xl sm:text-[30px] font-medium tracking-[-0.02em] text-text-primary leading-tight">
             {product.name}
           </h1>
         </div>
 
-        <div className="flex items-center gap-2.5 w-full sm:w-auto shrink-0 flex-wrap sm:flex-nowrap">
+        <div className="flex items-center gap-2 w-full sm:w-auto shrink-0 flex-wrap sm:flex-nowrap">
           <Link
             to={`/compare?base=${product.id}`}
-            className="btn-press w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3.5 py-2.5 rounded-xl border border-neutral-200/80 hover:bg-neutral-50 text-neutral-700 text-xs sm:text-sm font-semibold transition-all shadow-xs cursor-pointer"
+            className="btn-press w-full sm:w-auto inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg bg-surface-card border border-surface-border hover:bg-surface-subtle text-text-primary text-sm font-medium transition-colors cursor-pointer"
           >
-            <svg className="w-4 h-4 text-neutral-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="m16 3 4 4-4 4" />
-              <path d="M20 7H4" />
-              <path d="m8 21-4-4 4-4" />
-              <path d="M4 17h16" />
-            </svg>
+            <ArrowLeftRight size={16} strokeWidth={1.5} className="text-text-muted" aria-hidden="true" />
             <span>Compare</span>
           </Link>
           <button
             type="button"
             onClick={handleAddInventory}
-            className="btn-press w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 py-2.5 rounded-xl bg-[#2D6A4F] hover:bg-[#24563F] text-white text-xs sm:text-sm font-semibold transition-all shadow-xs cursor-pointer"
+            className="btn-press w-full sm:w-auto inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-medium transition-colors cursor-pointer"
           >
-            <span className="text-base leading-none font-bold">+</span>
+            <Plus size={16} strokeWidth={1.5} aria-hidden="true" />
             <span>Add Inventory</span>
           </button>
         </div>
@@ -592,29 +597,29 @@ export const ProductDetailPage: React.FC = () => {
 
       {/* Active Bottle Hero Card OR No Active Bottle Banner */}
       {activeUsageData ? (
-        <div className="bg-white border border-neutral-200/80 rounded-2xl p-6 sm:p-7 shadow-xs space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="bg-surface-card border border-surface-border rounded-2xl p-6 shadow-[0_1px_2px_rgba(26,29,26,0.04)] space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#2D6A4F] animate-pulse" />
-                <h2 className="text-base font-bold text-neutral-900">Current In-Use Bottle</h2>
+                <span className="w-2 h-2 rounded-full bg-brand-primary" aria-hidden="true" />
+                <h2 className="text-base font-medium text-text-primary">Current In-Use Bottle</h2>
               </div>
-              <p className="text-xs text-neutral-500 mt-0.5">
-                Opened {formatDisplayDate(activeUsageData.active.opened_date)}
+              <p className="text-xs text-text-secondary mt-1 flex items-center flex-wrap gap-x-1.5 gap-y-0.5">
+                <span>Opened {formatDisplayDate(activeUsageData.active.opened_date)}</span>
                 {activePurchase && (
                   <>
-                    <span className="text-neutral-300 mx-1.5">•</span>
+                    <span className="text-surface-border" aria-hidden="true">·</span>
                     <span>Purchased {formatDisplayDate(activePurchase.purchase_date)}</span>
-                    <span className="text-neutral-300 mx-1.5">•</span>
-                    <span>
+                    <span className="text-surface-border" aria-hidden="true">·</span>
+                    <span className="font-mono tabular-nums">
                       ৳{activePurchase.price.toLocaleString()} {activePurchase.currency || 'BDT'}
                     </span>
                     {(() => {
                       const eff = getEffectiveSize(activePurchase, product);
                       return eff.size_value ? (
                         <>
-                          <span className="text-neutral-300 mx-1.5">•</span>
-                          <span>
+                          <span className="text-surface-border" aria-hidden="true">·</span>
+                          <span className="font-mono tabular-nums">
                             {eff.size_value} {eff.size_unit}
                           </span>
                         </>
@@ -622,7 +627,7 @@ export const ProductDetailPage: React.FC = () => {
                     })()}
                     {activePurchase.store_vendor && (
                       <>
-                        <span className="text-neutral-300 mx-1.5">•</span>
+                        <span className="text-surface-border" aria-hidden="true">·</span>
                         <span>Store / Vendor: {activePurchase.store_vendor}</span>
                       </>
                     )}
@@ -631,34 +636,47 @@ export const ProductDetailPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="flex items-center gap-2 sm:gap-3 flex-wrap sm:flex-nowrap">
+            <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap shrink-0">
               {activeUsageData.urgencyState === 'overdue' ? (
-                <span className="text-xs font-semibold text-status-critical-text bg-status-critical-bg border border-status-critical-border px-3 py-1 rounded-full flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-status-critical-fill animate-pulse" />
+                <span className="text-xs font-mono font-medium tabular-nums text-status-critical-text bg-status-critical-bg border border-status-critical-border px-2.5 py-1 rounded-md inline-flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-status-critical-fill" aria-hidden="true" />
                   <span>Overdue by {activeUsageData.overdueDays} day{activeUsageData.overdueDays === 1 ? '' : 's'}</span>
                 </span>
               ) : activeUsageData.urgencyState === 'running_soon' ? (
-                <span className="text-xs font-semibold text-[#2D6A4F] bg-[#EBF4F0] border border-[#2D6A4F]/20 px-3 py-1 rounded-full flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#2D6A4F]" />
+                <span
+                  className={`text-xs font-mono font-medium tabular-nums px-2.5 py-1 rounded-md border inline-flex items-center gap-1.5 ${
+                    activeUsageData.predictedRemaining !== null && activeUsageData.predictedRemaining < 14
+                      ? 'text-status-attention-text bg-status-attention-bg border-status-attention-border'
+                      : 'text-status-healthy-text bg-status-healthy-bg border-status-healthy-border'
+                  }`}
+                >
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      activeUsageData.predictedRemaining !== null && activeUsageData.predictedRemaining < 14
+                        ? 'bg-status-attention-fill'
+                        : 'bg-status-healthy-fill'
+                    }`}
+                    aria-hidden="true"
+                  />
                   <span>{activeUsageData.predictedRemaining} day{activeUsageData.predictedRemaining === 1 ? '' : 's'} left</span>
                 </span>
               ) : (
-                <span className="text-xs font-medium text-neutral-600 bg-neutral-100 px-3 py-1 rounded-full">
-                  First Cycle • Learning baseline
+                <span className="text-xs font-normal text-status-learning-text bg-status-learning-bg border border-status-learning-border px-2.5 py-1 rounded-md">
+                  First Cycle · Learning baseline
                 </span>
               )}
 
               <button
                 type="button"
                 onClick={handleOpenEditActive}
-                className="btn-press px-3.5 py-1.5 rounded-xl bg-neutral-100 hover:bg-neutral-200/80 text-neutral-700 text-xs font-medium transition-colors cursor-pointer"
+                className="btn-press h-8 px-3 rounded-lg bg-surface-card border border-surface-border hover:bg-surface-subtle text-text-primary text-xs font-medium transition-colors cursor-pointer"
               >
                 Edit
               </button>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(true)}
-                className="btn-press px-3.5 py-1.5 rounded-xl bg-neutral-100 hover:bg-neutral-200/80 text-neutral-700 text-xs font-medium transition-colors cursor-pointer"
+                className="btn-press h-8 px-3 rounded-lg bg-surface-card border border-surface-border hover:bg-surface-subtle text-text-primary text-xs font-medium transition-colors cursor-pointer"
               >
                 Mark Finished
               </button>
@@ -666,17 +684,17 @@ export const ProductDetailPage: React.FC = () => {
           </div>
 
           {/* Progress Bar & Status */}
-          <div className="space-y-2 pt-2 border-t border-neutral-100">
-            <div className="flex justify-between items-center text-xs text-neutral-600 flex-wrap gap-1">
+          <div className="space-y-2.5 pt-4 border-t border-surface-border-subtle">
+            <div className="flex justify-between items-center text-xs text-text-secondary flex-wrap gap-1">
               <span>
-                Day <strong className="font-semibold text-neutral-900">{activeUsageData.daysUsed}</strong> in use
+                Day <strong className="font-mono font-medium tabular-nums text-text-primary">{activeUsageData.daysUsed}</strong> in use
               </span>
               {activeUsageData.urgencyState === 'overdue' ? (
-                <span className="text-xs font-semibold text-status-critical-text flex items-center gap-1">
-                  <span>Overdue by {activeUsageData.overdueDays}d</span>
+                <span className="text-xs font-mono font-medium tabular-nums text-status-critical-text">
+                  Overdue by {activeUsageData.overdueDays}d
                 </span>
               ) : activeUsageData.predictedRemaining !== null ? (
-                <span className="text-xs font-semibold text-[#2D6A4F]">
+                <span className="text-xs font-mono font-medium tabular-nums text-brand-primary">
                   {activeUsageData.predictedRemaining}d left
                 </span>
               ) : null}
@@ -691,53 +709,53 @@ export const ProductDetailPage: React.FC = () => {
             />
 
             {/* EXPECTED LIFESPAN PREDICTION */}
-            <div className="pt-3 border-t border-neutral-100/80">
-              <span className="text-xs font-medium text-neutral-500 block mb-1">
+            <div className="pt-4 border-t border-surface-border-subtle">
+              <span className="text-xs font-normal text-text-muted block mb-1.5">
                 Expected lifespan
               </span>
               {activeUsageData.avgDuration !== null ? (
                 <div className="space-y-1">
-                  <div className="flex items-baseline gap-2.5">
-                    <span className="text-xl sm:text-2xl font-bold text-neutral-900 tracking-tight">
+                  <div className="flex items-center gap-2.5 flex-wrap">
+                    <span className="text-xl sm:text-2xl font-mono font-medium tabular-nums text-text-primary">
                       ~{activeUsageData.avgDuration} days
                     </span>
-                    <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${confidenceBadgeStyles.badgeClass}`}>
+                    <span className={`text-[11px] font-medium px-2 py-0.5 rounded-md ${confidenceBadgeStyles.badgeClass}`}>
                       {confidence.label}
                     </span>
                   </div>
                   {activeUsageData.runOutRange && (
-                    <p className="text-xs font-medium text-neutral-600">
+                    <p className="text-xs font-medium text-text-secondary">
                       {formatRunOutRange(activeUsageData.runOutRange, {
                         expectedFinishDate,
                         isOverdue: activeUsageData.isOverdue,
                       })}
                     </p>
                   )}
-                  <p className="text-xs text-neutral-500 flex items-center gap-1.5 flex-wrap">
+                  <p className="text-xs text-text-secondary flex items-center gap-1.5 flex-wrap">
                     <span>{confidence.supportingText}</span>
-                    <span className="text-neutral-300">•</span>
-                    <span className="text-neutral-400 italic">{confidence.semanticMeaning}</span>
+                    <span className="text-surface-border" aria-hidden="true">·</span>
+                    <span className="text-text-muted">{confidence.semanticMeaning}</span>
                   </p>
                 </div>
               ) : (
                 <div className="space-y-1">
-                  <div className="flex items-baseline gap-2.5">
-                    <span className="text-base sm:text-lg font-bold text-neutral-500">
+                  <div className="flex items-center gap-2.5 flex-wrap">
+                    <span className="text-base sm:text-lg font-medium text-text-secondary">
                       Not enough data
                     </span>
-                    <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${confidenceBadgeStyles.badgeClass}`}>
+                    <span className={`text-[11px] font-medium px-2 py-0.5 rounded-md ${confidenceBadgeStyles.badgeClass}`}>
                       {confidence.label}
                     </span>
                   </div>
                   {activeUsageData.runOutRange && (
-                    <p className="text-xs font-medium text-neutral-600">
+                    <p className="text-xs font-medium text-text-secondary">
                       {formatRunOutRange(activeUsageData.runOutRange, {
                         expectedFinishDate,
                         isOverdue: activeUsageData.isOverdue,
                       })}
                     </p>
                   )}
-                  <p className="text-xs text-neutral-400 italic">
+                  <p className="text-xs text-text-muted">
                     Complete a cycle to start learning.
                   </p>
                 </div>
@@ -745,14 +763,14 @@ export const ProductDetailPage: React.FC = () => {
             </div>
 
             {/* RESTOCK PLANNING SECTION (Stage 21) */}
-            <div className="pt-3 border-t border-neutral-100/80 space-y-2">
+            <div className="pt-4 border-t border-surface-border-subtle space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-neutral-500">
+                <span className="text-xs font-normal text-text-muted">
                   Restock
                 </span>
                 {effectiveRestockPlan && effectiveRestockPlan.status === 'planned' && (
                   <span
-                    className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${
+                    className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium ${
                       getRestockStatusInfo(
                         getRestockDisplayStatus(effectiveRestockPlan, activeUsageData.active.status),
                         effectiveRestockPlan.reminder_date,
@@ -770,6 +788,7 @@ export const ProductDetailPage: React.FC = () => {
                           effectiveRestockPlan.mode
                         ).dotClass
                       }`}
+                      aria-hidden="true"
                     />
                     {getRestockStatusInfo(
                       getRestockDisplayStatus(effectiveRestockPlan, activeUsageData.active.status),
@@ -783,19 +802,19 @@ export const ProductDetailPage: React.FC = () => {
 
               {/* State 1: No Plan or Finished/Dismissed */}
               {(!restockPlan || restockPlan.status === 'dismissed' || restockPlan.status === 'completed') && (
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-neutral-50/70 rounded-xl p-3.5 border border-neutral-200/60">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-surface-bg rounded-xl p-4 border border-surface-border-subtle">
                   <div>
                     {activeUsageData.avgDuration !== null && expectedFinishDate ? (
                       <div>
-                        <span className="text-xs text-neutral-500 font-medium">Estimated finish</span>
-                        <p className="text-sm font-bold text-neutral-900">
+                        <span className="text-xs text-text-muted font-normal">Estimated finish</span>
+                        <p className="text-sm font-mono font-medium tabular-nums text-text-primary mt-0.5">
                           {formatDisplayDate(expectedFinishDate)}
                         </p>
                       </div>
                     ) : (
                       <div>
-                        <span className="text-xs font-semibold text-neutral-700">Restock planning</span>
-                        <p className="text-[11px] text-neutral-500">
+                        <span className="text-xs font-medium text-text-primary">Restock planning</span>
+                        <p className="text-xs text-text-secondary mt-0.5">
                           Not enough history to estimate when this product will finish.
                         </p>
                       </div>
@@ -804,7 +823,7 @@ export const ProductDetailPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setIsRestockModalOpen(true)}
-                    className="btn-press px-3.5 py-1.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white text-xs font-semibold transition-colors cursor-pointer self-start sm:self-auto"
+                    className="btn-press h-9 px-3.5 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-medium transition-colors cursor-pointer self-start sm:self-auto"
                   >
                     {restockPlan ? 'Plan Again' : 'Plan Restock'}
                   </button>
@@ -815,13 +834,13 @@ export const ProductDetailPage: React.FC = () => {
               {effectiveRestockPlan &&
                 effectiveRestockPlan.status === 'planned' &&
                 getRestockDisplayStatus(effectiveRestockPlan, activeUsageData.active.status) === 'planned' && (
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-emerald-500/5 rounded-xl p-3.5 border border-emerald-500/20">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-status-healthy-bg/50 rounded-xl p-4 border border-status-healthy-border">
                     <div>
-                      <span className="text-xs text-neutral-500 font-medium">Reminder</span>
-                      <p className="text-sm font-bold text-neutral-900">
+                      <span className="text-xs text-text-muted font-normal">Reminder</span>
+                      <p className="text-sm font-mono font-medium tabular-nums text-text-primary mt-0.5">
                         {formatDisplayDate(effectiveRestockPlan.reminder_date)}
                       </p>
-                      <p className="text-[11px] text-neutral-500 mt-0.5">
+                      <p className="text-xs text-text-secondary mt-0.5">
                         {effectiveRestockPlan.mode === 'relative' && effectiveRestockPlan.days_before_finish !== null
                           ? `${getRelativeOptionLabel(effectiveRestockPlan.days_before_finish)} estimated finish`
                           : 'Custom reminder date'}
@@ -831,14 +850,14 @@ export const ProductDetailPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setIsRestockModalOpen(true)}
-                        className="btn-press px-3 py-1.5 rounded-lg bg-white border border-neutral-200/80 hover:bg-neutral-50 text-neutral-700 text-xs font-medium transition-colors cursor-pointer"
+                        className="btn-press h-8 px-3 rounded-lg bg-surface-card border border-surface-border hover:bg-surface-subtle text-text-primary text-xs font-medium transition-colors cursor-pointer"
                       >
                         Change
                       </button>
                       <button
                         type="button"
                         onClick={handleDismissRestock}
-                        className="btn-press px-3 py-1.5 rounded-lg bg-white border border-neutral-200/80 hover:bg-neutral-50 text-neutral-500 hover:text-neutral-700 text-xs font-medium transition-colors cursor-pointer"
+                        className="btn-press h-8 px-3 rounded-lg bg-surface-card border border-surface-border hover:bg-surface-subtle text-text-secondary hover:text-text-primary text-xs font-medium transition-colors cursor-pointer"
                       >
                         Dismiss
                       </button>
@@ -850,13 +869,13 @@ export const ProductDetailPage: React.FC = () => {
               {effectiveRestockPlan &&
                 effectiveRestockPlan.status === 'planned' &&
                 getRestockDisplayStatus(effectiveRestockPlan, activeUsageData.active.status) === 'due' && (
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white rounded-xl p-3.5 border border-surface-border border-l-4 border-l-status-attention-fill">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-surface-card rounded-xl p-4 border border-surface-border border-l-[3px] border-l-status-attention-fill">
                     <div>
-                      <p className="text-sm font-bold text-neutral-900">
+                      <p className="text-sm font-medium text-text-primary">
                         Scheduled for {formatDisplayDate(effectiveRestockPlan.reminder_date)}
                       </p>
                       {expectedFinishDate && (
-                        <p className="text-xs text-neutral-600 mt-0.5">
+                        <p className="text-xs text-text-secondary mt-0.5">
                           Estimated finish: {formatDisplayDate(expectedFinishDate)}
                         </p>
                       )}
@@ -865,21 +884,21 @@ export const ProductDetailPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={handleAddInventory}
-                        className="btn-press px-3.5 py-1.5 rounded-xl bg-[#2D6A4F] hover:bg-[#24563F] text-white text-xs font-semibold transition-colors cursor-pointer"
+                        className="btn-press h-8 px-3 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-medium transition-colors cursor-pointer"
                       >
                         Log Purchase
                       </button>
                       <button
                         type="button"
                         onClick={handleCompleteRestock}
-                        className="btn-press px-3 py-1.5 rounded-xl bg-white border border-neutral-200/80 hover:bg-neutral-50 text-neutral-700 text-xs font-medium transition-colors cursor-pointer"
+                        className="btn-press h-8 px-3 rounded-lg bg-surface-card border border-surface-border hover:bg-surface-subtle text-text-primary text-xs font-medium transition-colors cursor-pointer"
                       >
                         Complete
                       </button>
                       <button
                         type="button"
                         onClick={handleDismissRestock}
-                        className="btn-press px-3 py-1.5 rounded-xl bg-white border border-neutral-200/80 hover:bg-neutral-50 text-neutral-500 text-xs font-medium transition-colors cursor-pointer"
+                        className="btn-press h-8 px-3 rounded-lg bg-surface-card border border-surface-border hover:bg-surface-subtle text-text-secondary hover:text-text-primary text-xs font-medium transition-colors cursor-pointer"
                       >
                         Dismiss
                       </button>
@@ -891,11 +910,11 @@ export const ProductDetailPage: React.FC = () => {
         </div>
       ) : (
         /* No Active Bottle State */
-        <div className="bg-[#EBF4F0]/50 border border-[#2D6A4F]/20 rounded-2xl p-6 sm:p-7 space-y-4">
+        <div className="bg-surface-card border border-surface-border border-l-[3px] border-l-brand-primary rounded-2xl p-6 shadow-[0_1px_2px_rgba(26,29,26,0.04)] space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h3 className="text-sm font-bold text-neutral-900">No bottle is currently in use</h3>
-              <p className="text-xs text-neutral-500 mt-0.5">
+              <h3 className="text-base font-medium text-text-primary">No bottle is currently in use</h3>
+              <p className="text-xs text-text-secondary mt-1">
                 {history.unopened_purchases && history.unopened_purchases.length > 0
                   ? 'You have unopened backup purchases available below, or you can record a new purchase.'
                   : 'Open a new bottle or log a repeat purchase to continue tracking this essential.'}
@@ -904,44 +923,45 @@ export const ProductDetailPage: React.FC = () => {
             <button
               type="button"
               onClick={handleAddInventory}
-              className="btn-press px-4 py-2.5 rounded-xl bg-[#2D6A4F] hover:bg-[#24563F] text-white text-xs font-semibold transition-all shadow-xs self-start sm:self-auto cursor-pointer"
+              className="btn-press inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-medium transition-colors self-start sm:self-auto cursor-pointer shrink-0"
             >
-              + Record Purchase
+              <Plus size={14} strokeWidth={1.5} aria-hidden="true" />
+              <span>Record Purchase</span>
             </button>
           </div>
 
           {/* Expected Lifespan Section when no bottle is in use */}
-          <div className="pt-3 border-t border-[#2D6A4F]/15">
-            <span className="text-xs font-medium text-neutral-500 block mb-1">
+          <div className="pt-4 border-t border-surface-border-subtle">
+            <span className="text-xs font-normal text-text-muted block mb-1.5">
               Expected lifespan
             </span>
             {summaryStats?.averageDuration !== null ? (
               <div className="space-y-1">
-                <div className="flex items-baseline gap-2.5">
-                  <span className="text-xl sm:text-2xl font-bold text-neutral-900 tracking-tight">
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <span className="text-xl sm:text-2xl font-mono font-medium tabular-nums text-text-primary">
                     ~{summaryStats?.averageDuration} days
                   </span>
-                  <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${confidenceBadgeStyles.badgeClass}`}>
+                  <span className={`text-[11px] font-medium px-2 py-0.5 rounded-md ${confidenceBadgeStyles.badgeClass}`}>
                     {confidence.label}
                   </span>
                 </div>
-                <p className="text-xs text-neutral-600 flex items-center gap-1.5 flex-wrap">
+                <p className="text-xs text-text-secondary flex items-center gap-1.5 flex-wrap">
                   <span>{confidence.supportingText}</span>
-                  <span className="text-neutral-300">•</span>
-                  <span className="text-neutral-500 italic">{confidence.semanticMeaning}</span>
+                  <span className="text-surface-border" aria-hidden="true">·</span>
+                  <span className="text-text-muted">{confidence.semanticMeaning}</span>
                 </p>
               </div>
             ) : (
               <div className="space-y-1">
-                <div className="flex items-baseline gap-2.5">
-                  <span className="text-base sm:text-lg font-bold text-neutral-500">
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  <span className="text-base sm:text-lg font-medium text-text-secondary">
                     Not enough data
                   </span>
-                  <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${confidenceBadgeStyles.badgeClass}`}>
+                  <span className={`text-[11px] font-medium px-2 py-0.5 rounded-md ${confidenceBadgeStyles.badgeClass}`}>
                     {confidence.label}
                   </span>
                 </div>
-                <p className="text-xs text-neutral-500 italic">
+                <p className="text-xs text-text-muted">
                   Complete a cycle to start learning.
                 </p>
               </div>
@@ -952,64 +972,66 @@ export const ProductDetailPage: React.FC = () => {
 
       {/* Action Notification Alert Messages */}
       {actionError && (
-        <div className="p-4 rounded-xl bg-status-attention-bg border border-status-attention-border text-status-attention-text text-xs font-medium flex items-start justify-between animate-page-in shadow-xs">
-          <div className="flex items-center gap-2">
-            <span className="text-base leading-none">⚠️</span>
+        <div className="p-4 rounded-xl bg-status-attention-bg border border-status-attention-border text-status-attention-text text-xs font-normal flex items-start justify-between gap-3 animate-page-in">
+          <div className="flex items-start gap-2">
+            <AlertTriangle size={16} strokeWidth={1.5} className="shrink-0 mt-0.5" aria-hidden="true" />
             <span className="leading-relaxed">{actionError}</span>
           </div>
           <button
             type="button"
             onClick={() => setActionError(null)}
-            className="text-status-attention-text hover:text-status-attention-text font-bold ml-3 text-sm cursor-pointer"
+            className="text-status-attention-text hover:opacity-75 p-0.5 cursor-pointer transition-opacity"
+            aria-label="Dismiss error"
           >
-            ×
+            <X size={16} strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
       )}
 
       {actionSuccess && (
-        <div className="p-4 rounded-xl bg-[#EBF4F0] border border-[#2D6A4F]/20 text-[#2D6A4F] text-xs font-medium flex items-start justify-between animate-page-in shadow-xs">
-          <div className="flex items-center gap-2">
-            <span className="text-base leading-none">✓</span>
-            <span className="leading-relaxed font-semibold">{actionSuccess}</span>
+        <div className="p-4 rounded-xl bg-status-healthy-bg border border-status-healthy-border text-status-healthy-text text-xs font-normal flex items-start justify-between gap-3 animate-page-in">
+          <div className="flex items-start gap-2">
+            <Check size={16} strokeWidth={1.5} className="shrink-0 mt-0.5" aria-hidden="true" />
+            <span className="leading-relaxed font-medium">{actionSuccess}</span>
           </div>
           <button
             type="button"
             onClick={() => setActionSuccess(null)}
-            className="text-[#2D6A4F] hover:text-[#24563F] font-bold ml-3 text-sm cursor-pointer"
+            className="text-status-healthy-text hover:opacity-75 p-0.5 cursor-pointer transition-opacity"
+            aria-label="Dismiss notice"
           >
-            ×
+            <X size={16} strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
       )}
 
       {/* UNOPENED PURCHASES SECTION */}
       {history.unopened_purchases && history.unopened_purchases.length > 0 && (
-        <div className="bg-white border border-neutral-200/80 rounded-2xl p-6 sm:p-7 shadow-xs space-y-4">
-          <div className="flex items-center justify-between pb-2 border-b border-neutral-100">
+        <div className="bg-surface-card border border-surface-border rounded-2xl p-6 shadow-[0_1px_2px_rgba(26,29,26,0.04)] space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-surface-border-subtle">
             <div>
-              <span className="text-xs font-semibold text-neutral-700 block mb-0.5">
+              <h2 className="text-sm font-medium text-text-primary mb-0.5">
                 Unopened purchases
-              </span>
-              <p className="text-xs text-neutral-500">
+              </h2>
+              <p className="text-xs text-text-secondary">
                 {history.unopened_purchases.length} backup bottle{history.unopened_purchases.length === 1 ? '' : 's'} stored and waiting to be opened
               </p>
             </div>
           </div>
 
-          <div className="divide-y divide-neutral-100 border border-neutral-100 rounded-xl overflow-hidden">
+          <div className="divide-y divide-surface-border-subtle border border-surface-border-subtle rounded-xl overflow-hidden">
             {history.unopened_purchases.map((purchase) => (
               <div
                 key={purchase.id}
-                className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs hover:bg-neutral-50/60 transition-colors"
+                className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs hover:bg-surface-bg/60 transition-colors"
               >
                 <div>
-                  <div className="flex items-center gap-2 mb-0.5">
-                    <span className="font-bold text-neutral-900">
+                  <div className="flex items-center gap-2 flex-wrap mb-0.5">
+                    <span className="font-mono font-medium tabular-nums text-text-primary">
                       {formatDisplayDate(purchase.purchase_date)}
                     </span>
-                    <span className="text-neutral-300">•</span>
-                    <span className="font-bold text-neutral-900">
+                    <span className="text-surface-border" aria-hidden="true">·</span>
+                    <span className="font-mono font-medium tabular-nums text-text-primary">
                       ৳{purchase.price.toLocaleString()} {purchase.currency || 'BDT'}
                     </span>
                     {(() => {
@@ -1020,22 +1042,22 @@ export const ProductDetailPage: React.FC = () => {
                         purchase.size_value !== product.size_value;
                       return eff.size_value ? (
                         <>
-                          <span className="text-neutral-300">•</span>
-                          <span className="font-medium text-neutral-700">
+                          <span className="text-surface-border" aria-hidden="true">·</span>
+                          <span className="font-mono tabular-nums text-text-secondary">
                             {eff.size_value} {eff.size_unit}
                             {isOverride ? ' (pack override)' : ''}
                           </span>
                         </>
                       ) : null;
                     })()}
-                    <span className="text-neutral-300">•</span>
-                    <span className="text-[10px] font-semibold text-neutral-600 bg-neutral-100 px-2.5 py-0.5 rounded-full border border-neutral-200/60">
+                    <span className="text-surface-border" aria-hidden="true">·</span>
+                    <span className="text-[11px] font-normal text-text-secondary bg-surface-subtle px-2 py-0.5 rounded-md border border-surface-border">
                       Unopened
                     </span>
                   </div>
-                  <p className="text-neutral-400 text-[11px]">
+                  <p className="text-text-muted text-xs">
                     {product.name}
-                    {purchase.store_vendor ? ` • Store / Vendor: ${purchase.store_vendor}` : ''}
+                    {purchase.store_vendor ? ` · Store / Vendor: ${purchase.store_vendor}` : ''}
                   </p>
                 </div>
 
@@ -1043,7 +1065,7 @@ export const ProductDetailPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => handleOpenEditUnopened(purchase)}
-                    className="btn-press min-h-[36px] px-3.5 py-2 rounded-xl bg-neutral-100 hover:bg-neutral-200/80 text-neutral-700 text-xs font-medium transition-colors cursor-pointer"
+                    className="btn-press h-8 px-3 rounded-lg bg-surface-card border border-surface-border hover:bg-surface-subtle text-text-primary text-xs font-medium transition-colors cursor-pointer"
                   >
                     Edit
                   </button>
@@ -1051,7 +1073,7 @@ export const ProductDetailPage: React.FC = () => {
                     type="button"
                     onClick={() => handleStartUsing(purchase)}
                     disabled={activatingId === purchase.id}
-                    className="btn-press min-h-[36px] px-4 py-2 rounded-xl bg-[#2D6A4F] hover:bg-[#24563F] text-white text-xs font-semibold transition-all shadow-xs disabled:opacity-60 flex items-center gap-1.5 cursor-pointer"
+                    className="btn-press h-8 px-3.5 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-medium transition-colors disabled:opacity-60 flex items-center gap-1.5 cursor-pointer"
                   >
                     {activatingId === purchase.id ? (
                       <span>Activating...</span>
@@ -1069,25 +1091,23 @@ export const ProductDetailPage: React.FC = () => {
       {/* Summary Statistics Cards (Editorial Grid) */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {/* 1. Average Duration (Observed Historical Metric) */}
-        <div className="bg-white border border-neutral-200/80 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
-          <div className="flex items-start justify-between gap-1 mb-1">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 block">
-              Average Lifespan
-            </span>
-          </div>
+        <div className="bg-surface-card border border-surface-border rounded-2xl p-5 shadow-[0_1px_2px_rgba(26,29,26,0.04)] flex flex-col justify-between">
+          <span className="text-xs font-normal text-text-muted block">
+            Average lifespan
+          </span>
           {summaryStats?.averageDuration !== null ? (
-            <div className="mt-1">
-              <span className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight">
+            <div className="mt-2.5 flex items-baseline gap-1">
+              <span className="text-2xl sm:text-[28px] font-mono font-medium tabular-nums text-text-primary leading-none">
                 {summaryStats?.averageDuration}
               </span>
-              <span className="text-xs text-neutral-500 ml-1">days</span>
+              <span className="text-xs text-text-muted">days</span>
             </div>
           ) : (
-            <div className="text-xs font-semibold italic text-neutral-400 mt-2">
+            <div className="text-xs font-medium text-text-muted mt-2.5">
               Not enough data
             </div>
           )}
-          <span className="text-[11px] text-neutral-400 mt-2 block">
+          <span className="text-xs text-text-muted mt-2.5 block">
             {completedCycles > 0
               ? `Based on ${completedCycles} completed ${completedCycles === 1 ? 'cycle' : 'cycles'}`
               : 'No completed cycles yet'}
@@ -1095,128 +1115,134 @@ export const ProductDetailPage: React.FC = () => {
         </div>
 
         {/* 2. Weighted Average Cost Per Day */}
-        <div className="bg-white border border-neutral-200/80 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 block mb-1">
-            Cost Per Day
+        <div className="bg-surface-card border border-surface-border rounded-2xl p-5 shadow-[0_1px_2px_rgba(26,29,26,0.04)] flex flex-col justify-between">
+          <span className="text-xs font-normal text-text-muted block">
+            Cost per day
           </span>
           {summaryStats?.weightedCostPerDay !== null ? (
-            <div className="mt-1">
-              <span className="text-2xl sm:text-3xl font-bold text-[#2D6A4F] tracking-tight">
+            <div className="mt-2.5 flex items-baseline gap-1">
+              <span className="text-2xl sm:text-[28px] font-mono font-medium tabular-nums text-brand-primary leading-none">
                 ৳{summaryStats?.weightedCostPerDay}
               </span>
-              <span className="text-xs text-neutral-500 ml-1">/ day</span>
+              <span className="text-xs text-text-muted">/ day</span>
             </div>
           ) : (
-            <div className="text-xs font-semibold italic text-neutral-400 mt-2">
+            <div className="text-xs font-medium text-text-muted mt-2.5">
               Not enough data
             </div>
           )}
-          <span className="text-[11px] text-neutral-400 mt-2 block">
+          <span className="text-xs text-text-muted mt-2.5 block">
             Weighted across completed cycles
           </span>
         </div>
 
         {/* 3. Total Spent */}
-        <div className="bg-white border border-neutral-200/80 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 block mb-1">
-            Total Spent
+        <div className="bg-surface-card border border-surface-border rounded-2xl p-5 shadow-[0_1px_2px_rgba(26,29,26,0.04)] flex flex-col justify-between">
+          <span className="text-xs font-normal text-text-muted block">
+            Total spent
           </span>
-          <div className="mt-1">
-            <span className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight">
+          <div className="mt-2.5">
+            <span className="text-2xl sm:text-[28px] font-mono font-medium tabular-nums text-text-primary leading-none">
               ৳{summaryStats?.totalSpent.toLocaleString()}
             </span>
           </div>
-          <span className="text-[11px] text-neutral-400 mt-2 block">
+          <span className="text-xs text-text-muted mt-2.5 block">
             {summaryStats?.purchaseCount} purchase{summaryStats?.purchaseCount === 1 ? '' : 's'} recorded
           </span>
         </div>
 
         {/* 4. Unit Rate */}
-        <div className="bg-white border border-neutral-200/80 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400 block mb-1">
-            Unit Rate
+        <div className="bg-surface-card border border-surface-border rounded-2xl p-5 shadow-[0_1px_2px_rgba(26,29,26,0.04)] flex flex-col justify-between">
+          <span className="text-xs font-normal text-text-muted block">
+            Unit rate
           </span>
           {summaryStats?.unitRate !== null && summaryStats?.effectiveSizeUnit ? (
-            <div className="mt-1">
-              <span className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight">
+            <div className="mt-2.5 flex items-baseline gap-1">
+              <span className="text-2xl sm:text-[28px] font-mono font-medium tabular-nums text-text-primary leading-none">
                 ৳{summaryStats?.unitRate}
               </span>
-              <span className="text-xs text-neutral-500 ml-1">/ {summaryStats.effectiveSizeUnit}</span>
+              <span className="text-xs text-text-muted">/ {summaryStats.effectiveSizeUnit}</span>
             </div>
           ) : (
-            <div className="text-xs font-semibold italic text-neutral-400 mt-2">
+            <div className="text-xs font-medium text-text-muted mt-2.5">
               —
             </div>
           )}
-          <span className="text-[11px] text-neutral-400 mt-2 block">
+          <span className="text-xs text-text-muted mt-2.5 block">
             Purchase price ÷ size
           </span>
         </div>
       </div>
 
       {/* Duration Trend Chart (Recharts) */}
-      <div className="bg-white border border-neutral-200/80 rounded-2xl p-6 shadow-xs space-y-4">
+      <div className="bg-surface-card border border-surface-border rounded-2xl p-6 shadow-[0_1px_2px_rgba(26,29,26,0.04)] space-y-4">
         <div>
-          <h2 className="text-base font-bold text-neutral-900">Duration Trends</h2>
-          <p className="text-xs text-neutral-500 mt-0.5">
+          <h2 className="text-base font-medium text-text-primary">Duration Trends</h2>
+          <p className="text-xs text-text-secondary mt-0.5">
             Historical lifespan across completed cycles (days).
           </p>
         </div>
 
         {chartData.length === 0 ? (
-          <div className="h-44 w-full bg-neutral-50/80 border border-dashed border-neutral-200 rounded-xl flex flex-col items-center justify-center p-6 text-center">
-            <span className="text-2xl mb-1.5">📊</span>
-            <p className="text-xs font-semibold text-neutral-700">
+          <div className="h-44 w-full bg-surface-bg border border-dashed border-surface-border rounded-xl flex flex-col items-center justify-center p-6 text-center gap-2">
+            <BarChart3 size={20} strokeWidth={1.5} className="text-text-muted" aria-hidden="true" />
+            <p className="text-xs font-medium text-text-primary">
               Complete a cycle to view duration trends
             </p>
-            <p className="text-[11px] text-neutral-400 mt-0.5">
+            <p className="text-xs text-text-muted">
               Historical trends appear automatically after marking a bottle as finished.
             </p>
           </div>
         ) : (
-          <div className="h-56 w-full pt-2">
+          <div className="h-60 w-full pt-2">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 data={chartData}
-                margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
+                margin={{ top: 8, right: 12, left: -12, bottom: 0 }}
               >
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F0F2F1" />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#EFECE6" />
                 <XAxis
                   dataKey="cycle"
-                  tick={{ fontSize: 11, fill: '#6B7280' }}
+                  tick={{ fontSize: 11, fill: '#646964', fontFamily: 'JetBrains Mono, monospace' }}
                   tickLine={false}
-                  axisLine={{ stroke: '#E5E7EB' }}
+                  axisLine={{ stroke: '#E5E3DC' }}
                 />
                 <YAxis
-                  tick={{ fontSize: 11, fill: '#6B7280' }}
+                  tick={{ fontSize: 11, fill: '#646964', fontFamily: 'JetBrains Mono, monospace' }}
                   tickLine={false}
-                  axisLine={{ stroke: '#E5E7EB' }}
+                  axisLine={{ stroke: '#E5E3DC' }}
                   domain={[0, (dataMax: number) => Math.max(10, Math.ceil(dataMax * 1.15))]}
                   unit="d"
                 />
                 <Tooltip
+                  cursor={{ fill: '#F8F7F4' }}
                   formatter={(value) => [`${value ?? 0} days`, 'Lifespan Duration']}
                   labelFormatter={(label, items) => {
                     const item = items?.[0]?.payload as { finishedDate?: string } | undefined;
-                    return `${label} • Finished ${item?.finishedDate ?? ''}`;
+                    return `${label} · Finished ${item?.finishedDate ?? ''}`;
                   }}
                   contentStyle={{
                     backgroundColor: '#FFFFFF',
-                    border: '1px solid #E8ECE9',
-                    borderRadius: '12px',
+                    border: '1px solid #E5E3DC',
+                    borderRadius: '10px',
                     fontSize: '12px',
-                    boxShadow: '0 4px 12px rgba(0,0,0,0.06)',
+                    color: '#1A1D1A',
+                    boxShadow: '0 4px 12px rgba(26, 29, 26, 0.06)',
                   }}
                 />
                 <Bar
                   dataKey="duration"
-                  fill="#2D6A4F"
-                  radius={[6, 6, 0, 0]}
+                  radius={[4, 4, 0, 0]}
                   maxBarSize={44}
-                  isAnimationActive={!prefersReducedMotion}
-                  animationDuration={300}
-                  animationEasing="ease-out"
-                />
+                  isAnimationActive={false}
+                >
+                  {chartData.map((entry, idx) => (
+                    <Cell
+                      key={entry.cycle}
+                      fill={idx === chartData.length - 1 ? '#2D6A4F' : '#CFCBC2'}
+                    />
+                  ))}
+                </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -1224,58 +1250,58 @@ export const ProductDetailPage: React.FC = () => {
       </div>
 
       {/* Completed Lifespans Timeline */}
-      <div className="bg-white border border-neutral-200/80 rounded-2xl p-6 shadow-xs space-y-4">
+      <div className="bg-surface-card border border-surface-border rounded-2xl p-6 shadow-[0_1px_2px_rgba(26,29,26,0.04)] space-y-4">
         <div>
-          <h2 className="text-base font-bold text-neutral-900">Completed Lifespans Timeline</h2>
-          <p className="text-xs text-neutral-500 mt-0.5">
+          <h2 className="text-base font-medium text-text-primary">Completed Lifespans Timeline</h2>
+          <p className="text-xs text-text-secondary mt-0.5">
             Chronological log of completed bottles and daily cost efficiency.
           </p>
         </div>
 
         {timelineData.length === 0 ? (
-          <p className="text-xs text-neutral-400 italic py-6 text-center">
+          <p className="text-xs text-text-muted py-6 text-center">
             No completed lifespans recorded yet.
           </p>
         ) : (
-          <div className="divide-y divide-neutral-100 border border-neutral-100 rounded-xl overflow-hidden">
+          <div className="divide-y divide-surface-border-subtle border border-surface-border-subtle rounded-xl overflow-hidden">
             {timelineData.map((cycle) => (
               <div
                 key={cycle.id}
-                className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs hover:bg-neutral-50/60 transition-colors"
+                className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs hover:bg-surface-bg/60 transition-colors"
               >
                 <div>
-                  <div className="flex items-center gap-2 mb-0.5">
-                    <span className="font-bold text-neutral-900">Cycle #{cycle.cycleNumber}</span>
-                    <span className="text-neutral-300">•</span>
-                    <span className="text-neutral-600 font-medium">
+                  <div className="flex items-center gap-2 mb-0.5 flex-wrap">
+                    <span className="font-mono font-medium tabular-nums text-text-primary">Cycle #{cycle.cycleNumber}</span>
+                    <span className="text-surface-border" aria-hidden="true">·</span>
+                    <span className="text-text-secondary font-mono tabular-nums">
                       {cycle.openedDate} → {cycle.finishedDate}
                     </span>
                   </div>
-                  <p className="text-neutral-400 text-[11px]">
+                  <p className="text-text-muted text-xs">
                     Purchased on {cycle.purchaseDate}
                     {cycle.price !== null ? ` for ৳${cycle.price}` : ''}
                     {cycle.effectiveSize?.size_value
-                      ? ` • ${cycle.effectiveSize.size_value} ${cycle.effectiveSize.size_unit}${cycle.hasSizeOverride ? ' (pack override)' : ''}`
+                      ? ` · ${cycle.effectiveSize.size_value} ${cycle.effectiveSize.size_unit}${cycle.hasSizeOverride ? ' (pack override)' : ''}`
                       : ''}
-                    {cycle.storeVendor ? ` • Store / Vendor: ${cycle.storeVendor}` : ''}
+                    {cycle.storeVendor ? ` · Store / Vendor: ${cycle.storeVendor}` : ''}
                   </p>
                 </div>
 
                 <div className="flex flex-wrap sm:flex-nowrap items-center gap-4 sm:gap-6 sm:text-right">
                   <div>
-                    <span className="text-neutral-500 block text-[11px] font-medium">Duration</span>
-                    <span className="font-bold text-neutral-900 text-sm">
+                    <span className="text-text-muted block text-[11px] font-normal">Duration</span>
+                    <span className="font-mono font-medium tabular-nums text-text-primary text-sm">
                       {cycle.duration} days
                     </span>
                   </div>
                   <div>
-                    <span className="text-neutral-500 block text-[11px] font-medium">Cycle cost/day</span>
+                    <span className="text-text-muted block text-[11px] font-normal">Cycle cost/day</span>
                     {cycle.cycleCostPerDay !== null ? (
-                      <span className="font-bold text-[#2D6A4F] text-sm">
+                      <span className="font-mono font-medium tabular-nums text-brand-primary text-sm">
                         ৳{cycle.cycleCostPerDay}/day
                       </span>
                     ) : (
-                      <span className="text-neutral-400 italic">—</span>
+                      <span className="text-text-muted">—</span>
                     )}
                   </div>
 
@@ -1284,7 +1310,7 @@ export const ProductDetailPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleOpenEditCycle(cycle.rawPeriod, cycle.cycleNumber)}
-                      className="btn-press min-h-[30px] px-2.5 py-1 rounded-lg bg-neutral-100 hover:bg-neutral-200/80 text-neutral-700 text-xs font-medium transition-colors cursor-pointer"
+                      className="btn-press h-8 px-3 rounded-lg bg-surface-card border border-surface-border hover:bg-surface-subtle text-text-primary text-xs font-medium transition-colors cursor-pointer"
                       title="Edit this completed cycle's dates"
                     >
                       Edit
@@ -1292,7 +1318,7 @@ export const ProductDetailPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleOpenDeleteCycle(cycle.rawPeriod, cycle.cycleNumber, cycle.duration)}
-                      className="btn-press min-h-[30px] px-2.5 py-1 rounded-lg text-neutral-400 hover:text-status-critical-text hover:bg-status-critical-bg text-xs font-medium transition-colors cursor-pointer"
+                      className="btn-press h-8 px-3 rounded-lg text-text-muted hover:text-status-critical-text hover:bg-status-critical-bg text-xs font-medium transition-colors cursor-pointer"
                       title="Delete this completed cycle"
                     >
                       Delete

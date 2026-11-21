@@ -46,13 +46,13 @@ export class ErrorBoundary extends React.Component<
       return (
         <div
           role="alert"
-          className="bg-white border border-neutral-200/80 rounded-2xl p-6 sm:p-8 shadow-xs max-w-lg mx-auto my-8 text-center space-y-4"
+          className="bg-surface-card border border-surface-border rounded-2xl p-6 sm:p-8 shadow-[0_1px_2px_rgba(26,29,26,0.04)] max-w-lg mx-auto my-8 text-center space-y-4"
         >
-          <div className="space-y-1.5">
-            <h1 className="text-lg font-bold text-neutral-900 tracking-tight">
+          <div className="space-y-2">
+            <h1 className="text-lg font-medium text-text-primary">
               Something went wrong on this page
             </h1>
-            <p className="text-sm text-neutral-600 leading-relaxed">
+            <p className="text-sm text-text-secondary leading-relaxed">
               An unexpected error interrupted this view. Your data is safe — you can retry loading this page or return to your dashboard.
             </p>
           </div>
@@ -60,13 +60,13 @@ export class ErrorBoundary extends React.Component<
             <button
               type="button"
               onClick={this.handleRetry}
-              className="btn-press px-5 py-2.5 rounded-xl bg-[#2D6A4F] hover:bg-[#24563F] text-white text-xs sm:text-sm font-semibold transition-colors shadow-xs cursor-pointer"
+              className="btn-press h-10 px-4 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-medium transition-colors cursor-pointer"
             >
               Retry
             </button>
             <Link
               to="/dashboard"
-              className="btn-press px-5 py-2.5 rounded-xl bg-white border border-neutral-200/80 hover:bg-neutral-50 text-neutral-700 text-xs sm:text-sm font-semibold transition-colors"
+              className="btn-press inline-flex items-center h-10 px-4 rounded-lg bg-surface-card border border-surface-border hover:bg-surface-subtle text-text-primary text-sm font-medium transition-colors"
             >
               Back to dashboard
             </Link>

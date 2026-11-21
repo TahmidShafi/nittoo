@@ -4,6 +4,7 @@
 // ==============================================================================
 
 import React, { useState, useEffect } from 'react';
+import { AlertCircle } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { ModalShell } from './ModalShell';
 import { useNavigate } from 'react-router-dom';
@@ -63,36 +64,35 @@ export const SignOutAllSessionsModal: React.FC<SignOutAllSessionsModalProps> = (
         if (!submitting) onClose();
       }}
       ariaLabelledBy="sign-out-all-title"
-      backdropClassName="bg-black/40 backdrop-blur-xs"
     >
         <div>
-          <span className="text-[11px] font-medium text-neutral-500 block mb-1">
-            SESSION SECURITY
+          <span className="text-xs font-medium text-text-muted block mb-1">
+            Session security
           </span>
-          <h2 id="sign-out-all-title" className="text-xl font-bold tracking-tight text-neutral-900">
+          <h2 id="sign-out-all-title" className="text-lg font-medium text-text-primary">
             Sign out of all sessions?
           </h2>
-          <p className="text-xs text-neutral-500 mt-1 leading-relaxed">
+          <p className="text-xs text-text-secondary mt-1 leading-relaxed">
             This will sign out your account across all browsers and devices. You will need to sign back in with your credentials to access your tracker.
           </p>
         </div>
 
         {error && (
           <div
-            className="p-3.5 rounded-xl bg-status-critical-bg border border-status-critical-border text-xs text-status-critical-text font-medium flex items-start gap-2"
+            className="p-3 rounded-lg bg-status-critical-bg border border-status-critical-border text-xs text-status-critical-text font-normal flex items-start gap-2"
             role="alert"
           >
-            <span className="font-bold shrink-0">!</span>
+            <AlertCircle size={16} strokeWidth={1.5} className="shrink-0 mt-0.5" aria-hidden="true" />
             <span>{error}</span>
           </div>
         )}
 
-        <div className="pt-3 border-t border-neutral-100 flex items-center justify-end gap-2.5">
+        <div className="pt-3 border-t border-surface-border-subtle flex items-center justify-end gap-2">
           <button
             type="button"
             onClick={onClose}
             disabled={submitting}
-            className="btn-press min-h-[44px] px-4 py-2 rounded-xl border border-neutral-200 hover:bg-neutral-50 text-neutral-700 text-xs font-semibold transition-all disabled:opacity-60 cursor-pointer"
+            className="btn-press h-9 px-4 rounded-lg border border-surface-border bg-surface-card hover:bg-surface-subtle text-text-primary text-xs font-medium transition-colors disabled:opacity-60 cursor-pointer"
           >
             Cancel
           </button>
@@ -100,7 +100,7 @@ export const SignOutAllSessionsModal: React.FC<SignOutAllSessionsModalProps> = (
             type="button"
             onClick={handleSignOutAll}
             disabled={submitting}
-            className="btn-press min-h-[44px] px-5 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white text-xs font-semibold transition-all shadow-xs disabled:opacity-60 cursor-pointer flex items-center justify-center gap-1.5"
+            className="btn-press h-9 px-4 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-medium transition-colors disabled:opacity-60 cursor-pointer inline-flex items-center justify-center gap-1.5"
           >
             {submitting ? 'Signing out...' : 'Sign out all sessions'}
           </button>

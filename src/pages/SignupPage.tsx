@@ -6,6 +6,7 @@
 
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { AlertCircle, ArrowRight, Check } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { NittooLogo } from '../components/NittooLogo';
@@ -63,47 +64,48 @@ export const SignupPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-between items-center px-4 py-8 sm:py-12 bg-[#FBFBFB]">
+    <div className="min-h-screen flex flex-col justify-between items-center px-4 sm:px-6 py-8 sm:py-12 bg-surface-bg text-text-primary">
       <div className="w-full max-w-md my-auto flex flex-col items-center">
         {/* Brand Header */}
         <div className="text-center mb-8 flex flex-col items-center">
           <NittooLogo variant="horizontal" size="xl" showTagline={true} />
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 mt-4">
+          <h1 className="text-2xl font-medium tracking-[-0.02em] text-text-primary mt-5">
             Create your account
           </h1>
-          <p className="text-xs sm:text-sm text-neutral-500 mt-1 max-w-xs">
+          <p className="text-[13px] sm:text-sm text-text-secondary mt-1.5 max-w-xs">
             Start tracking how long your essentials last and plan future spending.
           </p>
         </div>
 
         {/* Card Container */}
-        <div className="w-full bg-white border border-neutral-200/80 rounded-2xl p-7 sm:p-8 shadow-xs">
+        <div className="w-full bg-surface-card border border-surface-border rounded-2xl p-6 sm:p-8 shadow-[0_1px_2px_rgba(26,29,26,0.04)]">
           {error && (
-            <div className="mb-5 p-3.5 rounded-xl bg-status-critical-bg border border-status-critical-border text-status-critical-text text-xs font-medium flex items-start gap-2.5 animate-page-in">
-              <span className="text-status-critical-text font-bold leading-none mt-0.5">!</span>
+            <div className="mb-5 p-3 rounded-lg bg-status-critical-bg border border-status-critical-border text-status-critical-text text-xs font-normal flex items-start gap-2 animate-page-in">
+              <AlertCircle size={16} strokeWidth={1.5} className="shrink-0 mt-0.5" aria-hidden="true" />
               <span className="flex-1 leading-relaxed">{error}</span>
             </div>
           )}
 
           {emailSentNotice ? (
-            <div className="p-6 rounded-xl bg-[#EBF4F0] border border-[#2D6A4F]/20 text-center space-y-3 animate-page-in">
-              <div className="w-9 h-9 rounded-full bg-[#2D6A4F] text-white flex items-center justify-center mx-auto text-sm font-bold shadow-xs">
-                ✓
+            <div className="p-6 rounded-xl bg-status-healthy-bg border border-status-healthy-border text-center space-y-3 animate-page-in">
+              <div className="w-9 h-9 rounded-lg bg-brand-primary text-white flex items-center justify-center mx-auto">
+                <Check size={18} strokeWidth={1.75} aria-hidden="true" />
               </div>
-              <p className="text-sm font-semibold text-[#2D6A4F]">Confirmation email dispatched</p>
-              <p className="text-xs text-neutral-600 leading-relaxed">
-                Please check your inbox at <strong>{email}</strong> to verify your account before logging in.
+              <p className="text-sm font-medium text-brand-primary">Confirmation email dispatched</p>
+              <p className="text-xs text-text-secondary leading-relaxed">
+                Please check your inbox at <strong className="font-medium text-text-primary">{email}</strong> to verify your account before logging in.
               </p>
               <div className="pt-2">
-                <Link to="/login" className="btn-press inline-block text-xs font-semibold text-[#2D6A4F] hover:underline">
-                  Return to Sign In →
+                <Link to="/login" className="btn-press inline-flex items-center gap-1 text-xs font-medium text-brand-primary hover:underline">
+                  <span>Return to Sign In</span>
+                  <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
                 </Link>
               </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-neutral-700 mb-1.5" htmlFor="signup-email">
+                <label className="block text-[13px] font-medium text-text-primary mb-1.5" htmlFor="signup-email">
                   Email address
                 </label>
                 <input
@@ -114,12 +116,12 @@ export const SignupPage: React.FC = () => {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
                   disabled={submitting}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:border-[#2D6A4F] focus:ring-4 focus:ring-[#2D6A4F]/10 transition-all bg-neutral-50/40 disabled:opacity-60 placeholder:text-neutral-400"
+                  className="w-full h-10 px-3 rounded-lg border border-surface-border text-sm text-text-primary focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15 bg-surface-bg/60 focus:bg-surface-card disabled:opacity-60 placeholder:text-text-muted/70"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-neutral-700 mb-1.5" htmlFor="signup-password">
+                <label className="block text-[13px] font-medium text-text-primary mb-1.5" htmlFor="signup-password">
                   Password (min. 6 characters)
                 </label>
                 <input
@@ -131,12 +133,12 @@ export const SignupPage: React.FC = () => {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
                   disabled={submitting}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:border-[#2D6A4F] focus:ring-4 focus:ring-[#2D6A4F]/10 transition-all bg-neutral-50/40 disabled:opacity-60 placeholder:text-neutral-400"
+                  className="w-full h-10 px-3 rounded-lg border border-surface-border text-sm text-text-primary focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15 bg-surface-bg/60 focus:bg-surface-card disabled:opacity-60 placeholder:text-text-muted/70"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-neutral-700 mb-1.5" htmlFor="confirm-password">
+                <label className="block text-[13px] font-medium text-text-primary mb-1.5" htmlFor="confirm-password">
                   Confirm Password
                 </label>
                 <input
@@ -148,18 +150,18 @@ export const SignupPage: React.FC = () => {
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="••••••••"
                   disabled={submitting}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:border-[#2D6A4F] focus:ring-4 focus:ring-[#2D6A4F]/10 transition-all bg-neutral-50/40 disabled:opacity-60 placeholder:text-neutral-400"
+                  className="w-full h-10 px-3 rounded-lg border border-surface-border text-sm text-text-primary focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15 bg-surface-bg/60 focus:bg-surface-card disabled:opacity-60 placeholder:text-text-muted/70"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={submitting}
-                className="btn-press w-full py-2.5 px-4 rounded-xl bg-[#2D6A4F] hover:bg-[#24563F] text-white text-sm font-semibold transition-all shadow-xs disabled:opacity-60 flex items-center justify-center gap-2 mt-2 cursor-pointer"
+                className="btn-press w-full h-11 px-4 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-medium transition-colors disabled:opacity-60 flex items-center justify-center gap-2 mt-2 cursor-pointer"
               >
                 {submitting ? (
                   <span className="flex items-center gap-2">
-                    <span className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                    <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                     <span>Creating account...</span>
                   </span>
                 ) : (
@@ -169,16 +171,16 @@ export const SignupPage: React.FC = () => {
             </form>
           )}
 
-          <div className="mt-6 pt-5 border-t border-neutral-100 text-center text-xs text-neutral-500">
+          <div className="mt-6 pt-5 border-t border-surface-border-subtle text-center text-xs text-text-secondary">
             Already have an account?{' '}
-            <Link to="/login" className="text-[#2D6A4F] font-semibold hover:underline">
+            <Link to="/login" className="text-brand-primary font-medium hover:underline">
               Sign In
             </Link>
           </div>
         </div>
       </div>
 
-      <footer className="py-4 text-center text-xs text-neutral-400">
+      <footer className="py-4 text-center text-xs text-text-muted">
         Nittoo — Know What Lasts
       </footer>
     </div>

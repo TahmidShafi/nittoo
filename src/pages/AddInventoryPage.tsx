@@ -6,6 +6,7 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
+import { AlertTriangle, ArrowLeft, Plus, X } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { db } from '../lib/dataSource';
@@ -206,22 +207,22 @@ export const AddInventoryPage: React.FC = () => {
       <div>
         <Link
           to="/inventory"
-          className="btn-press inline-flex items-center gap-1.5 text-xs font-medium text-neutral-500 hover:text-neutral-900 transition-colors py-1"
+          className="btn-press inline-flex items-center gap-1.5 text-xs font-medium text-text-secondary hover:text-text-primary transition-colors py-1"
         >
-          <span>←</span>
+          <ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" />
           <span>Back to Inventory</span>
         </Link>
       </div>
 
       {/* Header */}
-      <div className="border-b border-neutral-200/80 pb-4">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-[#2D6A4F] mb-1 block">
-          INVENTORY ENTRY
+      <div className="border-b border-surface-border pb-5">
+        <span className="text-xs font-medium text-brand-primary mb-1 block">
+          Inventory entry
         </span>
-        <h1 className="text-2xl font-bold tracking-tight text-neutral-900">
+        <h1 className="text-2xl sm:text-[30px] font-medium tracking-[-0.02em] text-text-primary leading-tight">
           Add Inventory
         </h1>
-        <p className="text-xs sm:text-sm text-neutral-500 mt-1">
+        <p className="text-[13px] sm:text-sm text-text-secondary mt-1.5">
           Record something you already purchased for a tracked essential.
         </p>
       </div>
@@ -229,50 +230,52 @@ export const AddInventoryPage: React.FC = () => {
       {error && (
         <div className="p-3.5 rounded-xl bg-status-critical-bg border border-status-critical-border text-xs sm:text-sm text-status-critical-text flex items-center justify-between gap-3 animate-page-in">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-status-critical-fill shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-status-critical-fill shrink-0" aria-hidden="true" />
             <span>{error}</span>
           </div>
           <button
             type="button"
             onClick={() => setError(null)}
-            className="text-status-critical-text hover:text-status-critical-text font-bold p-1 cursor-pointer"
+            className="text-status-critical-text hover:opacity-75 p-1 cursor-pointer transition-opacity"
+            aria-label="Dismiss error"
           >
-            ✕
+            <X size={16} strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
       )}
 
       {loading ? (
         <div className="py-12 text-center">
-          <div className="inline-block w-6 h-6 border-2 border-[#2D6A4F] border-t-transparent rounded-full animate-spin mb-3" />
-          <p className="text-xs text-neutral-500">Loading your essentials...</p>
+          <div className="inline-block w-6 h-6 border-2 border-brand-primary border-t-transparent rounded-full animate-spin mb-3" />
+          <p className="text-xs text-text-secondary">Loading your essentials...</p>
         </div>
       ) : allProducts.length === 0 ? (
-        <div className="bg-white border border-neutral-200/80 rounded-2xl p-6 text-center space-y-3">
-          <p className="text-sm font-semibold text-neutral-800">No essentials tracked yet</p>
-          <p className="text-xs text-neutral-500 max-w-sm mx-auto">
+        <div className="bg-surface-card border border-surface-border rounded-2xl p-6 text-center space-y-3">
+          <p className="text-sm font-medium text-text-primary">No essentials tracked yet</p>
+          <p className="text-xs text-text-secondary max-w-sm mx-auto">
             Before adding inventory, create a tracked essential product definition first.
           </p>
           <Link
             to="/add-product"
-            className="btn-press inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2D6A4F] text-white text-xs font-semibold"
+            className="btn-press inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-medium transition-colors"
           >
-            + Add Essential
+            <Plus size={14} strokeWidth={1.5} aria-hidden="true" />
+            <span>Add Essential</span>
           </Link>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* STEP 1: SELECT ESSENTIAL */}
-          <div className="bg-white border border-neutral-200/80 rounded-2xl p-5 shadow-xs space-y-4">
+          <div className="bg-surface-card border border-surface-border rounded-2xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(26,29,26,0.04)] space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-500">
-                1. Select Tracked Essential *
+              <h2 className="text-xs font-medium text-text-muted">
+                1. Select tracked essential *
               </h2>
               {selectedProduct && (
                 <button
                   type="button"
                   onClick={() => setSelectedProduct(null)}
-                  className="text-xs font-semibold text-[#2D6A4F] hover:underline cursor-pointer"
+                  className="text-xs font-medium text-brand-primary hover:underline cursor-pointer"
                 >
                   Change Essential
                 </button>
@@ -280,37 +283,37 @@ export const AddInventoryPage: React.FC = () => {
             </div>
 
             {selectedProduct ? (
-              <div className="p-3.5 rounded-xl bg-[#EBF4F0]/60 border border-[#2D6A4F]/20 flex items-center justify-between gap-3">
+              <div className="p-4 rounded-xl bg-status-healthy-bg/60 border border-status-healthy-border flex items-center justify-between gap-3">
                 <div>
-                  <span className="text-xs font-bold text-neutral-500 uppercase tracking-wider block">
-                    Selected Essential
+                  <span className="text-xs font-normal text-text-muted block">
+                    Selected essential
                   </span>
                   <div className="flex items-center gap-2 mt-0.5">
-                    <span className="text-sm font-bold text-neutral-900">
+                    <span className="text-sm font-medium text-text-primary">
                       {selectedProduct.name}
                     </span>
                     {selectedProduct.brand && (
-                      <span className="text-xs text-neutral-600 font-medium">
+                      <span className="text-xs text-text-secondary">
                         ({selectedProduct.brand})
                       </span>
                     )}
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-neutral-500 mt-1">
+                  <div className="flex items-center gap-2 text-xs text-text-secondary mt-1 flex-wrap">
                     <span>{selectedProduct.category}</span>
                     {selectedProduct.size_value && (
                       <>
-                        <span>•</span>
-                        <span>{selectedProduct.size_value} {selectedProduct.size_unit}</span>
+                        <span className="text-surface-border" aria-hidden="true">·</span>
+                        <span className="font-mono tabular-nums">{selectedProduct.size_value} {selectedProduct.size_unit}</span>
                       </>
                     )}
-                    <span>•</span>
-                    <span className="text-[#2D6A4F] font-semibold">
+                    <span className="text-surface-border" aria-hidden="true">·</span>
+                    <span className="text-brand-primary font-medium">
                       {hasActiveBottle ? 'Active bottle in use' : 'No active bottle'}
                     </span>
                     {Boolean(unopenedCountMap.get(selectedProduct.id)) && (
                       <>
-                        <span>•</span>
-                        <span>{unopenedCountMap.get(selectedProduct.id)} unopened</span>
+                        <span className="text-surface-border" aria-hidden="true">·</span>
+                        <span className="font-mono tabular-nums">{unopenedCountMap.get(selectedProduct.id)} unopened</span>
                       </>
                     )}
                   </div>
@@ -323,12 +326,12 @@ export const AddInventoryPage: React.FC = () => {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search existing essentials..."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:border-[#2D6A4F] focus:ring-4 focus:ring-[#2D6A4F]/10 transition-all bg-neutral-50/40"
+                  className="w-full h-10 px-3 rounded-lg border border-surface-border text-sm text-text-primary focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15 bg-surface-bg/60 focus:bg-surface-card placeholder:text-text-muted/70"
                 />
 
-                <div className="max-h-52 overflow-y-auto divide-y divide-neutral-100 border border-neutral-200/60 rounded-xl">
+                <div className="max-h-52 overflow-y-auto divide-y divide-surface-border-subtle border border-surface-border-subtle rounded-xl">
                   {searchResults.length === 0 ? (
-                    <div className="p-4 text-center text-xs text-neutral-400">
+                    <div className="p-4 text-center text-xs text-text-muted">
                       No matching essentials found.
                     </div>
                   ) : (
@@ -350,27 +353,27 @@ export const AddInventoryPage: React.FC = () => {
                       return (
                         <div
                           key={prod.id}
-                          className="p-3 hover:bg-neutral-50 flex items-center justify-between gap-3 transition-colors"
+                          className="p-3.5 hover:bg-surface-bg/70 flex items-center justify-between gap-3 transition-colors"
                         >
                           <div className="space-y-0.5">
                             <div className="flex items-center gap-2">
-                              <span className="text-sm font-semibold text-neutral-900">
+                              <span className="text-sm font-medium text-text-primary">
                                 {prod.name}
                               </span>
                               {prod.brand && (
-                                <span className="text-xs text-neutral-500">
+                                <span className="text-xs text-text-secondary">
                                   {prod.brand}
                                 </span>
                               )}
                             </div>
-                            <div className="text-xs text-neutral-500 flex items-center gap-2 flex-wrap">
-                              <span className="text-[#2D6A4F] font-medium">Existing essential</span>
-                              <span>•</span>
+                            <div className="text-xs text-text-muted flex items-center gap-1.5 flex-wrap">
+                              <span className="text-brand-primary font-medium">Existing essential</span>
+                              <span aria-hidden="true">·</span>
                               <span>{statusText}</span>
                               {unopenedCount > 0 && (
                                 <>
-                                  <span>•</span>
-                                  <span>Unopened: {unopenedCount}</span>
+                                  <span aria-hidden="true">·</span>
+                                  <span className="font-mono tabular-nums">Unopened: {unopenedCount}</span>
                                 </>
                               )}
                             </div>
@@ -378,7 +381,7 @@ export const AddInventoryPage: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => setSelectedProduct(prod)}
-                            className="btn-press px-3 py-1.5 rounded-lg border border-neutral-200 text-xs font-semibold text-neutral-700 hover:bg-white hover:border-[#2D6A4F] hover:text-[#2D6A4F] transition-all cursor-pointer"
+                            className="btn-press h-8 px-3 rounded-lg border border-surface-border bg-surface-card text-xs font-medium text-text-primary hover:border-brand-primary hover:text-brand-primary transition-colors cursor-pointer shrink-0"
                           >
                             Select
                           </button>
@@ -393,14 +396,14 @@ export const AddInventoryPage: React.FC = () => {
 
           {/* STEP 2: PURCHASE DETAILS */}
           {selectedProduct && (
-            <div className="bg-white border border-neutral-200/80 rounded-2xl p-5 shadow-xs space-y-4">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-500">
-                2. Purchase Details
+            <div className="bg-surface-card border border-surface-border rounded-2xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(26,29,26,0.04)] space-y-4">
+              <h2 className="text-xs font-medium text-text-muted">
+                2. Purchase details
               </h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-neutral-700 mb-1.5" htmlFor="purchase-date">
+                  <label className="block text-[13px] font-medium text-text-primary mb-1.5" htmlFor="purchase-date">
                     Purchase Date *
                   </label>
                   <input
@@ -411,13 +414,13 @@ export const AddInventoryPage: React.FC = () => {
                     value={purchaseDate}
                     onChange={(e) => setPurchaseDate(e.target.value)}
                     disabled={submitting}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:border-[#2D6A4F] focus:ring-4 focus:ring-[#2D6A4F]/10 transition-all bg-neutral-50/40"
+                    className="w-full h-10 px-3 rounded-lg border border-surface-border text-sm text-text-primary focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15 bg-surface-card"
                   />
                 </div>
 
                 <div className="grid grid-cols-3 gap-2">
                   <div className="col-span-2">
-                    <label className="block text-xs font-semibold text-neutral-700 mb-1.5" htmlFor="price">
+                    <label className="block text-[13px] font-medium text-text-primary mb-1.5" htmlFor="price">
                       Price *
                     </label>
                     <input
@@ -430,12 +433,12 @@ export const AddInventoryPage: React.FC = () => {
                       onChange={(e) => setPrice(e.target.value)}
                       placeholder="0.00"
                       disabled={submitting}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:border-[#2D6A4F] focus:ring-4 focus:ring-[#2D6A4F]/10 transition-all bg-neutral-50/40"
+                      className="w-full h-10 px-3 rounded-lg border border-surface-border text-sm font-mono tabular-nums text-text-primary focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15 bg-surface-bg/60 focus:bg-surface-card"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-neutral-700 mb-1.5" htmlFor="currency">
+                    <label className="block text-[13px] font-medium text-text-primary mb-1.5" htmlFor="currency">
                       Currency
                     </label>
                     <input
@@ -444,14 +447,14 @@ export const AddInventoryPage: React.FC = () => {
                       value={currency}
                       onChange={(e) => setCurrency(e.target.value)}
                       disabled={submitting}
-                      className="w-full px-2.5 py-2.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:border-[#2D6A4F] focus:ring-4 focus:ring-[#2D6A4F]/10 transition-all bg-neutral-50/40 text-center font-medium"
+                      className="w-full h-10 px-2.5 rounded-lg border border-surface-border text-sm font-mono text-text-primary focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15 bg-surface-bg/60 focus:bg-surface-card text-center"
                     />
                   </div>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-neutral-700 mb-1.5" htmlFor="store-vendor">
+                <label className="block text-[13px] font-medium text-text-primary mb-1.5" htmlFor="store-vendor">
                   Store / Vendor
                 </label>
                 <input
@@ -461,15 +464,15 @@ export const AddInventoryPage: React.FC = () => {
                   onChange={(e) => setStoreVendor(e.target.value)}
                   placeholder="e.g. Shajgoj, Daraz, local pharmacy"
                   disabled={submitting}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:border-[#2D6A4F] focus:ring-4 focus:ring-[#2D6A4F]/10 transition-all bg-neutral-50/40 placeholder:text-neutral-400"
+                  className="w-full h-10 px-3 rounded-lg border border-surface-border text-sm text-text-primary focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15 bg-surface-bg/60 focus:bg-surface-card placeholder:text-text-muted/70"
                 />
-                <p className="text-[11px] text-neutral-400 mt-1">
+                <p className="text-xs text-text-muted mt-1">
                   Optional — where you bought this purchase.
                 </p>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-neutral-700 mb-1.5" htmlFor="purchase-size-value">
+                <label className="block text-[13px] font-medium text-text-primary mb-1.5" htmlFor="purchase-size-value">
                   Pack size (if different)
                 </label>
                 <div className="flex items-center gap-2">
@@ -482,15 +485,15 @@ export const AddInventoryPage: React.FC = () => {
                     onChange={(e) => setPurchaseSizeValue(e.target.value)}
                     placeholder={selectedProduct.size_value ? String(selectedProduct.size_value) : 'Optional'}
                     disabled={submitting}
-                    className="flex-1 px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:border-[#2D6A4F] focus:ring-4 focus:ring-[#2D6A4F]/10 transition-all bg-neutral-50/40 placeholder:text-neutral-400"
+                    className="flex-1 h-10 px-3 rounded-lg border border-surface-border text-sm font-mono tabular-nums text-text-primary focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15 bg-surface-bg/60 focus:bg-surface-card placeholder:font-sans placeholder:text-text-muted/70"
                   />
                   {selectedProduct.size_unit && (
-                    <span className="px-3 py-2.5 rounded-xl border border-neutral-200 bg-neutral-100 text-xs font-semibold text-neutral-600">
+                    <span className="h-10 px-3 inline-flex items-center rounded-lg border border-surface-border bg-surface-subtle text-xs font-mono text-text-secondary">
                       {selectedProduct.size_unit}
                     </span>
                   )}
                 </div>
-                <p className="text-[11px] text-neutral-400 mt-1">
+                <p className="text-xs text-text-muted mt-1">
                   Prefilled with the product default. Only saved on this purchase if changed.
                 </p>
               </div>
@@ -499,18 +502,18 @@ export const AddInventoryPage: React.FC = () => {
 
           {/* STEP 3: WHEN WILL YOU START USING IT? */}
           {selectedProduct && (
-            <div className="bg-white border border-neutral-200/80 rounded-2xl p-5 shadow-xs space-y-4">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-500">
+            <div className="bg-surface-card border border-surface-border rounded-2xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(26,29,26,0.04)] space-y-4">
+              <h2 className="text-xs font-medium text-text-muted">
                 3. When will you start using it?
               </h2>
 
               <div className="space-y-3">
                 {/* Option 1: Keep unopened (DEFAULT) */}
                 <label
-                  className={`flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition-all ${
+                  className={`flex items-start gap-3 p-4 rounded-xl border cursor-pointer transition-colors ${
                     usageOption === 'keep_unopened'
-                      ? 'border-[#2D6A4F] bg-[#EBF4F0]/40 ring-2 ring-[#2D6A4F]/10'
-                      : 'border-neutral-200 hover:bg-neutral-50'
+                      ? 'border-brand-primary bg-status-healthy-bg/50'
+                      : 'border-surface-border hover:bg-surface-bg'
                   }`}
                 >
                   <input
@@ -520,13 +523,13 @@ export const AddInventoryPage: React.FC = () => {
                     checked={usageOption === 'keep_unopened'}
                     onChange={() => setUsageOption('keep_unopened')}
                     disabled={submitting}
-                    className="mt-1 text-[#2D6A4F] focus:ring-[#2D6A4F]"
+                    className="mt-1 accent-brand-primary"
                   />
                   <div>
-                    <span className="text-sm font-semibold text-neutral-900 block">
+                    <span className="text-sm font-medium text-text-primary block">
                       Keep unopened (Recommended for inventory)
                     </span>
-                    <span className="text-xs text-neutral-500">
+                    <span className="text-xs text-text-secondary">
                       Store in inventory as a backup. No usage period is started until you click "Start Using".
                     </span>
                   </div>
@@ -534,10 +537,10 @@ export const AddInventoryPage: React.FC = () => {
 
                 {/* Option 2: Start using today */}
                 <label
-                  className={`flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition-all ${
+                  className={`flex items-start gap-3 p-4 rounded-xl border cursor-pointer transition-colors ${
                     usageOption === 'start_today'
-                      ? 'border-[#2D6A4F] bg-[#EBF4F0]/40 ring-2 ring-[#2D6A4F]/10'
-                      : 'border-neutral-200 hover:bg-neutral-50'
+                      ? 'border-brand-primary bg-status-healthy-bg/50'
+                      : 'border-surface-border hover:bg-surface-bg'
                   }`}
                 >
                   <input
@@ -547,17 +550,18 @@ export const AddInventoryPage: React.FC = () => {
                     checked={usageOption === 'start_today'}
                     onChange={() => setUsageOption('start_today')}
                     disabled={submitting}
-                    className="mt-1 text-[#2D6A4F] focus:ring-[#2D6A4F]"
+                    className="mt-1 accent-brand-primary"
                   />
                   <div>
-                    <span className="text-sm font-semibold text-neutral-900 block">
+                    <span className="text-sm font-medium text-text-primary block">
                       Start using today
                     </span>
-                    <span className="text-xs text-neutral-500">
+                    <span className="text-xs text-text-secondary">
                       Begin consumption tracking immediately.
                       {hasActiveBottle && (
-                        <span className="text-status-attention-text block mt-0.5 font-medium">
-                          ⚠️ Note: An active bottle is already in use for this essential. Only one bottle can be active at a time.
+                        <span className="text-status-attention-text flex items-start gap-1.5 mt-1 font-medium">
+                          <AlertTriangle size={14} strokeWidth={1.5} className="shrink-0 mt-0.5" aria-hidden="true" />
+                          <span>Note: An active bottle is already in use for this essential. Only one bottle can be active at a time.</span>
                         </span>
                       )}
                     </span>
@@ -569,17 +573,17 @@ export const AddInventoryPage: React.FC = () => {
 
           {/* Form Actions */}
           {selectedProduct && (
-            <div className="flex items-center justify-end gap-3 pt-2">
+            <div className="flex items-center justify-end gap-2 pt-2">
               <Link
                 to="/inventory"
-                className="btn-press px-4 py-2.5 rounded-xl border border-neutral-200 text-xs sm:text-sm font-semibold text-neutral-700 hover:bg-neutral-50 transition-colors"
+                className="btn-press inline-flex items-center h-10 px-4 rounded-lg border border-surface-border bg-surface-card text-sm font-medium text-text-primary hover:bg-surface-subtle transition-colors"
               >
                 Cancel
               </Link>
               <button
                 type="submit"
                 disabled={submitting}
-                className="btn-press inline-flex items-center justify-center min-h-[42px] px-6 py-2.5 rounded-xl bg-[#2D6A4F] hover:bg-[#24563F] disabled:opacity-60 text-white text-xs sm:text-sm font-semibold transition-all shadow-xs cursor-pointer"
+                className="btn-press inline-flex items-center justify-center h-10 px-5 rounded-lg bg-brand-primary hover:bg-brand-primary-hover disabled:opacity-60 text-white text-sm font-medium transition-colors cursor-pointer"
               >
                 {submitting ? 'Saving...' : 'Add to Inventory'}
               </button>

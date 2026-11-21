@@ -3,12 +3,12 @@
  * Kept in sync with @theme tokens and verified by contrast.test.ts.
  */
 export const SEMANTIC_COLORS = {
-  canvas: '#FBFBFB',
+  canvas: '#F8F7F4',
   surface: '#FFFFFF',
-  track: '#F3F4F6',
-  textPrimary: '#111827',
-  textSecondary: '#4B5563',
-  textMuted: '#6B7280',
+  track: '#F0EEE9',
+  textPrimary: '#1A1D1A',
+  textSecondary: '#525752',
+  textMuted: '#646964',
   healthy: {
     text: '#2D6A4F',
     bg: '#EBF4F0',
@@ -19,7 +19,7 @@ export const SEMANTIC_COLORS = {
     text: '#B45309',
     bg: '#FFF7E6',
     border: '#FDE68A',
-    fill: '#CC7008',
+    fill: '#C06606',
   },
   critical: {
     text: '#BE123C',
@@ -28,9 +28,9 @@ export const SEMANTIC_COLORS = {
     fill: '#C0395B',
   },
   learning: {
-    text: '#4B5563',
-    bg: '#F3F4F6',
-    border: '#E5E7EB',
+    text: '#525752',
+    bg: '#F2F0EB',
+    border: '#E5E3DC',
   },
 } as const;
 

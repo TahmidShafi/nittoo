@@ -42,7 +42,7 @@ export const NittooLogo: React.FC<NittooLogoProps> = ({
       viewBox="0 0 48 48"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={`${markSizeStyles[size]} flex-shrink-0 transition-transform duration-200 group-hover:scale-105`}
+      className={`${markSizeStyles[size]} shrink-0`}
       aria-hidden="true"
     >
       {/* Leaf Accent */}
@@ -60,7 +60,7 @@ export const NittooLogo: React.FC<NittooLogoProps> = ({
       {/* Inner Pump Dispenser Cutout */}
       <path
         d="M21.5 30H26.5V40H21.5V30ZM20.5 27.5H27.5V29.5H20.5V27.5ZM22.5 25.5H25.5V27.5H22.5V25.5ZM19.5 25.5H23.5V23.5C23.5 23 23.2 22.5 22.5 22.5H19.5V25.5Z"
-        fill="#FBFBFB"
+        fill="#F8F7F4"
       />
     </svg>
   );
@@ -83,7 +83,7 @@ export const NittooLogo: React.FC<NittooLogoProps> = ({
       )}
 
       {showTagline && (
-        <span className="text-[11px] font-medium tracking-wide text-neutral-400 mt-1 uppercase letter-spacing-wider">
+        <span className="text-xs font-normal text-text-muted mt-1">
           Know What Lasts.
         </span>
       )}
@@ -94,7 +94,7 @@ export const NittooLogo: React.FC<NittooLogoProps> = ({
     return (
       <Link
         to="/dashboard"
-        className="group inline-flex items-center outline-none focus-visible:ring-2 focus-visible:ring-[#2D6A4F] rounded-lg p-0.5"
+        className="group inline-flex items-center outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded-lg p-1"
         aria-label="Nittoo Home"
       >
         {LogoContent}

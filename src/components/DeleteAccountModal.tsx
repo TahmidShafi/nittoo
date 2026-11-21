@@ -5,6 +5,7 @@
 // ==============================================================================
 
 import React, { useState, useEffect } from 'react';
+import { AlertCircle, AlertTriangle } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { ModalShell } from './ModalShell';
 import { useNavigate } from 'react-router-dom';
@@ -64,40 +65,39 @@ export const DeleteAccountModal: React.FC<DeleteAccountModalProps> = ({
         if (!submitting) onClose();
       }}
       ariaLabelledBy="delete-account-title"
-      backdropClassName="bg-black/50 backdrop-blur-xs"
-      panelClassName="w-full max-w-md bg-white rounded-2xl border border-status-critical-border shadow-2xl p-6 sm:p-7 space-y-5"
+      panelClassName="w-full max-w-md bg-surface-card rounded-2xl border border-status-critical-border shadow-[0_8px_24px_rgba(26,29,26,0.08)] p-6 space-y-5"
     >
         <div className="space-y-1.5">
-          <div className="w-10 h-10 rounded-xl bg-status-critical-bg text-status-critical-text border border-status-critical-border flex items-center justify-center text-lg font-bold">
-            ⚠️
+          <div className="w-10 h-10 rounded-lg bg-status-critical-bg text-status-critical-text border border-status-critical-border flex items-center justify-center">
+            <AlertTriangle size={18} strokeWidth={1.5} aria-hidden="true" />
           </div>
-          <span className="text-[11px] font-semibold text-status-critical-text block pt-1">
-            PERMANENT ACTION
+          <span className="text-xs font-medium text-status-critical-text block pt-1">
+            Permanent action
           </span>
-          <h2 id="delete-account-title" className="text-xl font-bold tracking-tight text-neutral-900">
-            DELETE YOUR ACCOUNT?
+          <h2 id="delete-account-title" className="text-lg font-medium text-text-primary">
+            Delete your account?
           </h2>
-          <p className="text-xs text-neutral-600 leading-relaxed pt-1">
+          <p className="text-xs text-text-secondary leading-relaxed pt-1">
             This permanently removes your account, products, purchases, inventory, and usage history. This cannot be undone.
           </p>
         </div>
 
         {error && (
           <div
-            className="p-3.5 rounded-xl bg-status-critical-bg border border-status-critical-border text-xs text-status-critical-text font-medium flex items-start gap-2"
+            className="p-3 rounded-lg bg-status-critical-bg border border-status-critical-border text-xs text-status-critical-text font-normal flex items-start gap-2"
             role="alert"
           >
-            <span className="font-bold shrink-0">!</span>
+            <AlertCircle size={16} strokeWidth={1.5} className="shrink-0 mt-0.5" aria-hidden="true" />
             <span>{error}</span>
           </div>
         )}
 
-        <div className="pt-3 border-t border-neutral-100 flex items-center justify-end gap-2.5">
+        <div className="pt-3 border-t border-surface-border-subtle flex items-center justify-end gap-2">
           <button
             type="button"
             onClick={onClose}
             disabled={submitting}
-            className="btn-press min-h-[44px] px-4 py-2 rounded-xl border border-neutral-200 hover:bg-neutral-50 text-neutral-700 text-xs font-semibold transition-all disabled:opacity-60 cursor-pointer"
+            className="btn-press h-9 px-4 rounded-lg border border-surface-border bg-surface-card hover:bg-surface-subtle text-text-primary text-xs font-medium transition-colors disabled:opacity-60 cursor-pointer"
           >
             Cancel
           </button>
@@ -105,7 +105,7 @@ export const DeleteAccountModal: React.FC<DeleteAccountModalProps> = ({
             type="button"
             onClick={handleDelete}
             disabled={submitting}
-            className="btn-press min-h-[44px] px-5 py-2 rounded-xl bg-status-critical-text hover:bg-status-critical-fill text-white text-xs font-semibold transition-all shadow-xs disabled:opacity-60 cursor-pointer flex items-center justify-center gap-1.5"
+            className="btn-press h-9 px-4 rounded-lg bg-status-critical-text hover:bg-status-critical-fill text-white text-xs font-medium transition-colors disabled:opacity-60 cursor-pointer inline-flex items-center justify-center gap-1.5"
           >
             {submitting ? 'Deleting Account...' : 'Delete Account'}
           </button>

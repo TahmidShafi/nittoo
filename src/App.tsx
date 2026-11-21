@@ -29,12 +29,12 @@ const AddInventoryPage = React.lazy(() => import('./pages/AddInventoryPage').the
 const ProductComparisonPage = React.lazy(() => import('./pages/ProductComparisonPage').then((m) => ({ default: m.ProductComparisonPage })));
 
 const PageLoadingFallback: React.FC = () => (
-  <div className="min-h-screen bg-[#FBFBFB] flex flex-col justify-center items-center p-6">
+  <div className="min-h-screen bg-surface-bg flex flex-col justify-center items-center p-6">
     <div className="w-full max-w-md space-y-4">
-      <div className="w-10 h-10 skeleton-shimmer rounded-xl mx-auto mb-6" />
-      <div className="h-6 skeleton-shimmer rounded w-3/4 mx-auto" />
-      <div className="h-4 skeleton-shimmer rounded w-1/2 mx-auto" />
-      <div className="h-28 skeleton-shimmer rounded-xl mt-6" />
+      <div className="w-10 h-10 skeleton-shimmer rounded-lg mx-auto mb-6" />
+      <div className="h-6 skeleton-shimmer rounded-md w-3/4 mx-auto" />
+      <div className="h-4 skeleton-shimmer rounded-md w-1/2 mx-auto" />
+      <div className="h-28 skeleton-shimmer rounded-2xl mt-6" />
     </div>
   </div>
 );

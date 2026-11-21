@@ -6,6 +6,7 @@
 
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { Archive, ArrowRight, Plus, X } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { db } from '../lib/dataSource';
@@ -192,32 +193,32 @@ export const InventoryPage: React.FC = () => {
   return (
     <div className="space-y-8">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-neutral-200/80">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-surface-border">
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#2D6A4F] mb-1 block">
-            CURRENT INVENTORY
+          <span className="text-xs font-medium text-brand-primary mb-1 block">
+            Current inventory
           </span>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900">
+          <h1 className="text-2xl sm:text-[30px] font-medium tracking-[-0.02em] text-text-primary leading-tight">
             Inventory
           </h1>
-          <p className="text-sm text-neutral-500 mt-1">
+          <p className="text-[13px] sm:text-sm text-text-secondary mt-1.5">
             See what you're currently using and what you have waiting.
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5 flex-wrap sm:flex-nowrap">
+        <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
           <Link
             to="/add-inventory"
-            className="btn-press inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 py-2 rounded-xl bg-[#2D6A4F] hover:bg-[#24563F] text-white text-xs sm:text-sm font-semibold transition-all shadow-xs cursor-pointer"
+            className="btn-press inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-medium transition-colors cursor-pointer"
           >
-            <span className="text-base leading-none font-bold">+</span>
+            <Plus size={16} strokeWidth={1.5} aria-hidden="true" />
             <span>Add Inventory</span>
           </Link>
           <Link
             to="/add-product"
-            className="btn-press inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3.5 py-2 rounded-xl border border-neutral-200/80 hover:bg-neutral-50 text-neutral-700 text-xs sm:text-sm font-semibold transition-all cursor-pointer"
+            className="btn-press inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-lg bg-surface-card border border-surface-border hover:bg-surface-subtle text-text-primary text-sm font-medium transition-colors cursor-pointer"
           >
-            <span className="text-base leading-none font-bold">+</span>
+            <Plus size={16} strokeWidth={1.5} aria-hidden="true" />
             <span>Add Essential</span>
           </Link>
         </div>
@@ -227,37 +228,39 @@ export const InventoryPage: React.FC = () => {
       {error && (
         <div className="p-4 rounded-xl bg-status-critical-bg border border-status-critical-border text-xs sm:text-sm text-status-critical-text flex items-center justify-between gap-3 animate-page-in">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-status-critical-fill shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-status-critical-fill shrink-0" aria-hidden="true" />
             <span>{error}</span>
           </div>
           <button
             type="button"
             onClick={() => setError(null)}
-            className="text-status-critical-text hover:text-status-critical-text font-bold p-1 cursor-pointer"
+            className="text-status-critical-text hover:opacity-75 p-1 cursor-pointer transition-opacity"
+            aria-label="Dismiss error"
           >
-            ✕
+            <X size={16} strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
       )}
 
       {actionSuccess && (
-        <div className="p-4 rounded-xl bg-[#EBF4F0] border border-[#2D6A4F]/20 text-xs sm:text-sm text-[#2D6A4F] flex items-center justify-between gap-3 animate-page-in">
+        <div className="p-4 rounded-xl bg-status-healthy-bg border border-status-healthy-border text-xs sm:text-sm text-status-healthy-text flex items-center justify-between gap-3 animate-page-in">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#2D6A4F] shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-status-healthy-fill shrink-0" aria-hidden="true" />
             <span>{actionSuccess}</span>
           </div>
           <button
             type="button"
             onClick={() => setActionSuccess(null)}
-            className="text-[#2D6A4F] hover:text-[#1e4634] font-bold p-1 cursor-pointer"
+            className="text-status-healthy-text hover:opacity-75 p-1 cursor-pointer transition-opacity"
+            aria-label="Dismiss notice"
           >
-            ✕
+            <X size={16} strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
       )}
 
       {loading ? (
-        <div className="space-y-4 py-2">
+        <div className="space-y-3 py-2">
           <div className="h-24 skeleton-shimmer rounded-2xl" />
           <div className="h-24 skeleton-shimmer rounded-2xl" />
           <div className="h-24 skeleton-shimmer rounded-2xl" />
@@ -270,33 +273,34 @@ export const InventoryPage: React.FC = () => {
           <section className="space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <h2 className="text-xs font-semibold text-neutral-600">
+                <h2 className="text-sm font-medium text-text-primary">
                   Active
                 </h2>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EBF4F0] text-[#2D6A4F]">
+                <span className="text-xs font-mono tabular-nums text-text-muted">
                   {inventory.active.length}
                 </span>
               </div>
-              <span className="text-xs text-neutral-400">Currently in use</span>
+              <span className="text-xs text-text-muted">Currently in use</span>
             </div>
 
             {inventory.active.length === 0 ? (
-              <div className="p-6 rounded-2xl border border-dashed border-neutral-200 bg-neutral-50/50 text-center space-y-2">
-                <p className="text-sm font-semibold text-neutral-700">No active essentials</p>
-                <p className="text-xs text-neutral-500 max-w-sm mx-auto">
+              <div className="p-6 rounded-2xl border border-dashed border-surface-border bg-surface-card text-center space-y-2">
+                <p className="text-sm font-medium text-text-primary">No active essentials</p>
+                <p className="text-xs text-text-secondary max-w-sm mx-auto">
                   Start using an unopened purchase or add an essential.
                 </p>
                 <div className="pt-2">
                   <Link
                     to="/add-product"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2D6A4F] hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-brand-primary hover:underline"
                   >
-                    + Add Essential →
+                    <span>+ Add Essential</span>
+                    <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
                   </Link>
                 </div>
               </div>
             ) : (
-              <div className="space-y-2.5">
+              <div className="bg-surface-card border border-surface-border rounded-2xl divide-y divide-surface-border-subtle shadow-[0_1px_2px_rgba(26,29,26,0.04)] overflow-hidden">
                 {inventory.active.map((prod, index) => {
                   const metrics = getPredictionMetrics(prod);
                   const backups = prod.unopened_count || 0;
@@ -304,62 +308,79 @@ export const InventoryPage: React.FC = () => {
                   return (
                     <div
                       key={prod.id}
-                      className={`bg-white border border-neutral-200/80 rounded-2xl p-4 sm:p-5 shadow-xs card-interactive flex flex-col sm:flex-row sm:items-center justify-between gap-4 group ${
+                      className={`p-4 sm:px-5 sm:py-4 hover:bg-surface-bg/60 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 group ${
                         !hasStaggeredRef.current ? 'animate-stagger-in' : ''
                       }`}
                       style={!hasStaggeredRef.current ? getStaggerStyle(index) : undefined}
                     >
-                      <div className="space-y-1">
+                      <div className="space-y-1.5 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <h3 className="text-sm sm:text-base font-bold text-neutral-900 group-hover:text-[#2D6A4F] transition-colors">
+                          <h3 className="text-sm sm:text-[15px] font-medium text-text-primary group-hover:text-brand-primary transition-colors">
                             {prod.name}
                           </h3>
                           {prod.brand && (
-                            <span className="text-xs text-neutral-500 font-medium">
+                            <span className="text-xs text-text-secondary">
                               {prod.brand}
                             </span>
                           )}
-                          <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-neutral-100 text-neutral-600">
-                            {prod.category}
+                          <span className="text-xs text-text-muted">
+                            · {prod.category}
                           </span>
                         </div>
 
                         {/* Status, Lifespan, Cost & Backup Count */}
-                        <div className="flex items-center gap-2 flex-wrap text-xs text-neutral-500 pt-0.5">
+                        <div className="flex items-center gap-2 flex-wrap text-xs text-text-secondary">
                           {metrics.urgencyState === 'overdue' ? (
-                            <span className="font-semibold text-status-critical-text bg-status-critical-bg border border-status-critical-border px-2 py-0.5 rounded-full flex items-center gap-1">
-                              <span className="w-1.5 h-1.5 rounded-full bg-status-critical-fill animate-pulse" />
+                            <span className="font-mono font-medium tabular-nums text-status-critical-text bg-status-critical-bg border border-status-critical-border px-2 py-0.5 rounded-md inline-flex items-center gap-1.5">
+                              <span className="w-1.5 h-1.5 rounded-full bg-status-critical-fill" aria-hidden="true" />
                               <span>{metrics.overdueDays} days overdue</span>
                             </span>
                           ) : metrics.urgencyState === 'running_soon' ? (
-                            <span className="font-semibold text-[#2D6A4F] bg-[#EBF4F0] border border-[#2D6A4F]/20 px-2 py-0.5 rounded-full flex items-center gap-1">
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#2D6A4F]" />
+                            <span
+                              className={`font-mono font-medium tabular-nums px-2 py-0.5 rounded-md border inline-flex items-center gap-1.5 ${
+                                metrics.predictedRemainingDays !== null && metrics.predictedRemainingDays < 14
+                                  ? 'text-status-attention-text bg-status-attention-bg border-status-attention-border'
+                                  : 'text-status-healthy-text bg-status-healthy-bg border-status-healthy-border'
+                              }`}
+                            >
+                              <span
+                                className={`w-1.5 h-1.5 rounded-full ${
+                                  metrics.predictedRemainingDays !== null && metrics.predictedRemainingDays < 14
+                                    ? 'bg-status-attention-fill'
+                                    : 'bg-status-healthy-fill'
+                                }`}
+                                aria-hidden="true"
+                              />
                               <span>{metrics.predictedRemainingDays} days remaining</span>
                             </span>
                           ) : (
-                            <span className="font-medium text-neutral-600 bg-neutral-100 px-2 py-0.5 rounded-full">
-                              First cycle • Learning baseline
+                            <span className="font-normal text-status-learning-text bg-status-learning-bg border border-status-learning-border px-2 py-0.5 rounded-md">
+                              First cycle · Learning baseline
                             </span>
                           )}
 
                           {metrics.averageLifespan !== null && (
                             <>
-                              <span className="text-neutral-300">•</span>
-                              <span>~{Math.round(metrics.averageLifespan)}-day expected</span>
+                              <span className="text-surface-border" aria-hidden="true">·</span>
+                              <span className="font-mono tabular-nums text-text-muted">
+                                ~{Math.round(metrics.averageLifespan)}-day expected
+                              </span>
                             </>
                           )}
 
                           {metrics.costPerDay !== null && (
                             <>
-                              <span className="text-neutral-300">•</span>
-                              <span>৳{metrics.costPerDay.toFixed(2)}/day</span>
+                              <span className="text-surface-border" aria-hidden="true">·</span>
+                              <span className="font-mono tabular-nums text-text-secondary">
+                                ৳{metrics.costPerDay.toFixed(2)}/day
+                              </span>
                             </>
                           )}
 
                           {backups > 0 && (
                             <>
-                              <span className="text-neutral-300">•</span>
-                              <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-neutral-100 text-neutral-700 font-semibold text-[11px]">
+                              <span className="text-surface-border" aria-hidden="true">·</span>
+                              <span className="font-mono tabular-nums text-text-primary font-medium">
                                 {backups} backup{backups > 1 ? 's' : ''}
                               </span>
                             </>
@@ -367,20 +388,21 @@ export const InventoryPage: React.FC = () => {
 
                           {prod.restock_plan && prod.restock_plan.status === 'planned' && (
                             <>
-                              <span className="text-neutral-300">•</span>
+                              <span className="text-surface-border" aria-hidden="true">·</span>
                               <span
-                                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium ${
+                                className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-xs font-medium ${
                                   isReminderDue(prod.restock_plan.reminder_date)
                                     ? 'bg-status-attention-bg text-status-attention-text border border-status-attention-border'
-                                    : 'bg-emerald-500/10 text-emerald-700 border border-emerald-500/20'
+                                    : 'bg-status-healthy-bg text-status-healthy-text border border-status-healthy-border'
                                 }`}
                               >
                                 <span
                                   className={`w-1.5 h-1.5 rounded-full ${
                                     isReminderDue(prod.restock_plan.reminder_date)
-                                      ? 'bg-status-attention-fill animate-pulse'
-                                      : 'bg-emerald-500'
+                                      ? 'bg-status-attention-fill'
+                                      : 'bg-status-healthy-fill'
                                   }`}
+                                  aria-hidden="true"
                                 />
                                 <span>
                                   {isReminderDue(prod.restock_plan.reminder_date)
@@ -398,21 +420,21 @@ export const InventoryPage: React.FC = () => {
                       <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
                         <Link
                           to={`/compare?base=${prod.id}`}
-                          className="btn-press inline-flex items-center justify-center min-h-[36px] px-3 py-1.5 rounded-xl border border-neutral-200/80 hover:bg-neutral-50 text-xs font-semibold text-neutral-700 transition-colors cursor-pointer"
+                          className="btn-press inline-flex items-center justify-center h-8 px-3 rounded-lg bg-surface-card border border-surface-border hover:bg-surface-subtle text-xs font-medium text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
                           title="Compare with another essential"
                         >
                           Compare
                         </Link>
                         <Link
                           to={`/product/${prod.id}`}
-                          className="btn-press inline-flex items-center justify-center min-h-[36px] px-3.5 py-1.5 rounded-xl border border-neutral-200/80 hover:bg-neutral-50 text-xs font-semibold text-neutral-700 transition-colors cursor-pointer"
+                          className="btn-press inline-flex items-center justify-center h-8 px-3 rounded-lg bg-surface-card border border-surface-border hover:bg-surface-subtle text-xs font-medium text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
                         >
                           View
                         </Link>
                         <button
                           type="button"
                           onClick={() => handleEditActive(prod)}
-                          className="btn-press inline-flex items-center justify-center min-h-[36px] px-3.5 py-1.5 rounded-xl border border-neutral-200/80 hover:bg-neutral-50 text-xs font-semibold text-neutral-700 transition-colors cursor-pointer"
+                          className="btn-press inline-flex items-center justify-center h-8 px-3 rounded-lg bg-surface-card border border-surface-border hover:bg-surface-subtle text-xs font-medium text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
                         >
                           Edit
                         </button>
@@ -430,18 +452,18 @@ export const InventoryPage: React.FC = () => {
           <section className="space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <h2 className="text-xs font-semibold text-neutral-600">
+                <h2 className="text-sm font-medium text-text-primary">
                   Unopened
                 </h2>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-700">
+                <span className="text-xs font-mono tabular-nums text-text-muted">
                   {inventory.unopened.length}
                 </span>
               </div>
-              <span className="text-xs text-neutral-400">Waiting purchases</span>
+              <span className="text-xs text-text-muted">Waiting purchases</span>
             </div>
 
             {inventory.unopened.length === 0 ? (
-              <div className="py-4 px-3 text-xs text-neutral-400 italic">
+              <div className="py-4 px-3 text-xs text-text-muted">
                 No unopened purchases.
               </div>
             ) : (
@@ -449,7 +471,7 @@ export const InventoryPage: React.FC = () => {
                 {unopenedByProduct.map((group, index) => (
                   <div
                     key={group.product.id}
-                    className={`bg-white border border-neutral-200/80 rounded-2xl p-4 sm:p-5 shadow-xs space-y-3 ${
+                    className={`bg-surface-card border border-surface-border rounded-2xl p-4 sm:p-5 shadow-[0_1px_2px_rgba(26,29,26,0.04)] space-y-3 ${
                       !hasStaggeredRef.current ? 'animate-stagger-in' : ''
                     }`}
                     style={
@@ -459,60 +481,55 @@ export const InventoryPage: React.FC = () => {
                     }
                   >
                     {/* Compact Product Group Header */}
-                    <div className="flex items-center justify-between pb-2 border-b border-neutral-100">
+                    <div className="flex items-center justify-between pb-3 border-b border-surface-border-subtle">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-xs sm:text-sm font-bold text-neutral-900">
+                        <span className="text-sm font-medium text-text-primary">
                           {group.product.name}
                         </span>
                         {group.product.brand && (
-                          <span className="text-xs text-neutral-500">
+                          <span className="text-xs text-text-secondary">
                             {group.product.brand}
                           </span>
                         )}
-                        <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-neutral-100 text-neutral-600">
-                          {group.product.category}
+                        <span className="text-xs text-text-muted">
+                          · {group.product.category}
                         </span>
                       </div>
-                      <span className="text-xs text-neutral-400 font-medium">
+                      <span className="text-xs font-mono tabular-nums text-text-muted">
                         {group.items.length} unopened
                       </span>
                     </div>
 
                     {/* Unopened Purchases List (Each individually actionable) */}
-                    <div className="space-y-2 divide-y divide-neutral-100/60">
+                    <div className="divide-y divide-surface-border-subtle">
                       {group.items.map((item) => (
                         <div
                           key={item.purchase.id}
-                          className="pt-2 first:pt-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                          className="py-3 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                         >
                           <div className="flex items-center gap-3">
-                            {/* Product image placeholder / future image slot */}
-                            <div className="w-8 h-8 rounded-lg bg-neutral-100 border border-neutral-200/60 flex items-center justify-center text-neutral-400 shrink-0">
-                              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <rect width="20" height="5" x="2" y="3" rx="1" />
-                                <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" />
-                                <path d="M10 12h4" />
-                              </svg>
+                            <div className="w-8 h-8 rounded-lg bg-surface-subtle border border-surface-border flex items-center justify-center text-text-muted shrink-0">
+                              <Archive size={16} strokeWidth={1.5} aria-hidden="true" />
                             </div>
 
                             <div className="space-y-0.5">
-                              <div className="flex items-center gap-2 flex-wrap">
-                                <span className="text-xs font-semibold text-neutral-800">
+                              <div className="flex items-center gap-2 flex-wrap text-xs">
+                                <span className="font-medium text-text-primary">
                                   Purchased {formatDisplayDate(item.purchase.purchase_date)}
                                 </span>
-                                <span className="text-neutral-300">•</span>
-                                <span className="text-xs font-medium text-neutral-700">
+                                <span className="text-surface-border" aria-hidden="true">·</span>
+                                <span className="font-mono tabular-nums font-medium text-text-primary">
                                   ৳{item.purchase.price.toLocaleString()} {item.purchase.currency || 'BDT'}
                                 </span>
                                 {item.purchase.store_vendor && (
                                   <>
-                                    <span className="text-neutral-300">•</span>
-                                    <span className="text-xs text-neutral-500">
+                                    <span className="text-surface-border" aria-hidden="true">·</span>
+                                    <span className="text-text-secondary">
                                       {item.purchase.store_vendor}
                                     </span>
                                   </>
                                 )}
-                                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-600 border border-neutral-200/40">
+                                <span className="text-xs font-normal px-2 py-0.5 rounded-md bg-surface-subtle text-text-secondary border border-surface-border">
                                   Unopened
                                 </span>
                               </div>
@@ -524,7 +541,7 @@ export const InventoryPage: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => handleEditUnopened(item)}
-                              className="btn-press inline-flex items-center justify-center min-h-[34px] px-3 py-1 rounded-xl border border-neutral-200/80 hover:bg-neutral-50 text-xs font-semibold text-neutral-700 transition-colors cursor-pointer"
+                              className="btn-press inline-flex items-center justify-center h-8 px-3 rounded-lg bg-surface-card border border-surface-border hover:bg-surface-subtle text-xs font-medium text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
                             >
                               Edit
                             </button>
@@ -532,7 +549,7 @@ export const InventoryPage: React.FC = () => {
                               type="button"
                               onClick={() => handleStartUsing(item)}
                               disabled={activatingId === item.purchase.id}
-                              className="btn-press inline-flex items-center justify-center min-h-[34px] px-3.5 py-1 rounded-xl bg-[#2D6A4F] hover:bg-[#24563F] disabled:opacity-60 text-white text-xs font-semibold transition-all shadow-xs cursor-pointer"
+                              className="btn-press inline-flex items-center justify-center h-8 px-3 rounded-lg bg-brand-primary hover:bg-brand-primary-hover disabled:opacity-60 text-white text-xs font-medium transition-colors cursor-pointer"
                             >
                               {activatingId === item.purchase.id ? 'Starting...' : 'Start Using'}
                             </button>

@@ -6,6 +6,7 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { usePrediction } from '../hooks/usePrediction';
 import { calculateConfidence } from '../lib/confidence';
 import { formatRunOutRange, getEffectiveSize } from '../lib/prediction';
@@ -43,55 +44,62 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       : null;
 
   return (
-    <div className="h-full bg-white border border-neutral-200/80 rounded-2xl p-5 shadow-xs card-interactive hover:border-[#2D6A4F]/40 flex flex-col justify-between group">
+    <div className="h-full bg-surface-card border border-surface-border rounded-2xl p-5 shadow-[0_1px_2px_rgba(26,29,26,0.04)] card-interactive flex flex-col justify-between group">
       <div>
-        {/* Card Header: Category Pill & Status Badge */}
-        <div className="flex items-start justify-between gap-2 mb-3">
-          <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-neutral-100/90 text-neutral-600">
+        {/* Card Header: Category & Status */}
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <span className="text-xs font-normal text-text-muted">
             {product.category}
           </span>
 
           {urgencyState === 'overdue' ? (
-            <span className="text-xs font-semibold text-status-critical-text bg-status-critical-bg border border-status-critical-border px-2.5 py-0.5 rounded-full flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-status-critical-fill animate-pulse" />
+            <span className="text-xs font-medium text-status-critical-text bg-status-critical-bg border border-status-critical-border px-2 py-0.5 rounded-md inline-flex items-center gap-1.5 font-mono tabular-nums">
+              <span className="w-1.5 h-1.5 rounded-full bg-status-critical-fill" aria-hidden="true" />
               <span>Overdue by {overdueDays}d</span>
             </span>
           ) : urgencyState === 'running_soon' ? (
             <span
-              className={`text-xs font-semibold px-2.5 py-0.5 rounded-full border flex items-center gap-1 ${
+              className={`text-xs font-medium px-2 py-0.5 rounded-md border inline-flex items-center gap-1.5 font-mono tabular-nums ${
                 predictedRemainingDays !== null && predictedRemainingDays < 14
                   ? 'text-status-attention-text bg-status-attention-bg border-status-attention-border'
-                  : 'text-[#2D6A4F] bg-[#EBF4F0] border-[#2D6A4F]/20'
+                  : 'text-status-healthy-text bg-status-healthy-bg border-status-healthy-border'
               }`}
             >
-              <span className={`w-1.5 h-1.5 rounded-full ${predictedRemainingDays !== null && predictedRemainingDays < 14 ? 'bg-status-attention-fill' : 'bg-[#2D6A4F]'}`} />
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${
+                  predictedRemainingDays !== null && predictedRemainingDays < 14
+                    ? 'bg-status-attention-fill'
+                    : 'bg-status-healthy-fill'
+                }`}
+                aria-hidden="true"
+              />
               <span>{predictedRemainingDays}d left</span>
             </span>
           ) : (
-            <span className="text-xs font-medium text-neutral-500 bg-neutral-100/80 border border-neutral-200/50 px-2.5 py-0.5 rounded-full">
-              First cycle • Learning
+            <span className="text-xs font-normal text-status-learning-text bg-status-learning-bg border border-status-learning-border px-2 py-0.5 rounded-md">
+              First cycle · Learning
             </span>
           )}
         </div>
 
         {/* Product Identity */}
         <div>
-          <h3 className="font-bold text-neutral-900 text-base sm:text-lg group-hover:text-[#2D6A4F] transition-colors line-clamp-1 tracking-tight">
+          <h3 className="font-medium text-text-primary text-base group-hover:text-brand-primary transition-colors line-clamp-1">
             {product.name}
           </h3>
-          <p className="text-xs text-neutral-500 mt-0.5 flex items-center gap-1.5 flex-wrap">
+          <p className="text-xs text-text-secondary mt-1 flex items-center gap-1.5 flex-wrap">
             {product.brand && (
-              <span className="font-medium text-neutral-700">{product.brand}</span>
+              <span className="font-medium text-text-primary">{product.brand}</span>
             )}
             {(() => {
               const eff = getEffectiveSize(activePurchase, product);
               return (
                 <>
                   {product.brand && (eff.size_value || activePurchase) && (
-                    <span className="text-neutral-300">•</span>
+                    <span className="text-surface-border" aria-hidden="true">·</span>
                   )}
                   {eff.size_value && (
-                    <span>
+                    <span className="font-mono tabular-nums">
                       {eff.size_value} {eff.size_unit}
                     </span>
                   )}
@@ -100,14 +108,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             })()}
             {activePurchase && (
               <>
-                <span className="text-neutral-300">•</span>
-                <span>৳{activePurchase.price}</span>
+                <span className="text-surface-border" aria-hidden="true">·</span>
+                <span className="font-mono tabular-nums">৳{activePurchase.price}</span>
               </>
             )}
             {Boolean(product.unopened_count && product.unopened_count > 0) && (
               <>
-                <span className="text-neutral-300">•</span>
-                <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-neutral-100 text-neutral-600 font-medium text-[10px]">
+                <span className="text-surface-border" aria-hidden="true">·</span>
+                <span className="font-mono tabular-nums text-text-muted">
                   {product.unopened_count} backup{product.unopened_count! > 1 ? 's' : ''}
                 </span>
               </>
@@ -115,31 +123,30 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </p>
         </div>
 
-        {/* Refined Lifespan Progress Section */}
-        <div className="mt-4 pt-3 border-t border-neutral-100/80 space-y-1.5">
-          <div className="flex justify-between items-center text-xs text-neutral-500">
+        {/* Calibrated Lifespan Ruler */}
+        <div className="mt-4 pt-3 border-t border-surface-border-subtle space-y-2">
+          <div className="flex justify-between items-center text-xs text-text-secondary gap-2">
             <span>
-              Day <strong className="font-semibold text-neutral-800">{daysUsed}</strong> in use
+              Day <strong className="font-mono font-medium tabular-nums text-text-primary">{daysUsed}</strong> in use
             </span>
             {averageLifespan !== null ? (
               <span
-                className="text-neutral-600 font-medium text-xs cursor-help"
-                title={`${confidence.label} • ${confidence.supportingText}`}
+                className="text-text-muted font-mono tabular-nums text-xs cursor-help"
+                title={`${confidence.label} · ${confidence.supportingText}`}
               >
                 ~{Math.round(averageLifespan)}-day expected · {validCompletedCycles} {validCompletedCycles === 1 ? 'cycle' : 'cycles'}
               </span>
             ) : (
-              <span className="text-neutral-400 italic text-[11px]">No history yet</span>
+              <span className="text-text-muted text-xs">No history yet</span>
             )}
           </div>
 
           {runOutRange && (
-            <p className="text-[11px] text-neutral-500 font-medium">
+            <p className="text-xs text-text-muted">
               {formatRunOutRange(runOutRange, { expectedFinishDate, isOverdue })}
             </p>
           )}
 
-          {/* Slim Visual Progress Line with P10-P90 Range Band */}
           <LifespanBar
             daysUsed={daysUsed}
             expectedLifespan={averageLifespan}
@@ -150,30 +157,30 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           />
         </div>
 
-        {/* Prominent Daily Cost & Unit Rate */}
-        <div className="mt-4 pt-3 border-t border-neutral-100/80 flex items-baseline justify-between">
+        {/* Daily Cost & Unit Rate */}
+        <div className="mt-4 pt-3 border-t border-surface-border-subtle flex items-baseline justify-between gap-4">
           <div>
-            <span className="text-[11px] font-medium text-neutral-500 block mb-0.5">
+            <span className="text-xs font-normal text-text-muted block mb-1">
               Cost per day
             </span>
             {costPerDay !== null ? (
               <div className="flex items-baseline gap-1">
-                <span className="text-lg font-bold text-neutral-900 tracking-tight">
+                <span className="text-lg font-mono font-medium tabular-nums text-text-primary">
                   ৳{costPerDay}
                 </span>
-                <span className="text-xs text-neutral-500 font-normal">/ day</span>
+                <span className="text-xs text-text-muted">/ day</span>
               </div>
             ) : (
-              <span className="text-xs text-neutral-400 italic">Calculating...</span>
+              <span className="text-xs text-text-muted">Calculating...</span>
             )}
           </div>
 
           {pricePerUnit !== null && (
             <div className="text-right">
-              <span className="text-[11px] font-medium text-neutral-500 block mb-0.5">
+              <span className="text-xs font-normal text-text-muted block mb-1">
                 Unit rate
               </span>
-              <span className="text-xs font-medium text-neutral-600">
+              <span className="text-xs font-mono tabular-nums text-text-secondary">
                 ৳{pricePerUnit} / {getEffectiveSize(product.active_purchase ?? product.latest_purchase, product).size_unit}
               </span>
             </div>
@@ -182,18 +189,18 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       </div>
 
       {/* Card Actions */}
-      <div className="mt-5 pt-3 border-t border-neutral-100 flex items-center justify-between gap-2">
+      <div className="mt-5 pt-3 border-t border-surface-border-subtle flex items-center justify-between gap-2">
         <Link
           to={`/product/${product.id}`}
-          className="btn-press text-xs font-semibold text-[#2D6A4F] hover:text-[#24563F] hover:underline flex items-center gap-1"
+          className="btn-press text-xs font-medium text-brand-primary hover:text-brand-primary-hover inline-flex items-center gap-1 transition-colors"
         >
           <span>View Report</span>
-          <span>→</span>
+          <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
         </Link>
         <button
           type="button"
           onClick={() => onMarkFinished(product)}
-          className="btn-press text-xs px-3.5 py-1.5 rounded-lg bg-neutral-100/80 hover:bg-neutral-200/70 text-neutral-700 font-medium transition-colors cursor-pointer"
+          className="btn-press h-8 px-3 rounded-lg bg-surface-card border border-surface-border hover:bg-surface-subtle text-text-primary text-xs font-medium transition-colors cursor-pointer"
         >
           Mark Finished
         </button>

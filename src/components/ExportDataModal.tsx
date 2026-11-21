@@ -8,6 +8,7 @@
 // ==============================================================================
 
 import React, { useState, useEffect } from 'react';
+import { AlertCircle, Check, X } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { ModalShell } from './ModalShell';
 import { db } from '../lib/dataSource';
@@ -83,19 +84,18 @@ export const ExportDataModal: React.FC<ExportDataModalProps> = ({ isOpen, onClos
       isOpen={isOpen}
       onClose={onClose}
       ariaLabelledBy="export-dialog-title"
-      backdropClassName="bg-neutral-900/40 backdrop-blur-xs"
-      panelClassName="bg-white border border-neutral-200/80 rounded-2xl w-full max-w-lg shadow-xl overflow-hidden"
+      panelClassName="bg-surface-card border border-surface-border rounded-2xl w-full max-w-lg shadow-[0_8px_24px_rgba(26,29,26,0.08)] overflow-hidden"
     >
         {/* Header */}
-        <div className="p-5 sm:p-6 border-b border-neutral-100 flex items-start justify-between">
+        <div className="p-6 border-b border-surface-border-subtle flex items-start justify-between gap-3">
           <div>
-            <span className="text-[11px] font-medium text-[#2D6A4F] block mb-1">
-              EXPORT YOUR DATA
+            <span className="text-xs font-medium text-brand-primary block mb-1">
+              Export your data
             </span>
-            <h2 id="export-dialog-title" className="text-xl font-bold tracking-tight text-neutral-900">
+            <h2 id="export-dialog-title" className="text-lg font-medium text-text-primary">
               Choose a format
             </h2>
-            <p className="text-xs text-neutral-500 mt-1">
+            <p className="text-xs text-text-secondary mt-1">
               Select how you would like to inspect, share, or preserve your Nittoo data.
             </p>
           </div>
@@ -103,39 +103,39 @@ export const ExportDataModal: React.FC<ExportDataModalProps> = ({ isOpen, onClos
             type="button"
             onClick={onClose}
             aria-label="Close export dialog"
-            className="text-neutral-400 hover:text-neutral-700 p-1.5 rounded-lg hover:bg-neutral-100 transition-colors text-lg font-bold leading-none cursor-pointer"
+            className="text-text-muted hover:text-text-primary p-1.5 rounded-lg hover:bg-surface-subtle transition-colors cursor-pointer"
           >
-            ✕
+            <X size={16} strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
 
         {/* Feedback notices */}
         {successMessage && (
-          <div className="mx-5 sm:mx-6 mt-4 p-3.5 bg-emerald-50 border border-emerald-200/80 rounded-xl text-xs text-emerald-900 flex items-center gap-2">
-            <span className="text-emerald-600 font-bold">✓</span>
+          <div className="mx-6 mt-4 p-3 bg-status-healthy-bg border border-status-healthy-border rounded-lg text-xs text-status-healthy-text flex items-center gap-2">
+            <Check size={16} strokeWidth={1.5} className="shrink-0" aria-hidden="true" />
             <span className="font-medium">{successMessage}</span>
           </div>
         )}
 
         {errorMessage && (
-          <div className="mx-5 sm:mx-6 mt-4 p-3.5 bg-status-critical-bg border border-status-critical-border rounded-xl text-xs text-status-critical-text flex items-center gap-2">
-            <span className="text-status-critical-text font-bold">✕</span>
-            <span className="font-medium">{errorMessage}</span>
+          <div className="mx-6 mt-4 p-3 bg-status-critical-bg border border-status-critical-border rounded-lg text-xs text-status-critical-text flex items-center gap-2">
+            <AlertCircle size={16} strokeWidth={1.5} className="shrink-0" aria-hidden="true" />
+            <span className="font-normal">{errorMessage}</span>
           </div>
         )}
 
         {/* Format Options */}
-        <div className="p-5 sm:p-6 space-y-3.5 max-h-[60vh] overflow-y-auto">
+        <div className="p-6 space-y-3 max-h-[60vh] overflow-y-auto">
           {/* 1. EXCEL (.xlsx) — PRIMARY / RECOMMENDED */}
-          <div className="p-4 rounded-xl border-2 border-[#2D6A4F] bg-[#EBF4F0]/30 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="p-4 rounded-xl border border-brand-primary/50 bg-status-healthy-bg/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="text-sm font-bold text-neutral-900">Excel (.xlsx)</span>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#2D6A4F] text-white">
+                <span className="text-sm font-medium text-text-primary">Excel (.xlsx)</span>
+                <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-brand-primary text-white">
                   Recommended
                 </span>
               </div>
-              <p className="text-xs text-neutral-600">
+              <p className="text-xs text-text-secondary">
                 Best for analyzing your data in a spreadsheet. Includes Summary, Products, Purchases, Usage History, Inventory, and Analytics sheets.
               </p>
             </div>
@@ -143,17 +143,17 @@ export const ExportDataModal: React.FC<ExportDataModalProps> = ({ isOpen, onClos
               type="button"
               onClick={() => handleExport('excel')}
               disabled={activeFormat !== null}
-              className="btn-press min-h-[44px] px-4 py-2 rounded-xl bg-[#2D6A4F] hover:bg-[#24563F] text-white text-xs font-semibold transition-all shrink-0 cursor-pointer disabled:opacity-60 flex items-center justify-center gap-1.5 shadow-xs"
+              className="btn-press h-9 px-4 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-medium transition-colors shrink-0 cursor-pointer disabled:opacity-60 inline-flex items-center justify-center"
             >
               {activeFormat === 'excel' ? 'Generating Excel...' : 'Export Excel'}
             </button>
           </div>
 
           {/* 2. CSV (.csv zip) — UNIVERSAL SPREADSHEET */}
-          <div className="p-4 rounded-xl border border-neutral-200/80 hover:border-neutral-300 bg-white transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="p-4 rounded-xl border border-surface-border bg-surface-card flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-1">
-              <span className="text-sm font-bold text-neutral-900">CSV Archive (.zip)</span>
-              <p className="text-xs text-neutral-500">
+              <span className="text-sm font-medium text-text-primary">CSV Archive (.zip)</span>
+              <p className="text-xs text-text-secondary">
                 Simple, portable spreadsheet tables. Exports products, purchases, history, inventory, and analytics as separate UTF-8 CSV files.
               </p>
             </div>
@@ -161,17 +161,17 @@ export const ExportDataModal: React.FC<ExportDataModalProps> = ({ isOpen, onClos
               type="button"
               onClick={() => handleExport('csv')}
               disabled={activeFormat !== null}
-              className="btn-press min-h-[44px] px-4 py-2 rounded-xl border border-neutral-200/80 hover:bg-neutral-50 text-neutral-800 text-xs font-semibold transition-all shrink-0 cursor-pointer disabled:opacity-60 flex items-center justify-center gap-1.5"
+              className="btn-press h-9 px-4 rounded-lg border border-surface-border bg-surface-card hover:bg-surface-subtle text-text-primary text-xs font-medium transition-colors shrink-0 cursor-pointer disabled:opacity-60 inline-flex items-center justify-center"
             >
               {activeFormat === 'csv' ? 'Generating CSV...' : 'Export CSV'}
             </button>
           </div>
 
           {/* 3. PDF REPORT (.pdf) — HUMAN-READABLE */}
-          <div className="p-4 rounded-xl border border-neutral-200/80 hover:border-neutral-300 bg-white transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="p-4 rounded-xl border border-surface-border bg-surface-card flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-1">
-              <span className="text-sm font-bold text-neutral-900">PDF Report (.pdf)</span>
-              <p className="text-xs text-neutral-500">
+              <span className="text-sm font-medium text-text-primary">PDF Report (.pdf)</span>
+              <p className="text-xs text-text-secondary">
                 Readable summary for viewing or printing. Editorial personal report showing category consumption, observed lifespans, and restock horizons.
               </p>
             </div>
@@ -179,17 +179,17 @@ export const ExportDataModal: React.FC<ExportDataModalProps> = ({ isOpen, onClos
               type="button"
               onClick={() => handleExport('pdf')}
               disabled={activeFormat !== null}
-              className="btn-press min-h-[44px] px-4 py-2 rounded-xl border border-neutral-200/80 hover:bg-neutral-50 text-neutral-800 text-xs font-semibold transition-all shrink-0 cursor-pointer disabled:opacity-60 flex items-center justify-center gap-1.5"
+              className="btn-press h-9 px-4 rounded-lg border border-surface-border bg-surface-card hover:bg-surface-subtle text-text-primary text-xs font-medium transition-colors shrink-0 cursor-pointer disabled:opacity-60 inline-flex items-center justify-center"
             >
               {activeFormat === 'pdf' ? 'Generating PDF...' : 'Export PDF'}
             </button>
           </div>
 
           {/* 4. JSON BACKUP (.json) — MACHINE-READABLE BACKUP */}
-          <div className="p-4 rounded-xl border border-dashed border-neutral-200 hover:border-neutral-300 bg-neutral-50/50 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="p-4 rounded-xl border border-dashed border-surface-border bg-surface-bg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-1">
-              <span className="text-sm font-semibold text-neutral-700">JSON Backup (.json)</span>
-              <p className="text-xs text-neutral-400">
+              <span className="text-sm font-medium text-text-primary">JSON Backup (.json)</span>
+              <p className="text-xs text-text-muted">
                 Complete machine-readable copy of your Nittoo data for technical backup, migration, or future import.
               </p>
             </div>
@@ -197,7 +197,7 @@ export const ExportDataModal: React.FC<ExportDataModalProps> = ({ isOpen, onClos
               type="button"
               onClick={() => handleExport('json')}
               disabled={activeFormat !== null}
-              className="btn-press min-h-[44px] px-4 py-2 rounded-xl border border-neutral-200/80 bg-white hover:bg-neutral-50 text-neutral-700 text-xs font-medium transition-all shrink-0 cursor-pointer disabled:opacity-60 flex items-center justify-center gap-1.5"
+              className="btn-press h-9 px-4 rounded-lg border border-surface-border bg-surface-card hover:bg-surface-subtle text-text-primary text-xs font-medium transition-colors shrink-0 cursor-pointer disabled:opacity-60 inline-flex items-center justify-center"
             >
               {activeFormat === 'json' ? 'Generating JSON...' : 'Export JSON'}
             </button>
@@ -205,14 +205,14 @@ export const ExportDataModal: React.FC<ExportDataModalProps> = ({ isOpen, onClos
         </div>
 
         {/* Footer */}
-        <div className="p-4 sm:p-5 border-t border-neutral-100 bg-neutral-50/50 flex items-center justify-between">
-          <span className="text-[11px] text-neutral-400 font-medium">
+        <div className="px-6 py-4 border-t border-surface-border-subtle bg-surface-bg flex items-center justify-between gap-3">
+          <span className="text-xs text-text-muted">
             Exporting is read-only and never modifies your data.
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="btn-press min-h-[44px] px-4 py-2 rounded-xl border border-neutral-200/80 bg-white hover:bg-neutral-50 text-neutral-700 text-xs font-semibold transition-all cursor-pointer"
+            className="btn-press h-9 px-4 rounded-lg border border-surface-border bg-surface-card hover:bg-surface-subtle text-text-primary text-xs font-medium transition-colors cursor-pointer"
           >
             Close
           </button>

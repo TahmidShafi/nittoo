@@ -164,8 +164,8 @@ export function getRestockStatusInfo(
       return {
         status: 'planned',
         label: 'Restock Planned',
-        badgeClass: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20',
-        dotClass: 'bg-emerald-500',
+        badgeClass: 'bg-status-healthy-bg text-status-healthy-text border border-status-healthy-border',
+        dotClass: 'bg-status-healthy-fill',
         description:
           mode === 'relative' && daysBefore !== undefined && daysBefore !== null
             ? `${getRelativeOptionLabel(daysBefore)} estimated finish`
@@ -175,16 +175,16 @@ export function getRestockStatusInfo(
       return {
         status: 'completed',
         label: 'Restock Completed',
-        badgeClass: 'bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 border border-neutral-500/20',
-        dotClass: 'bg-neutral-400',
+        badgeClass: 'bg-surface-subtle text-text-secondary border border-surface-border',
+        dotClass: 'bg-text-muted',
         description: 'User marked restock as complete.',
       };
     case 'dismissed':
       return {
         status: 'dismissed',
         label: 'Restock Dismissed',
-        badgeClass: 'bg-neutral-500/10 text-neutral-500 dark:text-neutral-500 border border-neutral-500/20',
-        dotClass: 'bg-neutral-400',
+        badgeClass: 'bg-surface-subtle text-text-muted border border-surface-border',
+        dotClass: 'bg-text-muted',
         description: 'Reminder dismissed by user.',
       };
     case 'inactive':
@@ -192,8 +192,8 @@ export function getRestockStatusInfo(
       return {
         status: 'inactive',
         label: 'No Restock Plan',
-        badgeClass: 'bg-neutral-100 text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400 border border-neutral-200 dark:border-neutral-700',
-        dotClass: 'bg-neutral-300',
+        badgeClass: 'bg-surface-subtle text-text-muted border border-surface-border',
+        dotClass: 'bg-surface-border',
         description: 'No active restock plan set.',
       };
   }

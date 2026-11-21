@@ -4,6 +4,7 @@
 // ==============================================================================
 
 import React, { useState, useEffect, useRef } from 'react';
+import { AlertCircle, X } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { db } from '../lib/dataSource';
 import { getTodayLocal, formatDisplayDate } from '../lib/dateUtils';
@@ -83,42 +84,42 @@ export const FinishUsageModal: React.FC<FinishUsageModalProps> = ({
 
   return (
     <ModalShell isOpen={open} onClose={onClose} ariaLabel={`Mark ${effectiveProduct.name} Finished`}>
-        <div className="flex items-start justify-between">
+        <div className="flex items-start justify-between gap-3">
           <div>
-            <span className="text-[11px] font-medium text-neutral-500 block mb-1">
+            <span className="text-xs font-normal text-text-muted block mb-1">
               Mark Essential Finished
             </span>
-            <h3 className="text-lg font-bold text-neutral-900 tracking-tight">
+            <h3 className="text-lg font-medium text-text-primary">
               {effectiveProduct.name}
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-neutral-400 hover:text-neutral-700 text-xl font-bold leading-none p-1.5 rounded-lg hover:bg-neutral-100 transition-colors"
+            className="text-text-muted hover:text-text-primary p-1.5 rounded-lg hover:bg-surface-subtle transition-colors cursor-pointer"
             aria-label="Close dialog"
           >
-            ×
+            <X size={16} strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
 
         {error && (
-          <div className="p-3.5 rounded-xl bg-status-critical-bg border border-status-critical-border text-status-critical-text text-xs font-medium flex items-start gap-2 animate-page-in">
-            <span className="text-status-critical-text font-bold leading-none mt-0.5">!</span>
+          <div className="p-3 rounded-lg bg-status-critical-bg border border-status-critical-border text-status-critical-text text-xs font-normal flex items-start gap-2 animate-page-in">
+            <AlertCircle size={16} strokeWidth={1.5} className="shrink-0 mt-0.5" aria-hidden="true" />
             <span className="flex-1 leading-relaxed">{error}</span>
           </div>
         )}
 
-        <div className="bg-neutral-50/80 rounded-xl p-4 border border-neutral-100 space-y-2 text-xs">
+        <div className="bg-surface-bg rounded-xl p-4 border border-surface-border-subtle space-y-2 text-xs">
           <div className="flex justify-between items-center">
-            <span className="text-neutral-500">Opened date</span>
-            <span className="font-semibold text-neutral-800">
+            <span className="text-text-secondary">Opened date</span>
+            <span className="font-mono font-medium tabular-nums text-text-primary">
               {formatDisplayDate(activeUsage.opened_date)}
             </span>
           </div>
-          <div className="flex justify-between items-center pt-1 border-t border-neutral-200/40">
-            <span className="text-neutral-500">Calculated cycle duration</span>
-            <span className="font-bold text-[#2D6A4F] text-sm">
+          <div className="flex justify-between items-center pt-2 border-t border-surface-border-subtle">
+            <span className="text-text-secondary">Calculated cycle duration</span>
+            <span className="font-mono font-medium tabular-nums text-brand-primary text-sm">
               {daysUsed} day{daysUsed === 1 ? '' : 's'}
             </span>
           </div>
@@ -128,7 +129,7 @@ export const FinishUsageModal: React.FC<FinishUsageModalProps> = ({
           <div>
             <label
               htmlFor="finished-date-input"
-              className="block text-xs font-semibold text-neutral-700 mb-1.5"
+              className="block text-[13px] font-medium text-text-primary mb-1.5"
             >
               Finish date (when container was finished)
             </label>
@@ -140,31 +141,31 @@ export const FinishUsageModal: React.FC<FinishUsageModalProps> = ({
               value={finishedDate}
               onChange={(e) => setFinishedDate(e.target.value)}
               disabled={submitting}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm focus:outline-none focus:border-[#2D6A4F] focus:ring-4 focus:ring-[#2D6A4F]/10 transition-all bg-white disabled:opacity-60 text-neutral-900"
+              className="w-full h-10 px-3 rounded-lg border border-surface-border text-sm text-text-primary focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15 bg-surface-card disabled:opacity-60"
             />
           </div>
 
-          <p className="text-[11px] text-neutral-500 leading-relaxed">
+          <p className="text-xs text-text-muted leading-relaxed">
             Completing this usage period stores its duration in your history and refines your average lifespan calculation for future bottles.
           </p>
 
-          <div className="pt-2 flex items-center justify-end gap-2.5">
+          <div className="pt-2 flex items-center justify-end gap-2">
             <button
               type="button"
               onClick={onClose}
               disabled={submitting}
-              className="btn-press px-4 py-2.5 rounded-xl border border-neutral-200 hover:bg-neutral-50 text-neutral-700 text-xs font-medium transition-all disabled:opacity-60"
+              className="btn-press h-9 px-4 rounded-lg border border-surface-border bg-surface-card hover:bg-surface-subtle text-text-primary text-xs font-medium transition-colors disabled:opacity-60 cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="btn-press px-4 py-2.5 rounded-xl bg-[#2D6A4F] hover:bg-[#24563F] text-white text-xs font-semibold transition-all shadow-xs disabled:opacity-60 flex items-center gap-2 cursor-pointer"
+              className="btn-press h-9 px-4 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-medium transition-colors disabled:opacity-60 flex items-center gap-2 cursor-pointer"
             >
               {submitting ? (
-                <span className="flex items-center gap-1.5">
-                  <span className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                <span className="flex items-center gap-2">
+                  <span className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                   <span>Finishing...</span>
                 </span>
               ) : (

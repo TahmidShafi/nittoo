@@ -5,6 +5,7 @@
 // ==============================================================================
 
 import React, { useState, useEffect } from 'react';
+import { AlertCircle, X } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { db } from '../lib/dataSource';
 import { getTodayLocal, formatDisplayDate } from '../lib/dateUtils';
@@ -172,63 +173,63 @@ export const PlanRestockModal: React.FC<PlanRestockModalProps> = ({
       isOpen={isOpen && !!product}
       onClose={onClose}
       ariaLabelledBy="plan-restock-title"
-      panelClassName="w-full max-w-md bg-white rounded-2xl border border-neutral-200/80 shadow-2xl p-6 sm:p-7 space-y-5 max-h-[90vh] overflow-y-auto"
+      panelClassName="w-full max-w-md bg-surface-card rounded-2xl border border-surface-border shadow-[0_8px_24px_rgba(26,29,26,0.08)] p-6 space-y-5 max-h-[90vh] overflow-y-auto"
     >
         {/* Header */}
-        <div className="flex items-start justify-between">
+        <div className="flex items-start justify-between gap-3">
           <div>
-            <span className="text-[11px] font-medium text-neutral-500 block mb-1">
+            <span className="text-xs font-normal text-text-muted block mb-1">
               {existingPlan ? 'Edit Restock Plan' : 'Plan Restock'}
             </span>
-            <h3 id="plan-restock-title" className="text-lg font-bold text-neutral-900 tracking-tight">
+            <h3 id="plan-restock-title" className="text-lg font-medium text-text-primary">
               {product.name}
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-neutral-400 hover:text-neutral-700 text-xl font-bold leading-none p-1.5 rounded-lg hover:bg-neutral-100 transition-colors"
+            className="text-text-muted hover:text-text-primary p-1.5 rounded-lg hover:bg-surface-subtle transition-colors cursor-pointer"
             aria-label="Close dialog"
           >
-            ×
+            <X size={16} strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
 
         {error && (
-          <div className="p-3.5 rounded-xl bg-status-critical-bg border border-status-critical-border text-status-critical-text text-xs font-medium flex items-start gap-2">
-            <span className="text-status-critical-text font-bold leading-none mt-0.5">!</span>
+          <div className="p-3 rounded-lg bg-status-critical-bg border border-status-critical-border text-status-critical-text text-xs font-normal flex items-start gap-2">
+            <AlertCircle size={16} strokeWidth={1.5} className="shrink-0 mt-0.5" aria-hidden="true" />
             <span className="flex-1 leading-relaxed">{error}</span>
           </div>
         )}
 
         {/* Prediction Context Card */}
         {hasPrediction && expectedFinishDate ? (
-          <div className="bg-neutral-50/90 rounded-xl p-4 border border-neutral-200/70 space-y-2 text-xs">
+          <div className="bg-surface-bg rounded-xl p-4 border border-surface-border-subtle space-y-2 text-xs">
             <div className="flex justify-between items-center">
-              <span className="text-neutral-500 font-medium">Estimated finish</span>
-              <span className="font-bold text-neutral-900 text-sm">
+              <span className="text-text-secondary font-normal">Estimated finish</span>
+              <span className="font-mono font-medium tabular-nums text-text-primary text-sm">
                 {formatDisplayDate(expectedFinishDate)}
               </span>
             </div>
-            <div className="flex justify-between items-center pt-2 border-t border-neutral-200/50">
-              <span className="text-neutral-500">
+            <div className="flex justify-between items-center pt-2 border-t border-surface-border-subtle">
+              <span className="text-text-muted font-mono tabular-nums">
                 {Math.round(averageLifespan)}d average · {finishedPeriods.length} cycle
                 {finishedPeriods.length === 1 ? '' : 's'}
               </span>
               <span
-                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold ${badgeStyles.badgeClass}`}
+                className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium ${badgeStyles.badgeClass}`}
               >
-                <span className={`w-1.5 h-1.5 rounded-full ${badgeStyles.dotClass}`} />
+                <span className={`w-1.5 h-1.5 rounded-full ${badgeStyles.dotClass}`} aria-hidden="true" />
                 {confidence.label}
               </span>
             </div>
           </div>
         ) : (
           <div className="bg-status-attention-bg rounded-xl p-4 border border-status-attention-border text-xs space-y-1">
-            <p className="font-semibold text-neutral-800">
+            <p className="font-medium text-text-primary">
               Not enough history to estimate when this product will finish.
             </p>
-            <p className="text-neutral-500 leading-relaxed">
+            <p className="text-text-secondary leading-relaxed">
               Restock planning relative to estimated finish will become available once Nittoo has completed usage cycles. You can still set a custom calendar reminder below.
             </p>
           </div>
@@ -237,7 +238,7 @@ export const PlanRestockModal: React.FC<PlanRestockModalProps> = ({
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Options */}
           <div>
-            <label className="block text-xs font-semibold text-neutral-700 mb-2">
+            <label className="block text-[13px] font-medium text-text-primary mb-2">
               Remind me:
             </label>
 
@@ -246,10 +247,10 @@ export const PlanRestockModal: React.FC<PlanRestockModalProps> = ({
                 RELATIVE_REMINDER_OPTIONS.map((days) => (
                   <label
                     key={days}
-                    className={`flex items-center justify-between p-3 rounded-xl border transition-all cursor-pointer ${
+                    className={`flex items-center justify-between p-3 rounded-lg border transition-colors cursor-pointer ${
                       mode === 'relative' && selectedDays === days
-                        ? 'border-[#2D6A4F] bg-[#2D6A4F]/5 text-neutral-900 font-semibold'
-                        : 'border-neutral-200/80 hover:bg-neutral-50 text-neutral-700'
+                        ? 'border-brand-primary bg-status-healthy-bg/50 text-text-primary font-medium'
+                        : 'border-surface-border hover:bg-surface-bg text-text-secondary'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
@@ -261,12 +262,12 @@ export const PlanRestockModal: React.FC<PlanRestockModalProps> = ({
                           setMode('relative');
                           setSelectedDays(days);
                         }}
-                        className="text-[#2D6A4F] focus:ring-[#2D6A4F]"
+                        className="accent-brand-primary"
                       />
                       <span>{days === 0 ? 'On expected finish' : `${days} days before`}</span>
                     </div>
                     {expectedFinishDate && (
-                      <span className="text-[11px] font-normal text-neutral-500">
+                      <span className="text-[11px] font-mono tabular-nums font-normal text-text-muted">
                         {formatDisplayDate(
                           calculateRelativeReminderDate(expectedFinishDate, days)
                         )}
@@ -277,10 +278,10 @@ export const PlanRestockModal: React.FC<PlanRestockModalProps> = ({
 
               {/* Custom Date Option */}
               <label
-                className={`flex flex-col gap-2 p-3 rounded-xl border transition-all cursor-pointer ${
+                className={`flex flex-col gap-2 p-3 rounded-lg border transition-colors cursor-pointer ${
                   mode === 'custom'
-                    ? 'border-[#2D6A4F] bg-[#2D6A4F]/5 text-neutral-900'
-                    : 'border-neutral-200/80 hover:bg-neutral-50 text-neutral-700'
+                    ? 'border-brand-primary bg-status-healthy-bg/50 text-text-primary'
+                    : 'border-surface-border hover:bg-surface-bg text-text-secondary'
                 }`}
               >
                 <div className="flex items-center gap-2.5">
@@ -289,9 +290,9 @@ export const PlanRestockModal: React.FC<PlanRestockModalProps> = ({
                     name="restock-option"
                     checked={mode === 'custom'}
                     onChange={() => setMode('custom')}
-                    className="text-[#2D6A4F] focus:ring-[#2D6A4F]"
+                    className="accent-brand-primary"
                   />
-                  <span className="font-semibold">Custom date</span>
+                  <span className="font-medium">Custom date</span>
                 </div>
 
                 {mode === 'custom' && (
@@ -302,7 +303,7 @@ export const PlanRestockModal: React.FC<PlanRestockModalProps> = ({
                       value={customDate}
                       onChange={(e) => setCustomDate(e.target.value)}
                       disabled={submitting}
-                      className="w-full px-3 py-2 rounded-lg border border-neutral-200 text-xs focus:outline-none focus:border-[#2D6A4F] bg-white text-neutral-900"
+                      className="w-full h-9 px-3 rounded-lg border border-surface-border text-xs focus:outline-none focus:border-brand-primary bg-surface-card text-text-primary"
                     />
                   </div>
                 )}
@@ -312,9 +313,9 @@ export const PlanRestockModal: React.FC<PlanRestockModalProps> = ({
 
           {/* Reminder Date Summary Callout */}
           {calculatedReminderDate && isValidISODate(calculatedReminderDate) && (
-            <div className="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200/70 flex justify-between items-center text-xs">
-              <span className="text-neutral-500 font-medium">Reminder date:</span>
-              <span className="font-bold text-neutral-900 text-sm">
+            <div className="p-3.5 rounded-xl bg-surface-bg border border-surface-border-subtle flex justify-between items-center text-xs">
+              <span className="text-text-secondary font-normal">Reminder date:</span>
+              <span className="font-mono font-medium tabular-nums text-text-primary text-sm">
                 {formatDisplayDate(calculatedReminderDate)}
               </span>
             </div>
@@ -322,40 +323,40 @@ export const PlanRestockModal: React.FC<PlanRestockModalProps> = ({
 
           {/* Optional Browser Notification Permission Opt-In */}
           {isBrowserNotificationSupported() && notifPermission === 'default' && (
-            <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200/60 flex items-center justify-between text-xs">
-              <span className="text-neutral-600">Get browser reminders?</span>
+            <div className="p-3 rounded-lg bg-surface-bg border border-surface-border-subtle flex items-center justify-between text-xs">
+              <span className="text-text-secondary">Get browser reminders?</span>
               <button
                 type="button"
                 onClick={handleEnableNotifications}
-                className="text-[#2D6A4F] hover:text-[#24563F] font-semibold text-xs underline cursor-pointer"
+                className="text-brand-primary hover:text-brand-primary-hover font-medium text-xs underline cursor-pointer"
               >
                 Enable browser reminders
               </button>
             </div>
           )}
 
-          <p className="text-[11px] text-neutral-400 leading-relaxed">
+          <p className="text-xs text-text-muted leading-relaxed">
             Restock reminders do not change your predicted finish date or automatically create purchases. Nittoo surfaces in-app alerts when your reminder arrives.
           </p>
 
           {/* Actions */}
-          <div className="pt-2 flex items-center justify-end gap-2.5">
+          <div className="pt-2 flex items-center justify-end gap-2">
             <button
               type="button"
               onClick={onClose}
               disabled={submitting}
-              className="btn-press px-4 py-2.5 rounded-xl border border-neutral-200 hover:bg-neutral-50 text-neutral-700 text-xs font-medium transition-all disabled:opacity-60"
+              className="btn-press h-9 px-4 rounded-lg border border-surface-border bg-surface-card hover:bg-surface-subtle text-text-primary text-xs font-medium transition-colors disabled:opacity-60 cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="btn-press px-4 py-2.5 rounded-xl bg-[#2D6A4F] hover:bg-[#24563F] text-white text-xs font-semibold transition-all shadow-xs disabled:opacity-60 flex items-center gap-2 cursor-pointer"
+              className="btn-press h-9 px-4 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-medium transition-colors disabled:opacity-60 flex items-center gap-2 cursor-pointer"
             >
               {submitting ? (
-                <span className="flex items-center gap-1.5">
-                  <span className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                <span className="flex items-center gap-2">
+                  <span className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                   <span>Saving...</span>
                 </span>
               ) : existingPlan ? (

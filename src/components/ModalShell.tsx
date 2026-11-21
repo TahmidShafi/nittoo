@@ -39,8 +39,8 @@ export const ModalShell: React.FC<ModalShellProps> = ({
   isOpen,
   onClose,
   children,
-  backdropClassName = 'bg-black/40 backdrop-blur-sm',
-  panelClassName = 'w-full max-w-md bg-white rounded-2xl border border-neutral-200/80 shadow-2xl p-6 sm:p-7 space-y-5',
+  backdropClassName = 'bg-[#1A1D1A]/35 backdrop-blur-xs',
+  panelClassName = 'w-full max-w-md bg-surface-card rounded-2xl border border-surface-border shadow-[0_8px_24px_rgba(26,29,26,0.08)] p-6 space-y-5',
   ariaLabelledBy,
   ariaLabel,
 }) => {

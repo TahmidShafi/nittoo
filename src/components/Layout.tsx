@@ -6,6 +6,7 @@
 
 import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { LayoutGrid, Archive, TrendingUp, User } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { NittooLogo } from './NittooLogo';
 import { ErrorBoundary } from './ErrorBoundary';
@@ -50,45 +51,22 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
     {
       to: '/dashboard',
       label: 'Dashboard',
-      icon: (
-        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <rect width="7" height="9" x="3" y="3" rx="1.5" />
-          <rect width="7" height="5" x="14" y="3" rx="1.5" />
-          <rect width="7" height="9" x="14" y="12" rx="1.5" />
-          <rect width="7" height="5" x="3" y="16" rx="1.5" />
-        </svg>
-      ),
+      icon: <LayoutGrid size={16} strokeWidth={1.5} aria-hidden="true" />,
     },
     {
       to: '/inventory',
       label: 'Inventory',
-      icon: (
-        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <rect width="20" height="5" x="2" y="3" rx="1" />
-          <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" />
-          <path d="M10 12h4" />
-        </svg>
-      ),
+      icon: <Archive size={16} strokeWidth={1.5} aria-hidden="true" />,
     },
     {
       to: '/analytics',
       label: 'Analytics',
-      icon: (
-        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M3 3v18h18" />
-          <path d="m19 9-5 5-4-4-3 3" />
-        </svg>
-      ),
+      icon: <TrendingUp size={16} strokeWidth={1.5} aria-hidden="true" />,
     },
     {
       to: '/account',
       label: 'Account',
-      icon: (
-        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="12" cy="8" r="4" />
-          <path d="M20 21a8 8 0 0 0-16 0" />
-        </svg>
-      ),
+      icon: <User size={16} strokeWidth={1.5} aria-hidden="true" />,
     },
   ];
 
@@ -100,22 +78,22 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FBFBFB] text-[#111827]">
+    <div className="min-h-screen flex flex-col bg-surface-bg text-text-primary">
       {/* Persistent Demo Mode Banner (slim, light, compact) */}
       {isDemoMode && (
         <div
           role="status"
-          className="bg-primary-50 text-brand-dark text-xs px-4 py-1.5 border-b border-primary-200/70 animate-banner-in"
+          className="bg-primary-50 text-brand-dark text-xs px-4 py-2 border-b border-primary-200/70 animate-banner-in"
         >
           <div className="max-w-6xl mx-auto flex items-center justify-between gap-2">
-            <p className="font-medium sm:truncate">
+            <p className="font-normal sm:truncate">
               <span className="sm:hidden">Demo mode · data stays in this browser</span>
               <span className="hidden sm:inline">
                 Demo — sample data stored only in this browser.{' '}
                 <button
                   type="button"
                   onClick={handleDemoSignUp}
-                  className="underline font-semibold text-brand-primary hover:text-brand-dark cursor-pointer"
+                  className="underline font-medium text-brand-primary hover:text-brand-dark cursor-pointer transition-colors"
                 >
                   Sign up to save your own.
                 </button>
@@ -124,7 +102,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             <button
               type="button"
               onClick={handleExitDemo}
-              className="btn-press shrink-0 px-2.5 py-0.5 rounded-md bg-white/80 hover:bg-white border border-primary-200 text-brand-dark font-semibold transition-colors cursor-pointer"
+              className="btn-press shrink-0 h-7 px-3 rounded-md bg-surface-card hover:bg-surface-subtle border border-primary-200 text-brand-dark font-medium transition-colors cursor-pointer"
             >
               Exit demo
             </button>
@@ -133,27 +111,27 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       )}
 
       {/* Desktop & Mobile Top Header */}
-      <header className="sticky top-0 z-30 border-b border-neutral-200/70 bg-white/90 backdrop-blur-md transition-colors">
+      <header className="sticky top-0 z-30 border-b border-surface-border bg-surface-card/90 backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           {/* Brand Logo */}
           <div className="flex items-center gap-8">
             <NittooLogo variant="horizontal" size="md" clickable />
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden md:flex items-center gap-1.5" aria-label="Desktop primary">
+            <nav className="hidden md:flex items-center gap-1" aria-label="Desktop primary">
               {navLinks.map((link) => {
                 const isActive = checkIsActive(link.to);
                 return (
                   <Link
                     key={link.to}
                     to={link.to}
-                    className={`btn-press inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                    className={`btn-press inline-flex items-center gap-2 h-9 px-3 rounded-lg text-[13px] transition-colors ${
                       isActive
-                        ? 'bg-[#EBF4F0] text-[#2D6A4F] font-semibold shadow-xs'
-                        : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100/70'
+                        ? 'bg-brand-primary-light text-brand-primary font-medium'
+                        : 'text-text-secondary hover:text-text-primary hover:bg-surface-subtle font-normal'
                     }`}
                   >
-                    <span className={isActive ? 'text-[#2D6A4F]' : 'text-neutral-400'}>
+                    <span className={isActive ? 'text-brand-primary' : 'text-text-muted'}>
                       {link.icon}
                     </span>
                     <span>{link.label}</span>
@@ -167,18 +145,18 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
           <div className="flex items-center gap-3">
             {user && (
               <div
-                className="hidden sm:flex items-center gap-2 text-xs font-medium text-neutral-600 bg-neutral-100/80 px-2.5 py-1.5 rounded-full border border-neutral-200/60"
+                className="hidden sm:flex items-center gap-2 text-xs font-mono text-text-muted px-2 py-1"
                 title={user.email}
               >
-                <span className="w-2 h-2 rounded-full bg-[#2D6A4F] animate-pulse" />
-                <span className="max-w-[170px] truncate">{user.email}</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-primary shrink-0" aria-hidden="true" />
+                <span className="max-w-[180px] truncate">{user.email}</span>
               </div>
             )}
 
             <button
               type="button"
               onClick={handleSignOut}
-              className="btn-press min-h-[36px] px-3 py-1.5 text-xs font-medium text-neutral-500 hover:text-neutral-900 rounded-lg hover:bg-neutral-100 border border-transparent hover:border-neutral-200/80"
+              className="btn-press h-9 px-3 text-[13px] font-medium text-text-secondary hover:text-text-primary rounded-lg hover:bg-surface-subtle border border-transparent hover:border-surface-border transition-colors cursor-pointer"
               aria-label="Sign out of your account"
             >
               Sign Out
@@ -198,7 +176,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
 
       {/* Mobile Deliberate Bottom Navigation Bar (Fixed, 375px+ compliant) */}
       <nav
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-lg border-t border-neutral-200/80 px-2 py-1.5 shadow-lg grid grid-cols-4 gap-1"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-surface-card/95 backdrop-blur-md border-t border-surface-border px-2 py-2 shadow-[0_-4px_16px_rgba(26,29,26,0.05)] grid grid-cols-4 gap-1"
         aria-label="Mobile primary bottom navigation"
       >
         {navLinks.map((link) => {
@@ -207,16 +185,16 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             <Link
               key={link.to}
               to={link.to}
-              className={`btn-press min-h-[44px] flex flex-col items-center justify-center gap-1 rounded-xl transition-all ${
+              className={`btn-press min-h-[44px] flex flex-col items-center justify-center gap-1 rounded-lg transition-colors ${
                 isActive
-                  ? 'text-[#2D6A4F] bg-[#EBF4F0]/80 font-semibold'
-                  : 'text-neutral-500 hover:text-neutral-900 hover:bg-neutral-50'
+                  ? 'text-brand-primary bg-brand-primary-light font-medium'
+                  : 'text-text-secondary hover:text-text-primary hover:bg-surface-subtle font-normal'
               }`}
             >
-              <span className={isActive ? 'text-[#2D6A4F]' : 'text-neutral-400'}>
+              <span className={isActive ? 'text-brand-primary' : 'text-text-muted'}>
                 {link.icon}
               </span>
-              <span className="text-[10px] leading-none tracking-tight">
+              <span className="text-[11px] leading-none">
                 {link.label}
               </span>
             </Link>
@@ -225,11 +203,11 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       </nav>
 
       {/* Desktop Minimal Footer */}
-      <footer className="hidden md:block border-t border-neutral-200/50 py-6 text-center text-xs text-neutral-500">
-        <p className="flex items-center justify-center gap-1.5">
+      <footer className="hidden md:block border-t border-surface-border-subtle py-6 text-center text-xs text-text-muted">
+        <p className="flex items-center justify-center gap-2">
           <span>Nittoo</span>
-          <span>•</span>
-          <span className="italic">Know What Lasts</span>
+          <span aria-hidden="true">·</span>
+          <span>Know What Lasts</span>
         </p>
       </footer>
     </div>

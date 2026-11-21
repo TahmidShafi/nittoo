@@ -45,8 +45,8 @@ export function DemoProductPreview() {
 
   return (
     <div className="w-full space-y-2">
-      <div className="flex items-center justify-between px-1">
-        <span className="text-xs font-medium text-neutral-500">
+      <div className="flex items-center justify-between">
+        <span className="text-xs font-normal text-text-muted">
           Example from the demo
         </span>
       </div>

@@ -5,6 +5,7 @@
 // ==============================================================================
 
 import React, { useState } from 'react';
+import { AlertCircle, Check, Download, Upload, X } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { ChangeEmailModal } from '../components/ChangeEmailModal';
@@ -52,13 +53,13 @@ export const AccountPage: React.FC = () => {
     <div className="w-full max-w-[700px] mx-auto py-4 sm:py-6 space-y-6">
       {/* 1. Page Header */}
       <div>
-        <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 block mb-1">
-          ACCOUNT SETTINGS
+        <span className="text-xs font-medium text-brand-primary block mb-1">
+          Account settings
         </span>
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900">
+        <h1 className="text-2xl sm:text-[30px] font-medium tracking-[-0.02em] text-text-primary leading-tight">
           Account
         </h1>
-        <p className="text-xs sm:text-sm text-neutral-500 mt-1">
+        <p className="text-[13px] sm:text-sm text-text-secondary mt-1.5">
           Manage your account, security, and Nittoo data.
         </p>
       </div>
@@ -66,62 +67,62 @@ export const AccountPage: React.FC = () => {
       {/* Action Notification Alert Messages */}
       {successMessage && (
         <div
-          className="p-4 rounded-xl bg-[#EBF4F0] border border-[#2D6A4F]/20 text-xs text-[#2D6A4F] font-medium flex items-center justify-between shadow-xs animate-page-in"
+          className="p-4 rounded-xl bg-status-healthy-bg border border-status-healthy-border text-xs text-status-healthy-text font-normal flex items-center justify-between gap-3 animate-page-in"
           role="status"
         >
           <div className="flex items-center gap-2">
-            <span className="text-base leading-none">✓</span>
-            <span className="leading-relaxed">{successMessage}</span>
+            <Check size={16} strokeWidth={1.5} className="shrink-0" aria-hidden="true" />
+            <span className="leading-relaxed font-medium">{successMessage}</span>
           </div>
           <button
             type="button"
             onClick={() => setSuccessMessage(null)}
-            className="text-neutral-400 hover:text-neutral-700 text-sm font-bold ml-3 cursor-pointer p-1"
+            className="text-status-healthy-text hover:opacity-75 cursor-pointer p-1 transition-opacity"
             aria-label="Dismiss message"
           >
-            ×
+            <X size={16} strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
       )}
 
       {errorMessage && (
         <div
-          className="p-4 rounded-xl bg-status-critical-bg border border-status-critical-border text-xs text-status-critical-text font-medium flex items-center justify-between shadow-xs animate-page-in"
+          className="p-4 rounded-xl bg-status-critical-bg border border-status-critical-border text-xs text-status-critical-text font-normal flex items-center justify-between gap-3 animate-page-in"
           role="alert"
         >
           <div className="flex items-center gap-2">
-            <span className="text-base leading-none font-bold">!</span>
+            <AlertCircle size={16} strokeWidth={1.5} className="shrink-0" aria-hidden="true" />
             <span className="leading-relaxed">{errorMessage}</span>
           </div>
           <button
             type="button"
             onClick={() => setErrorMessage(null)}
-            className="text-neutral-400 hover:text-neutral-700 text-sm font-bold ml-3 cursor-pointer p-1"
+            className="text-status-critical-text hover:opacity-75 cursor-pointer p-1 transition-opacity"
             aria-label="Dismiss message"
           >
-            ×
+            <X size={16} strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
       )}
 
       {/* Main Settings Document Surface */}
-      <div className="bg-white border border-[#E8ECE9] rounded-2xl divide-y divide-[#E8ECE9] shadow-xs">
+      <div className="bg-surface-card border border-surface-border rounded-2xl divide-y divide-surface-border shadow-[0_1px_2px_rgba(26,29,26,0.04)] overflow-hidden">
         {/* 2. ACCOUNT IDENTITY */}
-        <div className="p-6 sm:p-7 space-y-3">
-          <h2 className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 block">
-            ACCOUNT
+        <div className="p-6 space-y-3">
+          <h2 className="text-xs font-medium text-text-muted block">
+            Account
           </h2>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
             <div className="space-y-0.5">
-              <span className="text-base sm:text-lg font-bold text-neutral-900 break-all">
+              <span className="text-base sm:text-lg font-medium text-text-primary break-all">
                 {user?.email || '—'}
               </span>
-              <p className="text-xs text-neutral-500">Personal Nittoo account</p>
+              <p className="text-xs text-text-secondary">Personal Nittoo account</p>
             </div>
             <button
               type="button"
               onClick={() => setIsEmailModalOpen(true)}
-              className="btn-press min-h-[44px] px-4 py-2 rounded-xl border border-neutral-200/80 hover:bg-neutral-50 text-neutral-700 text-xs font-semibold transition-all self-start sm:self-auto cursor-pointer shrink-0"
+              className="btn-press h-10 px-4 rounded-lg bg-surface-card border border-surface-border hover:bg-surface-subtle text-text-primary text-xs font-medium transition-colors self-start sm:self-auto cursor-pointer shrink-0"
             >
               Change email
             </button>
@@ -129,40 +130,40 @@ export const AccountPage: React.FC = () => {
         </div>
 
         {/* 4 & 5. SECURITY SECTION (Password & Active Sessions) */}
-        <div className="p-6 sm:p-7 space-y-6">
-          <h2 className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 block">
-            SECURITY
+        <div className="p-6 space-y-5">
+          <h2 className="text-xs font-medium text-text-muted block">
+            Security
           </h2>
 
           {/* Password */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h3 className="text-sm font-bold text-neutral-900">Password</h3>
-              <p className="text-xs text-neutral-500 mt-0.5">
+              <h3 className="text-sm font-medium text-text-primary">Password</h3>
+              <p className="text-xs text-text-secondary mt-0.5">
                 Keep your account secure with a strong password.
               </p>
             </div>
             <button
               type="button"
               onClick={() => setIsPasswordModalOpen(true)}
-              className="btn-press min-h-[44px] px-4 py-2 rounded-xl border border-neutral-200/80 hover:bg-neutral-50 text-neutral-700 text-xs font-semibold transition-all self-start sm:self-auto cursor-pointer shrink-0"
+              className="btn-press h-10 px-4 rounded-lg bg-surface-card border border-surface-border hover:bg-surface-subtle text-text-primary text-xs font-medium transition-colors self-start sm:self-auto cursor-pointer shrink-0"
             >
               Change password
             </button>
           </div>
 
           {/* Active Sessions */}
-          <div className="pt-5 border-t border-neutral-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="pt-5 border-t border-surface-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h3 className="text-sm font-bold text-neutral-900">Active Sessions</h3>
-              <p className="text-xs text-neutral-500 mt-0.5">
+              <h3 className="text-sm font-medium text-text-primary">Active Sessions</h3>
+              <p className="text-xs text-text-secondary mt-0.5">
                 Manage where you're signed in.
               </p>
             </div>
             <button
               type="button"
               onClick={() => setIsSessionsModalOpen(true)}
-              className="btn-press min-h-[44px] px-4 py-2 rounded-xl border border-neutral-200/80 hover:bg-neutral-50 text-neutral-700 text-xs font-semibold transition-all self-start sm:self-auto cursor-pointer shrink-0"
+              className="btn-press h-10 px-4 rounded-lg bg-surface-card border border-surface-border hover:bg-surface-subtle text-text-primary text-xs font-medium transition-colors self-start sm:self-auto cursor-pointer shrink-0"
             >
               Sign out all sessions
             </button>
@@ -170,66 +171,62 @@ export const AccountPage: React.FC = () => {
         </div>
 
         {/* 6. DATA SECTION */}
-        <div className="p-6 sm:p-7 space-y-6">
+        <div className="p-6 space-y-5">
           <div className="space-y-3">
-            <h2 className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 block">
-              DATA
+            <h2 className="text-xs font-medium text-text-muted block">
+              Data
             </h2>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
               <div>
-                <h3 className="text-sm font-bold text-neutral-900">Export your Nittoo data</h3>
-                <p className="text-xs text-neutral-500 mt-0.5 max-w-md leading-relaxed">
+                <h3 className="text-sm font-medium text-text-primary">Export your Nittoo data</h3>
+                <p className="text-xs text-text-secondary mt-0.5 max-w-md leading-relaxed">
                   Download your Nittoo data as a spreadsheet, report, or backup.
                 </p>
-                <span className="text-[11px] text-neutral-400 font-medium block mt-1.5">
+                <span className="text-xs text-text-muted font-mono block mt-1.5">
                   Available formats: Excel · CSV · PDF · JSON
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setIsExportModalOpen(true)}
-                className="btn-press min-h-[44px] px-4 py-2 rounded-xl border border-neutral-200/80 hover:bg-neutral-50 text-neutral-700 text-xs font-semibold transition-all self-start sm:self-auto cursor-pointer flex items-center gap-1.5 shrink-0"
+                className="btn-press h-10 px-4 rounded-lg bg-surface-card border border-surface-border hover:bg-surface-subtle text-text-primary text-xs font-medium transition-colors self-start sm:self-auto cursor-pointer inline-flex items-center gap-1.5 shrink-0"
               >
                 Export data
               </button>
             </div>
           </div>
 
-          <div className="pt-5 border-t border-neutral-150 space-y-3">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 block">
-              BACKUP & RESTORE
+          <div className="pt-5 border-t border-surface-border-subtle space-y-3">
+            <span className="text-xs font-medium text-text-muted block">
+              Backup & restore
             </span>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
               <div>
-                <h3 className="text-sm font-bold text-neutral-900">Backup & Restore</h3>
-                <p className="text-xs text-neutral-500 mt-0.5 max-w-md leading-relaxed">
+                <h3 className="text-sm font-medium text-text-primary">Backup & Restore</h3>
+                <p className="text-xs text-text-secondary mt-0.5 max-w-md leading-relaxed">
                   Keep a copy of your Nittoo data and restore it when needed.
                 </p>
-                <span className="text-[11px] text-neutral-400 font-medium block mt-1.5">
+                <span className="text-xs text-text-muted font-mono block mt-1.5">
                   Restore format: JSON Backup (.json)
                 </span>
               </div>
-              <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 self-stretch sm:self-auto shrink-0">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 self-stretch sm:self-auto shrink-0">
                 <button
                   type="button"
                   onClick={handleDownloadBackup}
                   disabled={isDownloadingBackup}
-                  className="btn-press min-h-[44px] px-4 py-2 rounded-xl bg-white border border-[#E8ECE9] hover:bg-neutral-50 text-neutral-700 text-xs font-semibold transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#2D6A4F]/20"
+                  className="btn-press h-10 px-4 rounded-lg bg-surface-card border border-surface-border hover:bg-surface-subtle text-text-primary text-xs font-medium transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
                 >
-                  <svg className="w-3.5 h-3.5 text-neutral-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                  </svg>
+                  <Download size={16} strokeWidth={1.5} className="text-text-muted" aria-hidden="true" />
                   <span>{isDownloadingBackup ? 'Preparing...' : 'Download Backup'}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsRestoreModalOpen(true)}
-                  className="btn-press min-h-[44px] px-4 py-2 rounded-xl bg-[#2D6A4F] hover:bg-[#24563F] text-white text-xs font-semibold transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#2D6A4F]/40"
+                  className="btn-press h-10 px-4 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-medium transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
                   aria-label="Restore Backup"
                 >
-                  <svg className="w-3.5 h-3.5 text-white/90" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-                  </svg>
+                  <Upload size={16} strokeWidth={1.5} aria-hidden="true" />
                   <span>Restore Backup</span>
                 </button>
               </div>
@@ -238,21 +235,21 @@ export const AccountPage: React.FC = () => {
         </div>
 
         {/* 7. DELETE ACCOUNT (DANGER ZONE) */}
-        <div className="p-6 sm:p-7 space-y-3 bg-status-critical-bg rounded-b-2xl">
-          <h2 className="text-[11px] font-bold uppercase tracking-wider text-status-critical-text block">
-            DELETE ACCOUNT
+        <div className="p-6 space-y-3 bg-surface-card">
+          <h2 className="text-xs font-medium text-status-critical-text block">
+            Delete account
           </h2>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
             <div>
-              <h3 className="text-sm font-bold text-neutral-900">Delete Account</h3>
-              <p className="text-xs text-neutral-500 mt-0.5 max-w-md leading-relaxed">
+              <h3 className="text-sm font-medium text-text-primary">Delete Account</h3>
+              <p className="text-xs text-text-secondary mt-0.5 max-w-md leading-relaxed">
                 Permanently remove your account and associated Nittoo data.
               </p>
             </div>
             <button
               type="button"
               onClick={() => setIsDeleteModalOpen(true)}
-              className="btn-press min-h-[44px] px-4 py-2 rounded-xl border border-status-critical-border bg-white hover:bg-status-critical-bg text-status-critical-text text-xs font-semibold transition-all self-start sm:self-auto cursor-pointer shrink-0"
+              className="btn-press h-10 px-4 rounded-lg border border-status-critical-border bg-surface-card hover:bg-status-critical-bg text-status-critical-text text-xs font-medium transition-colors self-start sm:self-auto cursor-pointer shrink-0"
             >
               Delete Account
             </button>

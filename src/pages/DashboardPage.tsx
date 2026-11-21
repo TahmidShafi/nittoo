@@ -5,6 +5,7 @@
 
 import React, { useEffect, useState, useCallback, useMemo, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { ArrowRight, Info, Package, Plus, Search, X } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { db } from '../lib/dataSource';
@@ -264,18 +265,18 @@ export const DashboardPage: React.FC = () => {
     <div className="space-y-8">
       {/* Notice Banner */}
       {infoNotice && (
-        <div className="p-4 rounded-xl bg-status-attention-bg border border-status-attention-border text-status-attention-text text-xs font-medium flex items-start justify-between shadow-xs">
-          <div className="flex items-center gap-2.5">
-            <span className="text-sm">💡</span>
+        <div className="p-4 rounded-xl bg-status-attention-bg border border-status-attention-border text-status-attention-text text-xs font-normal flex items-start justify-between gap-3">
+          <div className="flex items-start gap-2.5">
+            <Info size={16} strokeWidth={1.5} className="shrink-0 mt-0.5" aria-hidden="true" />
             <span className="leading-relaxed">{infoNotice}</span>
           </div>
           <button
             type="button"
             onClick={() => setInfoNotice(null)}
-            className="text-status-attention-text hover:text-status-attention-text text-base font-bold ml-3"
+            className="text-status-attention-text hover:opacity-75 p-0.5 rounded-md cursor-pointer transition-opacity"
             aria-label="Dismiss notice"
           >
-            ×
+            <X size={16} strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
       )}
@@ -283,22 +284,22 @@ export const DashboardPage: React.FC = () => {
       {/* Page Header Area */}
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#2D6A4F] block mb-1">
-            Personal Dashboard
+          <span className="text-xs font-medium text-brand-primary block mb-1">
+            Personal dashboard
           </span>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900">
+          <h1 className="text-2xl sm:text-[30px] font-medium tracking-[-0.02em] text-text-primary leading-tight">
             Your Essentials
           </h1>
-          <p className="text-xs sm:text-sm text-neutral-500 mt-1 max-w-xl">
+          <p className="text-[13px] sm:text-sm text-text-secondary mt-1.5 max-w-xl">
             See what's running low, what it costs, and what you've learned about your products.
           </p>
         </div>
         <div>
           <Link
             to="/add-product"
-            className="btn-press inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#2D6A4F] hover:bg-[#24563F] text-white text-xs sm:text-sm font-semibold transition-all shadow-xs cursor-pointer w-full sm:w-auto"
+            className="btn-press inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-medium transition-colors cursor-pointer w-full sm:w-auto"
           >
-            <span className="text-base leading-none font-bold">+</span>
+            <Plus size={16} strokeWidth={1.5} aria-hidden="true" />
             <span>Add Product</span>
           </Link>
         </div>
@@ -307,12 +308,12 @@ export const DashboardPage: React.FC = () => {
       {/* Error State */}
       {error && (
         <div className="p-6 bg-status-critical-bg border border-status-critical-border rounded-2xl text-center max-w-md mx-auto space-y-3">
-          <p className="text-sm font-semibold text-status-critical-text">Unable to load active essentials</p>
+          <p className="text-sm font-medium text-status-critical-text">Unable to load active essentials</p>
           <p className="text-xs text-status-critical-text">A connection issue occurred. Please try again.</p>
           <button
             type="button"
             onClick={() => loadActiveProducts()}
-            className="btn-press min-h-[40px] px-5 py-2 rounded-xl bg-[#2D6A4F] text-white text-xs font-semibold hover:bg-[#24563F] transition-colors shadow-xs"
+            className="btn-press h-10 px-4 rounded-lg bg-brand-primary text-white text-xs font-medium hover:bg-brand-primary-hover transition-colors cursor-pointer"
           >
             Retry Loading
           </button>
@@ -321,20 +322,20 @@ export const DashboardPage: React.FC = () => {
 
       {/* Due Restock Reminders (Stage 21) - Quiet white card with amber left accent */}
       {!loading && !error && dueRestockProducts.length > 0 && (
-        <div className="bg-white border border-surface-border border-l-4 border-l-status-attention-fill rounded-2xl p-4 sm:p-5 shadow-xs space-y-2.5">
+        <div className="bg-surface-card border border-surface-border border-l-[3px] border-l-status-attention-fill rounded-2xl p-4 sm:p-5 shadow-[0_1px_2px_rgba(26,29,26,0.04)] space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-status-attention-fill animate-pulse" />
-              <span className="text-xs font-semibold text-neutral-900">
+              <span className="w-2 h-2 rounded-full bg-status-attention-fill" aria-hidden="true" />
+              <span className="text-[13px] font-medium text-text-primary">
                 Restock reminders
               </span>
             </div>
-            <span className="text-xs font-semibold text-status-attention-text bg-status-attention-bg border border-status-attention-border px-2.5 py-0.5 rounded-full">
+            <span className="text-xs font-mono font-medium tabular-nums text-status-attention-text bg-status-attention-bg border border-status-attention-border px-2 py-0.5 rounded-md">
               {dueRestockProducts.length} due
             </span>
           </div>
 
-          <div className="divide-y divide-neutral-100">
+          <div className="divide-y divide-surface-border-subtle">
             {dueRestockProducts.map((p) => {
               const avgLifespan = calculatePredictedLifespan({
                 usagePeriods: p.finished_periods || [],
@@ -350,15 +351,15 @@ export const DashboardPage: React.FC = () => {
               return (
                 <div
                   key={p.id}
-                  className="py-2.5 first:pt-1 last:pb-1 flex items-center justify-between gap-3"
+                  className="py-2.5 first:pt-1 last:pb-0 flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
-                    <h4 className="text-sm font-bold text-neutral-900 truncate">{p.name}</h4>
-                    <p className="text-xs text-neutral-600 mt-0.5">
+                    <h4 className="text-sm font-medium text-text-primary truncate">{p.name}</h4>
+                    <p className="text-xs text-text-secondary mt-0.5">
                       {expectedFinish ? (
                         <>
                           <span>Estimated finish: {formatDisplayDate(expectedFinish)}</span>
-                          <span className="text-neutral-400 mx-1.5">•</span>
+                          <span className="text-surface-border mx-1.5" aria-hidden="true">·</span>
                         </>
                       ) : null}
                       <span className="text-status-attention-text font-medium">
@@ -370,7 +371,7 @@ export const DashboardPage: React.FC = () => {
                   <div className="flex items-center gap-2 shrink-0">
                     <Link
                       to={`/product/${p.id}`}
-                      className="btn-press px-3 py-1.5 rounded-xl bg-white border border-neutral-200/80 hover:bg-neutral-50 text-neutral-800 text-xs font-semibold transition-colors cursor-pointer"
+                      className="btn-press inline-flex items-center h-8 px-3 rounded-lg bg-surface-card border border-surface-border hover:bg-surface-subtle text-text-primary text-xs font-medium transition-colors cursor-pointer"
                     >
                       View
                     </Link>
@@ -384,48 +385,50 @@ export const DashboardPage: React.FC = () => {
 
       {/* Refined Summary Editorial Data Cards */}
       {!loading && !error && products.length > 0 && (
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
           {/* Card 1: Active Essentials */}
-          <div className="bg-white border border-neutral-200/80 rounded-2xl p-3.5 sm:p-5 shadow-xs flex flex-col justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 block mb-1">
-              Active Essentials
+          <div className="bg-surface-card border border-surface-border rounded-2xl p-4 sm:p-5 shadow-[0_1px_2px_rgba(26,29,26,0.04)] flex flex-col justify-between">
+            <span className="text-xs font-normal text-text-muted block">
+              Active essentials
             </span>
-            <div className="mt-1.5 sm:mt-2 flex flex-wrap items-baseline justify-between gap-1">
-              <div className="flex items-baseline gap-1.5 sm:gap-2">
-                <span className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight">
+            <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
+              <div className="flex items-baseline gap-2">
+                <span className="text-2xl sm:text-[28px] font-mono font-medium tabular-nums text-text-primary leading-none">
                   <CountUpValue value={summaryMetrics.activeCount} />
                 </span>
-                <span className="text-xs text-neutral-500 font-medium">
+                <span className="text-xs text-text-secondary">
                   in daily use
                 </span>
               </div>
               <Link
                 to="/inventory"
-                className="hidden sm:inline text-xs text-[#2D6A4F] hover:underline font-medium"
+                className="hidden sm:inline-flex items-center gap-1 text-xs text-brand-primary hover:underline font-medium"
               >
-                View inventory →
+                <span>View inventory</span>
+                <ArrowRight size={12} strokeWidth={1.5} aria-hidden="true" />
               </Link>
             </div>
           </div>
 
           {/* Card 2: Running Low / Overdue */}
-          <div className="bg-white border border-neutral-200/80 rounded-2xl p-3.5 sm:p-5 shadow-xs flex flex-col justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 block mb-1">
-              Attention Needed
+          <div className="bg-surface-card border border-surface-border rounded-2xl p-4 sm:p-5 shadow-[0_1px_2px_rgba(26,29,26,0.04)] flex flex-col justify-between">
+            <span className="text-xs font-normal text-text-muted block">
+              Attention needed
             </span>
-            <div className="mt-1.5 sm:mt-2 flex flex-wrap items-baseline gap-1.5 sm:gap-2">
-              <span className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900">
+            <div className="mt-3 flex flex-wrap items-baseline gap-2">
+              <span className="text-2xl sm:text-[28px] font-mono font-medium tabular-nums text-text-primary leading-none">
                 <CountUpValue value={summaryMetrics.overdueCount + summaryMetrics.runningSoonCount} />
               </span>
               <span className="inline-flex items-center gap-1.5 text-xs font-medium">
                 <span
-                  className={`w-2 h-2 rounded-full ${
+                  className={`w-1.5 h-1.5 rounded-full ${
                     summaryMetrics.overdueCount > 0
                       ? 'bg-status-critical-fill'
                       : summaryMetrics.runningSoonCount > 0
                       ? 'bg-status-attention-fill'
                       : 'bg-status-healthy-fill'
                   }`}
+                  aria-hidden="true"
                 />
                 <span
                   className={
@@ -433,7 +436,7 @@ export const DashboardPage: React.FC = () => {
                       ? 'text-status-critical-text'
                       : summaryMetrics.runningSoonCount > 0
                       ? 'text-status-attention-text'
-                      : 'text-neutral-600'
+                      : 'text-text-secondary'
                   }
                 >
                   {summaryMetrics.overdueCount > 0
@@ -447,15 +450,15 @@ export const DashboardPage: React.FC = () => {
           </div>
 
           {/* Card 3: Estimated Monthly Consumption */}
-          <div className="col-span-2 sm:col-span-1 bg-white border border-neutral-200/80 rounded-2xl p-3.5 sm:p-5 shadow-xs flex flex-col justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 block mb-1">
-              Monthly Consumption
+          <div className="col-span-2 sm:col-span-1 bg-surface-card border border-surface-border rounded-2xl p-4 sm:p-5 shadow-[0_1px_2px_rgba(26,29,26,0.04)] flex flex-col justify-between">
+            <span className="text-xs font-normal text-text-muted block">
+              Monthly consumption
             </span>
-            <div className="mt-1.5 sm:mt-2 flex items-baseline gap-1.5">
-              <span className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight">
+            <div className="mt-3 flex items-baseline gap-1.5">
+              <span className="text-2xl sm:text-[28px] font-mono font-medium tabular-nums text-text-primary leading-none">
                 <CountUpValue value={summaryMetrics.estimatedMonthlyCost} prefix="৳" />
               </span>
-              <span className="text-xs text-neutral-500 font-medium">
+              <span className="text-xs text-text-secondary">
                 / month run rate
               </span>
             </div>
@@ -465,7 +468,7 @@ export const DashboardPage: React.FC = () => {
 
       {/* Filter and Search Bar (shown when products exist) */}
       {!loading && !error && products.length > 0 && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           {/* Category Tabs */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
             {categories.map((cat) => (
@@ -473,10 +476,10 @@ export const DashboardPage: React.FC = () => {
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`btn-press px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
+                className={`btn-press h-8 px-3 rounded-lg text-xs whitespace-nowrap transition-colors cursor-pointer ${
                   selectedCategory === cat
-                    ? 'bg-[#2D6A4F] text-white font-semibold shadow-xs'
-                    : 'bg-white border border-neutral-200/80 text-neutral-600 hover:text-neutral-900 hover:bg-neutral-50'
+                    ? 'bg-brand-primary text-white font-medium'
+                    : 'bg-surface-card border border-surface-border text-text-secondary hover:text-text-primary hover:bg-surface-subtle font-normal'
                 }`}
               >
                 {cat}
@@ -491,18 +494,22 @@ export const DashboardPage: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search essentials..."
-              className="w-full px-3 py-1.5 pl-8 rounded-xl border border-neutral-200/80 text-xs bg-white focus:outline-none focus:border-[#2D6A4F] focus:ring-2 focus:ring-[#2D6A4F]/10 transition-all placeholder:text-neutral-400"
+              className="w-full h-8 px-3 pl-8 pr-8 rounded-lg border border-surface-border text-xs text-text-primary bg-surface-card focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15 placeholder:text-text-muted/70"
             />
-            <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-neutral-400 text-xs pointer-events-none">
-              🔍
-            </span>
+            <Search
+              size={14}
+              strokeWidth={1.5}
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 text-text-muted pointer-events-none"
+              aria-hidden="true"
+            />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-600 text-xs font-bold"
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-primary p-0.5 cursor-pointer"
+                aria-label="Clear search"
               >
-                ×
+                <X size={14} strokeWidth={1.5} aria-hidden="true" />
               </button>
             )}
           </div>
@@ -527,24 +534,25 @@ export const DashboardPage: React.FC = () => {
 
       {/* Empty State: Intentional, Calm Onboarding */}
       {!loading && !error && products.length === 0 && (
-        <div className="bg-white border border-neutral-200/80 rounded-3xl p-10 sm:p-16 text-center max-w-xl mx-auto space-y-5 shadow-xs my-8">
-          <div className="w-16 h-16 rounded-2xl bg-[#EBF4F0] text-[#2D6A4F] flex items-center justify-center mx-auto text-2xl shadow-xs">
-            🧴
+        <div className="bg-surface-card border border-surface-border rounded-2xl p-10 sm:p-14 text-center max-w-xl mx-auto space-y-5 shadow-[0_1px_2px_rgba(26,29,26,0.04)] my-8">
+          <div className="w-12 h-12 rounded-xl bg-brand-primary-light text-brand-primary flex items-center justify-center mx-auto">
+            <Package size={24} strokeWidth={1.5} aria-hidden="true" />
           </div>
           <div className="space-y-2">
-            <h2 className="text-xl font-bold text-neutral-900 tracking-tight">
+            <h2 className="text-xl font-medium text-text-primary">
               No active essentials yet
             </h2>
-            <p className="text-xs sm:text-sm text-neutral-500 max-w-md mx-auto leading-relaxed">
+            <p className="text-[13px] sm:text-sm text-text-secondary max-w-md mx-auto leading-relaxed">
               Start tracking a product to learn how long it really lasts, what it costs to use each day, and when you will need to rebuy.
             </p>
           </div>
-          <div className="pt-2">
+          <div className="pt-1">
             <Link
               to="/add-product"
-              className="btn-press inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2D6A4F] hover:bg-[#24563F] text-white text-xs sm:text-sm font-semibold transition-all shadow-xs cursor-pointer"
+              className="btn-press inline-flex items-center gap-2 h-10 px-4 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-white text-sm font-medium transition-colors cursor-pointer"
             >
-              <span>+ Add First Essential</span>
+              <Plus size={16} strokeWidth={1.5} aria-hidden="true" />
+              <span>Add First Essential</span>
             </Link>
           </div>
         </div>
@@ -552,9 +560,9 @@ export const DashboardPage: React.FC = () => {
 
       {/* No Search Results */}
       {!loading && !error && products.length > 0 && filteredProducts.length === 0 && (
-        <div className="bg-white border border-neutral-200/80 rounded-2xl p-12 text-center max-w-md mx-auto space-y-3">
-          <p className="text-sm font-semibold text-neutral-800">No matching essentials found</p>
-          <p className="text-xs text-neutral-500">
+        <div className="bg-surface-card border border-surface-border rounded-2xl p-12 text-center max-w-md mx-auto space-y-3">
+          <p className="text-sm font-medium text-text-primary">No matching essentials found</p>
+          <p className="text-xs text-text-secondary">
             No products match "{searchQuery}" in category "{selectedCategory}".
           </p>
           <button
@@ -563,7 +571,7 @@ export const DashboardPage: React.FC = () => {
               setSearchQuery('');
               setSelectedCategory('All');
             }}
-            className="btn-press text-xs font-semibold text-[#2D6A4F] hover:underline pt-1"
+            className="btn-press text-xs font-medium text-brand-primary hover:underline pt-1 cursor-pointer"
           >
             Clear filters
           </button>
